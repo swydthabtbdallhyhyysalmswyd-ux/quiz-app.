@@ -186,6 +186,20 @@ body.dark .contact-num-box{background:#0f172a;border-color:#0369a1;color:#7dd3fc
 .btn-call{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border-radius:10px;background:#0284c7;color:#fff;font-size:13px;font-weight:800;text-decoration:none;border:none}
 .footer-contact{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:8px;background:transparent;border:1px solid #cbd5e1;color:#475569;font-size:11.5px;font-weight:700}
 body.dark .footer-contact{border-color:#334155;color:#94a3b8}
+.builder-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:11px 12px;margin-bottom:13px}
+.builder-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.builder-title{font-size:12.5px;font-weight:800;color:#1e293b}
+.builder-sub{font-size:11px;font-weight:700;color:#64748b}
+.count-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+@media(min-width:600px){.count-grid{grid-template-columns:repeat(6,1fr)}}
+.count-btn{padding:9px 6px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;font-size:12.5px;font-weight:800;text-align:center;transition:all .14s}
+.count-btn:active{transform:scale(.97)}
+.count-btn.active{background:linear-gradient(135deg,#4f46e5,#2563eb);color:#fff;border-color:#4f46e5;box-shadow:0 4px 12px rgba(79,70,229,.25)}
+body.dark .builder-box{background:#0f172a;border-color:#1e293b}
+body.dark .builder-title{color:#f8fafc}
+body.dark .builder-sub{color:#94a3b8}
+body.dark .count-btn{background:#1e293b;border-color:#334155;color:#e2e8f0}
+body.dark .count-btn.active{background:linear-gradient(135deg,#4f46e5,#2563eb);border-color:#6366f1;color:#fff}
 </style>
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" href="./icon.png" />
@@ -270,6 +284,20 @@ body.dark .footer-contact{border-color:#334155;color:#94a3b8}
 </section>
 
 <section class="card">
+<div class="builder-box">
+<div class="builder-head">
+<span class="builder-title">🛠️ تكوين اختبار مخصص</span>
+<span class="builder-sub">اختر عدد الأسئلة</span>
+</div>
+<div class="count-grid">
+<button type="button" data-limit="10" class="count-btn">10 أسئلة</button>
+<button type="button" data-limit="20" class="count-btn">20 سؤالاً</button>
+<button type="button" data-limit="30" class="count-btn">30 سؤالاً</button>
+<button type="button" data-limit="40" class="count-btn">40 سؤالاً</button>
+<button type="button" data-limit="50" class="count-btn">50 سؤالاً</button>
+<button type="button" data-limit="0" class="count-btn active">الكل</button>
+</div>
+</div>
 <div class="opts-row">
 <div class="filter-group">
 <span style="font-size:12px;font-weight:700;color:#64748b">النوع:</span>
@@ -279,7 +307,6 @@ body.dark .footer-contact{border-color:#334155;color:#94a3b8}
 </div>
 <div class="chk-group">
 <label><input id="shuffleToggle" type="checkbox" checked /><span>خلط الأسئلة</span></label>
-<label><input id="cap50Toggle" type="checkbox" /><span>اكتفِ بـ 50 سؤالاً</span></label>
 </div>
 </div>
 <button id="startQuizBtn" type="button" class="btn-start">ابدأ التدريب الآن</button>
@@ -833,7 +860,7 @@ const state = {
   selectedUnits: new Set(UNIT_META.filter(u => u.subject === 'physics').map(u => u.key)),
   filter: 'all',
   shuffle: true,
-  cap50: false,
+  questionLimit: 0,
   questions: [],
   currentIndex: 0,
   answers: {},
@@ -865,7 +892,7 @@ function saveHistory() {
 }
 function getSelectionKey() {
   const units = [...state.selectedUnits].sort().join(',');
-  return `${units}|${state.filter}|${state.cap50 ? '50' : 'all'}`;
+  return `${units}|${state.filter}|${state.questionLimit ? state.questionLimit : 'all'}`;
 }
 function saveUserName(name) { try { localStorage.setItem('adam_all8_2020_user', name); } catch (e) {} }
 
@@ -970,12 +997,12 @@ function updateStartUI() {
   renderUnitGrid();
   document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.filter === state.filter));
   document.getElementById('shuffleToggle').checked = state.shuffle;
-  document.getElementById('cap50Toggle').checked = state.cap50;
+  document.querySelectorAll('.count-btn').forEach(btn => btn.classList.toggle('active', parseInt(btn.dataset.limit, 10) === state.questionLimit));
   const pool = getFilteredPool();
-  const finalCount = state.cap50 ? Math.min(50, pool.length) : pool.length;
+  const finalCount = state.questionLimit > 0 ? Math.min(state.questionLimit, pool.length) : pool.length;
   const subjCount = new Set(pool.map(q => q.meta.subject)).size;
   const subjTxt = subjCount === 1 ? 'مادة واحدة' : (subjCount === 2 ? 'مادتان' : `${subjCount} مواد`);
-  const doneCnt = Object.keys(state.unitBest || {}).length;
+  const doneCnt = Object.keys(state.unitResults || {}).length;
   const doneEl = document.getElementById('doneUnitsStat');
   if (doneEl) doneEl.textContent = `${doneCnt} / ${UNIT_META.length}`;
   document.getElementById('selectedSummaryText').textContent = `المحدد: ${finalCount} سؤال (${state.selectedUnits.size} وحدة • ${subjTxt})`;
@@ -1013,7 +1040,7 @@ function handleStartClick() {
 function startQuiz(customList, selKey) {
   let list = customList ? [...customList] : getFilteredPool();
   if (!customList && state.shuffle) list = shuffleArr(list);
-  if (!customList && state.cap50 && list.length > 50) list = list.slice(0, 50);
+  if (!customList && state.questionLimit > 0 && list.length > state.questionLimit) list = list.slice(0, state.questionLimit);
   if (!list.length) return;
   state.activeSelectionKey = selKey !== undefined ? selKey : (customList ? null : getSelectionKey());
   state.questions = list;
@@ -1189,7 +1216,7 @@ function goHome() {
 
 function selectSubj(subj) {
   state.activeSubjTab = subj;
-  state.cap50 = false;
+  
   state.selectedUnits = new Set(UNIT_META.filter(u => subj === 'all' || u.subject === subj).map(u => u.key));
   updateStartUI();
 }
@@ -1205,7 +1232,7 @@ document.getElementById('presetArbBtn').addEventListener('click', () => selectSu
 document.getElementById('presetAllBtn').addEventListener('click', () => selectSubj('all'));
 document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => { state.filter = btn.dataset.filter; updateStartUI(); }));
 document.getElementById('shuffleToggle').addEventListener('change', (e) => { state.shuffle = e.target.checked; });
-document.getElementById('cap50Toggle').addEventListener('change', (e) => { state.cap50 = e.target.checked; updateStartUI(); });
+document.querySelectorAll('.count-btn').forEach(btn => btn.addEventListener('click', () => { state.questionLimit = parseInt(btn.dataset.limit, 10) || 0; updateStartUI(); }));
 document.getElementById('startQuizBtn').addEventListener('click', handleStartClick);
 document.getElementById('cancelRedoBtn').addEventListener('click', () => document.getElementById('solvedModal').classList.add('hidden'));
 document.getElementById('confirmRedoBtn').addEventListener('click', () => {
