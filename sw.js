@@ -1,5 +1,5 @@
-// غيّر رقم الإصدار هنا عند كل تحديث (مثلاً v1 -> v2 -> v3) ليصل التحديث لجميع الأجهزة تلقائياً
-const CACHE_NAME = 'adam-quiz-v8';
+// الإصدار 9: تحديث فوري تلقائي بدون احتباس في الكاش
+const CACHE_NAME = 'adam-quiz-v10';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 
 self.addEventListener('install', (event) => {
@@ -19,7 +19,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-store' })
       .then((res) => {
         if (res && res.status === 200) {
           const copy = res.clone();
@@ -27,6 +27,6 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request).then((hit) => hit || caches.match('./index.html')))
+      .catch(() => caches.match(event.request, { ignoreSearch: true }).then((hit) => hit || caches.match('./index.html')))
   );
 });

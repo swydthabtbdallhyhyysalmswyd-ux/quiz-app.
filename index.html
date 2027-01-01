@@ -200,6 +200,41 @@ body.dark .builder-title{color:#f8fafc}
 body.dark .builder-sub{color:#94a3b8}
 body.dark .count-btn{background:#1e293b;border-color:#334155;color:#e2e8f0}
 body.dark .count-btn.active{background:linear-gradient(135deg,#4f46e5,#2563eb);border-color:#6366f1;color:#fff}
+.tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:600px){.tools-grid{grid-template-columns:repeat(4,1fr)}}
+.tool-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 8px;border-radius:12px;font-size:12.5px;font-weight:800;border:1.5px solid #e2e8f0;background:#fff;color:#1e293b;transition:transform .12s,box-shadow .12s}
+.tool-btn:active{transform:scale(.97)}
+.t-rose{background:#fff1f2;color:#be123c;border-color:#fecdd3}
+.t-amber{background:#fffbeb;color:#b45309;border-color:#fde68a}
+.t-sky{background:#f0f9ff;color:#0369a1;border-color:#bae6fd}
+.t-indigo{background:#eef2ff;color:#3730a3;border-color:#c7d2fe}
+.btn-fav{padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:800;border:1px solid #fde68a;background:#fffbeb;color:#b45309}
+.btn-fav.on{background:#f59e0b;color:#fff;border-color:#d97706}
+.btn-sound{padding:5px 10px;border-radius:9px;border:1px solid rgba(196,181,253,.45);background:rgba(139,92,246,.22);color:#f5f3ff;font-size:11.5px;font-weight:800}
+.modal-lg{max-width:560px;max-height:86vh;display:flex;flex-direction:column}
+.modal-scroll{overflow-y:auto;flex:1;margin-top:10px;padding-left:2px}
+.search-inp{width:100%;padding:11px 13px;border-radius:11px;border:2px solid #cbd5e1;font-size:14px;font-weight:700;font-family:inherit;outline:none;background:#f8fafc;color:#0f172a}
+.search-inp:focus{border-color:#4f46e5;background:#fff}
+.sr-item{border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.sr-ans{font-size:12.5px;font-weight:800;color:#047857;margin-top:5px}
+.sr-exp{font-size:12px;color:#475569;margin-top:4px;line-height:1.55}
+.stat-row{margin-bottom:10px}
+.stat-row-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:4px}
+.stat-bar-bg{height:9px;border-radius:99px;background:#e2e8f0;overflow:hidden}
+.stat-bar-fg{height:100%;border-radius:99px;transition:width .3s}
+.advice-box{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:11px;padding:10px 12px;font-size:12.5px;font-weight:700;margin-top:10px;line-height:1.6}
+.cert-canvas{width:100%;height:auto;border-radius:12px;border:2px solid #fde68a;display:block;margin:10px 0;background:#0b1120}
+.toast-bar{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:80;background:#0f172a;color:#fff;padding:10px 16px;border-radius:99px;font-size:12.5px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.28);max-width:90%;text-align:center}
+body.dark .tool-btn{background:#1e293b;border-color:#334155;color:#f1f5f9}
+body.dark .t-rose{background:#3b0d19;border-color:#881337;color:#fda4af}
+body.dark .t-amber{background:#332106;border-color:#92400e;color:#fde68a}
+body.dark .t-sky{background:#082f49;border-color:#0369a1;color:#7dd3fc}
+body.dark .t-indigo{background:#1e1b4b;border-color:#4338ca;color:#c7d2fe}
+body.dark .search-inp{background:#1e293b;border-color:#334155;color:#f8fafc}
+body.dark .sr-item{background:#0f172a;border-color:#334155}
+body.dark .sr-exp{color:#cbd5e1}
+body.dark .stat-bar-bg{background:#1e293b}
+body.dark .advice-box{background:#1e293b;border-color:#3b82f6;color:#93c5fd}
 </style>
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/png" href="./icon.png" />
@@ -252,11 +287,22 @@ body.dark .count-btn.active{background:linear-gradient(135deg,#4f46e5,#2563eb);b
 <div class="user-bar">
 <span class="user-greet">👋 أهلاً بك يا <span id="welcomeUserName">طالبنا البطل</span></span>
 <div class="user-actions">
+<button id="soundToggleBtn" type="button" class="btn-sound">🔊 صوت</button>
 <button id="themeToggleBtn" type="button" class="btn-theme">🌙 ليلي</button>
 <button id="shareAppBtn" type="button" class="btn-share-hero">📤 مشاركة</button>
 <button id="contactUsBtn" type="button" class="btn-contact-hero">📞 اتصل بنا</button>
 <button id="changeNameBtn" type="button" class="btn-switch">✏️ الاسم</button>
 </div>
+</div>
+</section>
+
+<section class="card">
+<h3 class="sec-label">أدوات التفوق الذكية</h3>
+<div class="tools-grid">
+<button id="mistakesToolBtn" type="button" class="tool-btn t-rose">🧠 أخطائي (<span id="mistakesCountBadge">0</span>)</button>
+<button id="favToolBtn" type="button" class="tool-btn t-amber">⭐ المفضلة (<span id="favCountBadge">0</span>)</button>
+<button id="searchToolBtn" type="button" class="tool-btn t-sky">🔍 بحث في الأسئلة</button>
+<button id="statsToolBtn" type="button" class="tool-btn t-indigo">📊 مستواي</button>
 </div>
 </section>
 
@@ -330,7 +376,7 @@ body.dark .count-btn.active{background:linear-gradient(135deg,#4f46e5,#2563eb);b
 
 <div id="questionCard" class="card">
 <div class="q-head">
-<span id="qTypeBadge" class="type-pill">اختيار من متعدد</span>
+<div style="display:flex;align-items:center;gap:6px"><span id="qTypeBadge" class="type-pill">اختيار من متعدد</span><button id="favToggleBtn" type="button" class="btn-fav">☆ حفظ</button></div>
 <span id="qAnsweredCount" class="ans-cnt">تمت الإجابة: 0</span>
 </div>
 <div id="questionText" class="q-text"></div>
@@ -356,6 +402,7 @@ body.dark .count-btn.active{background:linear-gradient(135deg,#4f46e5,#2563eb);b
 <div class="res-actions">
 <button id="retryWrongBtn" type="button" class="btn-act" style="background:#e11d48">إعادة الأخطاء فقط</button>
 <button id="retryAllBtn" type="button" class="btn-act" style="background:#4f46e5">إعادة نفس الاختبار</button>
+<button id="certBtn" type="button" class="btn-act" style="background:#d97706">🏆 شهادة التفوق</button>
 <button id="shareResultBtn" type="button" class="btn-act" style="background:#059669">📤 مشاركة نتيجتي</button>
 <button id="backToStartBtn" type="button" class="btn-act" style="background:#e2e8f0;color:#1e293b">🏠 الرئيسية</button>
 </div>
@@ -434,6 +481,44 @@ body.dark .count-btn.active{background:linear-gradient(135deg,#4f46e5,#2563eb);b
 </div>
 </div>
 </div>
+
+<div id="searchModal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+<h3 style="margin:0;font-size:16px;font-weight:800">🔍 البحث الفوري في 3200 سؤال</h3>
+<button id="closeSearchBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+<input id="searchInput" type="search" class="search-inp" placeholder="اكتب كلمة للبحث... مثل: الحديبية، بوهر، الدايود، التمييز" />
+<div id="searchMeta" style="font-size:11.5px;color:#64748b;font-weight:700;margin-top:6px">اكتب حرفين على الأقل للبحث في جميع المواد الثمان.</div>
+<div id="searchResultsBox" class="modal-scroll"></div>
+</div>
+</div>
+
+<div id="statsModal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+<h3 style="margin:0;font-size:16px;font-weight:800">📊 لوحة مستواي في المواد الثمان</h3>
+<button id="closeStatsBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+<div id="statsBody" class="modal-scroll"></div>
+</div>
+</div>
+
+<div id="certModal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+<h3 style="margin:0;font-size:16px;font-weight:800">🏆 شهادة التفوق</h3>
+<button id="closeCertBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+<canvas id="certCanvas" width="800" height="520" class="cert-canvas"></canvas>
+<div class="share-btns">
+<button id="downloadCertBtn" type="button" class="btn-copy">⬇️ حفظ الشهادة كصورة (PNG)</button>
+<button id="shareCertImgBtn" type="button" class="btn-wa">📤 مشاركة الشهادة</button>
+</div>
+</div>
+</div>
+
+<div id="toastBar" class="toast-bar hidden"></div>
 
 <footer class="footer">
 <div>بحر من الأسئلة الوزارية (3200 سؤالاً — 8 مواد) • تصميم: <b>آدم سويد</b></div>
@@ -869,7 +954,10 @@ const state = {
   userName: '',
   history: {},
   unitResults: {},
-  activeSelectionKey: null
+  activeSelectionKey: null,
+  wrongIds: new Set(),
+  favIds: new Set(),
+  soundOn: true
 };
 
 try {
@@ -881,7 +969,52 @@ try {
   if (savedHist) state.history = JSON.parse(savedHist) || {};
   const savedUnits = localStorage.getItem('adam_all8_2020_units');
   if (savedUnits) state.unitResults = JSON.parse(savedUnits) || {};
+  const savedWrong = localStorage.getItem('adam_bahr_wrong_ids');
+  if (savedWrong) state.wrongIds = new Set(JSON.parse(savedWrong) || []);
+  const savedFav = localStorage.getItem('adam_bahr_fav_ids');
+  if (savedFav) state.favIds = new Set(JSON.parse(savedFav) || []);
+  const savedSnd = localStorage.getItem('adam_bahr_sound');
+  if (savedSnd === 'off') state.soundOn = false;
 } catch (e) {}
+function saveWrongFav() {
+  try {
+    localStorage.setItem('adam_bahr_wrong_ids', JSON.stringify([...state.wrongIds]));
+    localStorage.setItem('adam_bahr_fav_ids', JSON.stringify([...state.favIds]));
+  } catch (e) {}
+}
+let _audioCtx = null;
+function playTone(type) {
+  if (!state.soundOn) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!_audioCtx) _audioCtx = new AC();
+    if (_audioCtx.state === 'suspended') _audioCtx.resume();
+    const now = _audioCtx.currentTime;
+    const notes = type === 'ok' ? [[523, 0, .09], [659, .09, .12]]
+      : type === 'bad' ? [[220, 0, .12], [175, .1, .14]]
+      : [[523, 0, .1], [659, .1, .1], [784, .2, .22]];
+    notes.forEach(([freq, delay, dur]) => {
+      const osc = _audioCtx.createOscillator();
+      const gain = _audioCtx.createGain();
+      osc.type = type === 'bad' ? 'sawtooth' : 'sine';
+      osc.frequency.setValueAtTime(freq, now + delay);
+      gain.gain.setValueAtTime(0.08, now + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+      osc.connect(gain); gain.connect(_audioCtx.destination);
+      osc.start(now + delay); osc.stop(now + delay + dur);
+    });
+  } catch (e) {}
+}
+let _toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toastBar');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+}
 
 function savePoints() { try { localStorage.setItem('adam_all8_2000_pts', String(state.points)); } catch (e) {} }
 function saveHistory() {
@@ -1005,6 +1138,10 @@ function updateStartUI() {
   const doneCnt = Object.keys(state.unitResults || {}).length;
   const doneEl = document.getElementById('doneUnitsStat');
   if (doneEl) doneEl.textContent = `${doneCnt} / ${UNIT_META.length}`;
+  const mBadge = document.getElementById('mistakesCountBadge');
+  if (mBadge) mBadge.textContent = String(state.wrongIds.size);
+  const fBadge = document.getElementById('favCountBadge');
+  if (fBadge) fBadge.textContent = String(state.favIds.size);
   document.getElementById('selectedSummaryText').textContent = `المحدد: ${finalCount} سؤال (${state.selectedUnits.size} وحدة • ${subjTxt})`;
   const startBtn = document.getElementById('startQuizBtn');
   startBtn.disabled = finalCount === 0;
@@ -1066,6 +1203,12 @@ function renderQuestion() {
   uBadge.className = 'u-badge ' + q.meta.badgeBg;
 
   document.getElementById('qTypeBadge').textContent = q.type === 'tf' ? 'صواب أم خطأ' : 'اختيار من متعدد';
+  const favBtn = document.getElementById('favToggleBtn');
+  if (favBtn) {
+    const isFav = state.favIds.has(q.id);
+    favBtn.classList.toggle('on', isFav);
+    favBtn.textContent = isFav ? '⭐ محفوظ' : '☆ حفظ';
+  }
   document.getElementById('qAnsweredCount').textContent = `تمت الإجابة: ${Object.keys(state.answers).length} / ${total}`;
   document.getElementById('progressBar').style.width = `${((state.currentIndex + 1) / total) * 100}%`;
   const qText = document.getElementById('questionText');
@@ -1091,7 +1234,16 @@ function renderQuestion() {
   optBox.querySelectorAll('.opt-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       if (state.answers[q.id] !== undefined) return;
-      state.answers[q.id] = parseInt(btn.dataset.idx, 10);
+      const picked = parseInt(btn.dataset.idx, 10);
+      state.answers[q.id] = picked;
+      if (picked === q.correctIndex) {
+        state.wrongIds.delete(q.id);
+        playTone('ok');
+      } else {
+        state.wrongIds.add(q.id);
+        playTone('bad');
+      }
+      saveWrongFav();
       renderQuestion();
     });
   });
@@ -1175,6 +1327,7 @@ function finishQuiz() {
   }).join('');
 
   state.reviewFilter = wrongCount > 0 ? 'wrong' : 'all';
+  if (pct >= 70) playTone('win');
   renderReviewList();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1358,6 +1511,200 @@ document.getElementById('copyPhoneBtn').addEventListener('click', copyPhoneNumbe
 document.getElementById('closeContactBtn').addEventListener('click', () => document.getElementById('contactModal').classList.add('hidden'));
 document.getElementById('contactModal').addEventListener('click', (e) => { if (e.target.id === 'contactModal') document.getElementById('contactModal').classList.add('hidden'); });
 
+function updateSoundBtn() {
+  const b = document.getElementById('soundToggleBtn');
+  if (b) b.textContent = state.soundOn ? '🔊 صوت' : '🔇 صامت';
+}
+updateSoundBtn();
+document.getElementById('soundToggleBtn').addEventListener('click', () => {
+  state.soundOn = !state.soundOn;
+  try { localStorage.setItem('adam_bahr_sound', state.soundOn ? 'on' : 'off'); } catch (e) {}
+  updateSoundBtn();
+  if (state.soundOn) playTone('ok');
+});
+
+document.getElementById('favToggleBtn').addEventListener('click', () => {
+  const q = state.questions[state.currentIndex];
+  if (!q) return;
+  if (state.favIds.has(q.id)) { state.favIds.delete(q.id); showToast('تمت الإزالة من المفضلة'); }
+  else { state.favIds.add(q.id); showToast('⭐ تم حفظ السؤال في المفضلة'); }
+  saveWrongFav();
+  renderQuestion();
+});
+
+function getAllQuestionsFlat() {
+  let all = [];
+  UNIT_META.forEach(u => { all = all.concat(ALL_BANKS[u.key] || []); });
+  return all;
+}
+
+document.getElementById('mistakesToolBtn').addEventListener('click', () => {
+  const list = getAllQuestionsFlat().filter(q => state.wrongIds.has(q.id));
+  if (!list.length) { showToast('🎉 ممتاز! لا توجد أخطاء محفوظة حالياً.'); return; }
+  startQuiz(state.shuffle ? shuffleArr(list) : list, null);
+});
+
+document.getElementById('favToolBtn').addEventListener('click', () => {
+  const list = getAllQuestionsFlat().filter(q => state.favIds.has(q.id));
+  if (!list.length) { showToast('⭐ المفضلة فارغة — اضغط «☆ حفظ» بجانب أي سؤال لحفظه هنا.'); return; }
+  startQuiz(state.shuffle ? shuffleArr(list) : list, null);
+});
+
+// Instant Search across 3,200 questions
+function runSearch() {
+  const qStr = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const box = document.getElementById('searchResultsBox');
+  const meta = document.getElementById('searchMeta');
+  if (qStr.length < 2) {
+    meta.textContent = 'اكتب حرفين على الأقل للبحث في جميع المواد الثمان.';
+    box.innerHTML = '';
+    return;
+  }
+  const all = getAllQuestionsFlat();
+  const hits = all.filter(q =>
+    q.prompt.toLowerCase().includes(qStr) ||
+    q.explanation.toLowerCase().includes(qStr) ||
+    q.options.some(o => o.toLowerCase().includes(qStr))
+  );
+  meta.textContent = hits.length
+    ? `تم العثور على ${hits.length} سؤالاً (يُعرض أول ${Math.min(35, hits.length)} نتيجة):`
+    : 'لم يتم العثور على أسئلة مطابقة.';
+  box.innerHTML = hits.slice(0, 35).map(q => {
+    const isFav = state.favIds.has(q.id);
+    return `<div class="sr-item">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px">
+        <span class="u-badge ${q.meta.badgeBg}">${q.meta.short}</span>
+        <button type="button" data-fav-id="${q.id}" class="btn-fav ${isFav ? 'on' : ''}">${isFav ? '⭐ محفوظ' : '☆ حفظ'}</button>
+      </div>
+      <div style="font-size:13.5px;font-weight:800;line-height:1.55">${q.prompt}</div>
+      <div class="sr-ans">✓ الإجابة: ${q.options[q.correctIndex]}</div>
+      <div class="sr-exp">${q.explanation}</div>
+    </div>`;
+  }).join('');
+  box.querySelectorAll('[data-fav-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.favId;
+      if (state.favIds.has(id)) state.favIds.delete(id); else state.favIds.add(id);
+      saveWrongFav();
+      updateStartUI();
+      runSearch();
+    });
+  });
+}
+document.getElementById('searchToolBtn').addEventListener('click', () => {
+  document.getElementById('searchModal').classList.remove('hidden');
+  document.getElementById('searchInput').focus();
+});
+document.getElementById('searchInput').addEventListener('input', runSearch);
+document.getElementById('closeSearchBtn').addEventListener('click', () => document.getElementById('searchModal').classList.add('hidden'));
+document.getElementById('searchModal').addEventListener('click', (e) => { if (e.target.id === 'searchModal') document.getElementById('searchModal').classList.add('hidden'); });
+
+// 8-Subject Mastery Stats Dashboard
+const SUBJ_LIST = [
+  ['physics', '⚡ الفيزياء', '#3b82f6'],
+  ['chemistry', '🧪 الكيمياء', '#10b981'],
+  ['math', '📐 الرياضيات', '#f43f5e'],
+  ['quran', '📖 القرآن الكريم', '#14b8a6'],
+  ['islamic', '🕌 التربية الإسلامية', '#f59e0b'],
+  ['biology', '🧬 الأحياء', '#a855f7'],
+  ['english', '🇬🇧 الإنجليزية', '#06b6d4'],
+  ['arabic', '✍️ اللغة العربية', '#f97316']
+];
+function openStatsModal() {
+  let weakest = null;
+  let totalDoneUnits = 0;
+  const rows = SUBJ_LIST.map(([key, label, color]) => {
+    const units = UNIT_META.filter(u => u.subject === key);
+    let done = 0, sumPct = 0;
+    units.forEach(u => {
+      const r = state.unitResults[u.key];
+      if (r && typeof r.pct === 'number') { done++; sumPct += r.pct; totalDoneUnits++; }
+    });
+    const avg = done > 0 ? Math.round(sumPct / done) : 0;
+    if (done > 0 && (!weakest || avg < weakest.avg)) weakest = { label, avg };
+    return `<div class="stat-row">
+      <div class="stat-row-top"><span>${label} (${done}/${units.length} وحدة)</span><span style="color:${color}">${avg}%</span></div>
+      <div class="stat-bar-bg"><div class="stat-bar-fg" style="width:${avg}%;background:${color}"></div></div>
+    </div>`;
+  }).join('');
+  const advice = weakest
+    ? `💡 نصيحة ذكية: أقل نسبة إتقان حالياً في <b>${weakest.label} (${weakest.avg}%)</b> — ركّز عليها مع قسم «🧠 أخطائي (${state.wrongIds.size})» لرفع معدلك سريعاً!`
+    : '💡 ابدأ بحل أول اختبار لك الآن لتظهر إحصائيات إتقانك في المواد الثمان تلقائياً هنا!';
+  document.getElementById('statsBody').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
+      <div class="stat-box c-indigo"><div class="stat-val">${totalDoneUnits}/40</div><div class="stat-lbl">وحدة منجزة</div></div>
+      <div class="stat-box c-rose"><div class="stat-val">${state.wrongIds.size}</div><div class="stat-lbl">في بنك الأخطاء</div></div>
+      <div class="stat-box c-amber"><div class="stat-val">${state.favIds.size}</div><div class="stat-lbl">في المفضلة</div></div>
+    </div>
+    ${rows}
+    <div class="advice-box">${advice}</div>`;
+  document.getElementById('statsModal').classList.remove('hidden');
+}
+document.getElementById('statsToolBtn').addEventListener('click', openStatsModal);
+document.getElementById('closeStatsBtn').addEventListener('click', () => document.getElementById('statsModal').classList.add('hidden'));
+document.getElementById('statsModal').addEventListener('click', (e) => { if (e.target.id === 'statsModal') document.getElementById('statsModal').classList.add('hidden'); });
+
+// Student Achievement Certificate Generator (HTML5 Canvas)
+function drawCertificate() {
+  const canvas = document.getElementById('certCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, '#0b1120'); g.addColorStop(0.5, '#1e1b4b'); g.addColorStop(1, '#1d4ed8');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 8; ctx.strokeRect(20, 20, W - 40, H - 40);
+  ctx.strokeStyle = 'rgba(253,224,71,.4)'; ctx.lineWidth = 2; ctx.strokeRect(34, 34, W - 68, H - 68);
+  const total = state.questions.length || 1;
+  const correct = state.questions.filter(q => state.answers[q.id] === q.correctIndex).length;
+  const pct = Math.round((correct / total) * 100);
+  const student = state.userName || 'طالبنا البطل';
+  const grade = pct >= 90 ? 'امتياز مع مرتبة الشرف 🏆' : pct >= 80 ? 'جيد جداً متفوق 🥇' : pct >= 65 ? 'جيد — استمر في التقدم 🥈' : 'محاولة رائعة — واصل التدريب 💪';
+  ctx.textAlign = 'center'; ctx.direction = 'rtl';
+  ctx.fillStyle = '#fde047'; ctx.font = 'bold 28px Tahoma, Arial, sans-serif';
+  ctx.fillText('🎓 شهادة تفوق وإنجاز 🎓', W / 2, 95);
+  ctx.fillStyle = '#bfdbfe'; ctx.font = 'bold 20px Tahoma, Arial, sans-serif';
+  ctx.fillText('تطبيق بحر من الأسئلة الوزارية — ثالث ثانوي علمي (المنهج اليمني)', W / 2, 140);
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 22px Tahoma, Arial, sans-serif';
+  ctx.fillText('يُمنح الطالب / الطالبة:', W / 2, 200);
+  ctx.fillStyle = '#fef08a'; ctx.font = 'bold 38px Tahoma, Arial, sans-serif';
+  ctx.fillText(student, W / 2, 255);
+  ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 24px Tahoma, Arial, sans-serif';
+  ctx.fillText(`النتيجة: ${pct}%  (${correct} إجابة صحيحة من ${total})`, W / 2, 320);
+  ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 24px Tahoma, Arial, sans-serif';
+  ctx.fillText(grade, W / 2, 370);
+  ctx.fillStyle = '#93c5fd'; ctx.font = 'bold 17px Tahoma, Arial, sans-serif';
+  ctx.fillText('تصميم وإعداد: آدم سويد  •  https://2020-orcin.vercel.app/', W / 2, 445);
+}
+document.getElementById('certBtn').addEventListener('click', () => {
+  drawCertificate();
+  document.getElementById('certModal').classList.remove('hidden');
+});
+document.getElementById('closeCertBtn').addEventListener('click', () => document.getElementById('certModal').classList.add('hidden'));
+document.getElementById('certModal').addEventListener('click', (e) => { if (e.target.id === 'certModal') document.getElementById('certModal').classList.add('hidden'); });
+document.getElementById('downloadCertBtn').addEventListener('click', () => {
+  try {
+    const a = document.createElement('a');
+    a.download = 'شهادة_بحر_الأسئلة_الوزارية.png';
+    a.href = document.getElementById('certCanvas').toDataURL('image/png');
+    a.click();
+    showToast('✓ تم حفظ الشهادة على جهازك!');
+  } catch (e) { showToast('تعذر الحفظ التلقائي — التقط لقطة شاشة للشهادة.'); }
+});
+document.getElementById('shareCertImgBtn').addEventListener('click', () => {
+  const canvas = document.getElementById('certCanvas');
+  try {
+    canvas.toBlob(async (blob) => {
+      if (blob && navigator.canShare && navigator.share) {
+        const file = new File([blob], 'certificate.png', { type: 'image/png' });
+        if (navigator.canShare({ files: [file] })) {
+          try { await navigator.share({ files: [file], title: 'شهادة بحر من الأسئلة الوزارية', text: 'شهادتي في تطبيق بحر من الأسئلة الوزارية! https://2020-orcin.vercel.app/' }); return; } catch (e) { return; }
+        }
+      }
+      openShareModal(true);
+    }, 'image/png');
+  } catch (e) { openShareModal(true); }
+});
+
 document.getElementById('loginLogoImg').src = APP_ICON_URI;
 document.getElementById('heroLogoImg').src = APP_ICON_URI;
 const THEME_KEY = 'adam_all8_2020_theme';
@@ -1399,8 +1746,14 @@ if (state.userName) {
 </script>
 <script>
 if ('serviceWorker' in navigator) {
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function() {
+    if (!reloaded) { reloaded = true; window.location.reload(); }
+  });
   window.addEventListener('load', function() {
-    navigator.serviceWorker.register('./sw.js').catch(function(){});
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function(reg) {
+      reg.update().catch(function(){});
+    }).catch(function(){});
   });
 }
 </script>
