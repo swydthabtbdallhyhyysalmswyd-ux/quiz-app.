@@ -133,6 +133,15 @@ button{font-family:inherit;cursor:pointer}
 .user-greet{font-size:13px;font-weight:800;color:#fef08a}
 .btn-switch{padding:5px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;font-size:11.5px;font-weight:700}
 .btn-switch:hover{background:rgba(255,255,255,.24)}
+.user-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.btn-share-hero{padding:5px 10px;border-radius:9px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.22);color:#ecfdf5;font-size:11.5px;font-weight:800}
+.btn-share-hero:hover{background:rgba(16,185,129,.36)}
+.share-preview{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;font-size:12.5px;color:#334155;line-height:1.65;white-space:pre-line;margin:10px 0}
+.share-btns{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border-radius:10px;background:#16a34a;color:#fff;font-size:13px;font-weight:800;text-decoration:none;border:none}
+.btn-copy{padding:10px;border-radius:10px;background:#4f46e5;color:#fff;font-size:13px;font-weight:800;border:none}
+.btn-sys{padding:10px;border-radius:10px;background:#0f172a;color:#fff;font-size:13px;font-weight:800;border:none}
+.copy-ok{text-align:center;font-size:12px;font-weight:800;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:6px 10px;margin-top:8px}
 </style>
 <link rel="manifest" href="./manifest.json" />
 <meta name="theme-color" content="#1e3a8a" />
@@ -167,7 +176,10 @@ button{font-family:inherit;cursor:pointer}
 <p>اختر المادة أو الوحدات التي تريد التدرب عليها مع التصحيح الفوري والشرح التفصيلي بعد كل سؤال وتحليل الأداء لكل وحدة.</p>
 <div class="user-bar">
 <span class="user-greet">👋 أهلاً بك يا <span id="welcomeUserName">طالبنا البطل</span></span>
+<div class="user-actions">
+<button id="shareAppBtn" type="button" class="btn-share-hero">📤 مشاركة التطبيق</button>
 <button id="changeNameBtn" type="button" class="btn-switch">✏️ تغيير الاسم</button>
+</div>
 </div>
 </section>
 
@@ -254,6 +266,7 @@ button{font-family:inherit;cursor:pointer}
 <div class="res-actions">
 <button id="retryWrongBtn" type="button" class="btn-act" style="background:#e11d48">إعادة الأخطاء فقط</button>
 <button id="retryAllBtn" type="button" class="btn-act" style="background:#4f46e5">إعادة نفس الاختبار</button>
+<button id="shareResultBtn" type="button" class="btn-act" style="background:#059669">📤 مشاركة نتيجتي</button>
 <button id="backToStartBtn" type="button" class="btn-act" style="background:#e2e8f0;color:#1e293b">🏠 الرئيسية</button>
 </div>
 </div>
@@ -295,6 +308,22 @@ button{font-family:inherit;cursor:pointer}
 <div class="modal-btns">
 <button id="cancelRedoBtn" type="button" class="btn-home">إلغاء</button>
 <button id="confirmRedoBtn" type="button" class="btn-act" style="background:#4f46e5;padding:8px 14px;font-size:12.5px">نعم، إعادة الأسئلة</button>
+</div>
+</div>
+</div>
+
+<div id="shareModal" class="modal-bg hidden">
+<div class="modal-box">
+<h3 id="shareModalTitle" style="margin:0 0 6px;font-size:16px;font-weight:800">📤 مشاركة تطبيق الشامل الوزاري</h3>
+<div id="sharePreviewText" class="share-preview"></div>
+<div class="share-btns">
+<a id="shareWaLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn-wa">💬 مشاركة عبر واتساب</a>
+<button id="shareSysBtn" type="button" class="btn-sys">📲 مشاركة عبر تطبيقات الجهاز</button>
+<button id="shareCopyBtn" type="button" class="btn-copy">📋 نسخ الرسالة والرابط</button>
+</div>
+<div id="shareCopyStatus" class="copy-ok hidden">✓ تم نسخ الرسالة والرابط بنجاح!</div>
+<div class="modal-btns">
+<button id="closeShareBtn" type="button" class="btn-home">إغلاق</button>
 </div>
 </div>
 </div>
@@ -1108,6 +1137,74 @@ document.getElementById('loginSubmitBtn').addEventListener('click', handleLoginS
 document.getElementById('studentNameInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleLoginSubmit(); });
 document.getElementById('studentNameInput').addEventListener('input', () => document.getElementById('loginError').classList.add('hidden'));
 document.getElementById('changeNameBtn').addEventListener('click', showLoginScreen);
+
+const APP_SHARE_URL = 'https://2020-orcin.vercel.app/';
+let currentShareText = '';
+function openShareModal(isResult) {
+  const name = state.userName ? ` (${state.userName})` : '';
+  if (isResult && state.questions.length > 0) {
+    const total = state.questions.length;
+    const correct = state.questions.filter(q => state.answers[q.id] === q.correctIndex).length;
+    const pct = Math.round((correct / total) * 100);
+    document.getElementById('shareModalTitle').textContent = '🏆 مشاركة نتيجتي';
+    currentShareText = `🏆 حصلتُ${name} على ${pct}% (${correct} من ${total}) في تطبيق الشامل الوزاري — ثالث ثانوي علمي!
+3200 سؤال وزاري في 8 مواد مع التصحيح والشرح الفوري.
+جرّب التطبيق مجاناً الآن:
+${APP_SHARE_URL}`;
+  } else {
+    document.getElementById('shareModalTitle').textContent = '📤 مشاركة تطبيق الشامل الوزاري';
+    currentShareText = `🎓 تطبيق الشامل الوزاري — ثالث ثانوي علمي (المنهج اليمني)
+3200 سؤال وزاري في 8 مواد (400 سؤال لكل مادة) مع التصحيح الفوري والشرح التفصيلي!
+تصميم: آدم سويد
+رابط التطبيق:
+${APP_SHARE_URL}`;
+  }
+  document.getElementById('sharePreviewText').textContent = currentShareText;
+  document.getElementById('shareWaLink').href = 'https://wa.me/?text=' + encodeURIComponent(currentShareText);
+  document.getElementById('shareCopyStatus').classList.add('hidden');
+  document.getElementById('shareModal').classList.remove('hidden');
+}
+function showCopySuccess() {
+  const st = document.getElementById('shareCopyStatus');
+  st.classList.remove('hidden');
+}
+function copyShareText() {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(currentShareText).then(showCopySuccess).catch(fallbackCopy);
+      return;
+    }
+  } catch (e) {}
+  fallbackCopy();
+}
+function fallbackCopy() {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = currentShareText;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showCopySuccess();
+  } catch (e) {}
+}
+async function nativeShare() {
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: 'الشامل الوزاري — ثالث ثانوي علمي', text: currentShareText, url: APP_SHARE_URL });
+      return;
+    }
+  } catch (e) { return; }
+  copyShareText();
+}
+document.getElementById('shareAppBtn').addEventListener('click', () => openShareModal(false));
+document.getElementById('shareResultBtn').addEventListener('click', () => openShareModal(true));
+document.getElementById('shareCopyBtn').addEventListener('click', copyShareText);
+document.getElementById('shareSysBtn').addEventListener('click', nativeShare);
+document.getElementById('closeShareBtn').addEventListener('click', () => document.getElementById('shareModal').classList.add('hidden'));
+document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') document.getElementById('shareModal').classList.add('hidden'); });
 
 updateUserUI();
 if (state.userName) {
