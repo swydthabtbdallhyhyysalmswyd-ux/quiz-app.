@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>الشامل الوزاري — ثالث ثانوي علمي (3200 سؤالاً) | تصميم آدم سويد</title>
+<title>بحر من الأسئلة الوزارية — ثالث ثانوي علمي (3200 سؤالاً) | تصميم آدم سويد</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f7fb;color:#0f172a;-webkit-font-smoothing:antialiased}
@@ -142,18 +142,69 @@ button{font-family:inherit;cursor:pointer}
 .btn-copy{padding:10px;border-radius:10px;background:#4f46e5;color:#fff;font-size:13px;font-weight:800;border:none}
 .btn-sys{padding:10px;border-radius:10px;background:#0f172a;color:#fff;font-size:13px;font-weight:800;border:none}
 .copy-ok{text-align:center;font-size:12px;font-weight:800;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:6px 10px;margin-top:8px}
+.hero{background:linear-gradient(135deg,#0b1120 0%,#1e1b4b 48%,#1d4ed8 100%);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 26px rgba(30,58,138,.22);padding:18px}
+.login-head{background:linear-gradient(135deg,#0b1120 0%,#1e1b4b 50%,#1d4ed8 100%);padding:26px 18px 22px}
+.login-icon{width:84px;height:84px;border-radius:22px;padding:3px;background:linear-gradient(135deg,#fde047,#f59e0b,#6366f1);box-shadow:0 8px 22px rgba(15,23,42,.38);overflow:hidden}
+.login-icon img{width:100%;height:100%;object-fit:cover;border-radius:19px;display:block}
+.login-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+.login-pill{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);color:#f8fafc;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:700}
+.hero-brand{display:flex;align-items:center;gap:12px;margin:6px 0 8px}
+.hero-crest{width:54px;height:54px;border-radius:15px;flex-shrink:0;padding:2px;background:linear-gradient(135deg,#fde047,#f59e0b);box-shadow:0 4px 14px rgba(15,23,42,.35);overflow:hidden}
+.hero-crest img{width:100%;height:100%;object-fit:cover;border-radius:13px;display:block}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}
+.h-stat{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);border-radius:11px;padding:7px 6px;text-align:center}
+.h-stat b{display:block;font-size:13.5px;font-weight:800;color:#fef08a}
+.h-stat span{font-size:10.5px;color:#dbeafe;font-weight:600}
+.card{border-radius:18px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.preset-btn{border-radius:14px;padding:11px 8px;transition:transform .14s,box-shadow .14s}
+.preset-btn:active,.unit-btn:active,.btn-start:active{transform:scale(.98)}
+.preset-btn.active{box-shadow:0 6px 16px rgba(79,70,229,.22),0 0 0 2px #4f46e5;transform:translateY(-2px)}
+.unit-btn{border-radius:14px;transition:border-color .14s,background .14s,transform .12s}
+.btn-start{border-radius:14px;padding:14px;font-size:15.5px;box-shadow:0 6px 18px rgba(79,70,229,.3)}
+.btn-theme{padding:5px 10px;border-radius:9px;border:1px solid rgba(253,224,71,.4);background:rgba(250,204,21,.16);color:#fef9c3;font-size:11.5px;font-weight:800}
+body.dark{background:#0b1120;color:#f1f5f9}
+body.dark .card,body.dark .login-card,body.dark .modal-box{background:#111827;border-color:#1f2937;color:#f1f5f9}
+body.dark .unit-btn{background:#0f172a;border-color:#1e293b;color:#f1f5f9}
+body.dark .unit-btn.on{background:#1e1b4b;border-color:#6366f1}
+body.dark .u-title,body.dark .q-text,body.dark .login-lbl{color:#f8fafc}
+body.dark .u-cnt,body.dark .sec-label,body.dark .ans-cnt,body.dark .login-note,body.dark .footer{color:#94a3b8}
+body.dark .sel-summary{color:#a5b4fc}
+body.dark .filter-btn,body.dark .review-tab,body.dark .btn-home,body.dark .btn-prev{background:#1e293b;border-color:#334155;color:#e2e8f0}
+body.dark .filter-btn.active,body.dark .review-tab.active{background:#4f46e5;border-color:#4f46e5;color:#fff}
+body.dark .opt-btn{background:#0f172a;border-color:#334155;color:#f1f5f9}
+body.dark .opt-btn.ok{background:#064e3b;border-color:#10b981;color:#ecfdf5}
+body.dark .opt-btn.bad{background:#4c0519;border-color:#f43f5e;color:#fff1f2}
+body.dark .exp-box,body.dark .share-preview{background:#1e293b;border-color:#334155;color:#e2e8f0}
+body.dark .login-input{background:#1e293b;border-color:#334155;color:#f8fafc}
+body.dark .chk-group{color:#e2e8f0}
+body.dark .type-pill,body.dark .prog-track{background:#1e293b;color:#e2e8f0}
+body.dark .rev-exp{background:#0f172a;border-color:#334155;color:#cbd5e1}
+.btn-contact-hero{padding:5px 10px;border-radius:9px;border:1px solid rgba(56,189,248,.45);background:rgba(14,165,233,.22);color:#e0f2fe;font-size:11.5px;font-weight:800}
+.btn-contact-hero:hover{background:rgba(14,165,233,.36)}
+.contact-num-box{background:#f0f9ff;border:1px solid #bae6fd;color:#0369a1;border-radius:12px;padding:12px;text-align:center;margin:10px 0;font-size:20px;font-weight:900;letter-spacing:1.5px;direction:ltr}
+body.dark .contact-num-box{background:#0f172a;border-color:#0369a1;color:#7dd3fc}
+.btn-call{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border-radius:10px;background:#0284c7;color:#fff;font-size:13px;font-weight:800;text-decoration:none;border:none}
+.footer-contact{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:8px;background:transparent;border:1px solid #cbd5e1;color:#475569;font-size:11.5px;font-weight:700}
+body.dark .footer-contact{border-color:#334155;color:#94a3b8}
 </style>
 <link rel="manifest" href="./manifest.json" />
-<meta name="theme-color" content="#1e3a8a" />
+<link rel="icon" type="image/png" href="./icon.png" />
+<link rel="apple-touch-icon" href="./icon.png" />
+<meta name="theme-color" content="#0b1120" />
 </head>
 <body>
 <div id="app" class="wrap">
 <section id="loginScreen" class="login-wrap">
 <div class="login-card">
 <div class="login-head">
-<div class="login-icon">🎓</div>
-<h1>الشامل الوزاري — ثالث ثانوي علمي</h1>
-<p>المنهج اليمني المطور (8 مواد • 3200 سؤالاً) • تصميم: آدم سويد</p>
+<div class="login-icon"><img id="loginLogoImg" alt="أيقونة بحر من الأسئلة الوزارية" /></div>
+<h1>بحر من الأسئلة الوزارية — ثالث ثانوي علمي</h1>
+<p>المنهج اليمني المطور • تصميم وإعداد: آدم سويد</p>
+<div class="login-pills">
+<span class="login-pill">📚 3200 سؤال وزاري</span>
+<span class="login-pill">🎯 8 مواد علمية</span>
+<span class="login-pill">⚡ تصحيح وشرح فوري</span>
+</div>
 </div>
 <div class="login-body">
 <label for="studentNameInput" class="login-lbl">أدخل اسمك لبدء التدريب:</label>
@@ -172,13 +223,25 @@ button{font-family:inherit;cursor:pointer}
 <div id="rankBadge" class="rank-pill"><span id="rankIcon">🥉</span><span id="rankLabel">برونزي</span><span style="opacity:.4">|</span><span id="totalPointsText">0 نقطة</span></div>
 <span class="hero-credit">تصميم وإعداد: آدم سويد</span>
 </div>
-<h2>الشامل الوزاري (3200 سؤالاً — 8 مواد): فيزياء + كيمياء + رياضيات + قرآن + إسلامية + أحياء + إنجليزي + عربي</h2>
-<p>اختر المادة أو الوحدات التي تريد التدرب عليها مع التصحيح الفوري والشرح التفصيلي بعد كل سؤال وتحليل الأداء لكل وحدة.</p>
+<div class="hero-brand">
+<div class="hero-crest"><img id="heroLogoImg" alt="أيقونة بحر من الأسئلة الوزارية" /></div>
+<div>
+<h2>بحر من الأسئلة الوزارية (3200 سؤالاً — 8 مواد)</h2>
+<p>فيزياء • كيمياء • رياضيات • قرآن • إسلامية • أحياء • إنجليزي • عربي — تصحيح فوري وشرح تفصيلي.</p>
+</div>
+</div>
+<div class="hero-stats">
+<div class="h-stat"><b>3200</b><span>سؤال وزاري</span></div>
+<div class="h-stat"><b>400</b><span>سؤال لكل مادة</span></div>
+<div class="h-stat"><b id="doneUnitsStat">0 / 40</b><span>وحدة منجزة</span></div>
+</div>
 <div class="user-bar">
 <span class="user-greet">👋 أهلاً بك يا <span id="welcomeUserName">طالبنا البطل</span></span>
 <div class="user-actions">
-<button id="shareAppBtn" type="button" class="btn-share-hero">📤 مشاركة التطبيق</button>
-<button id="changeNameBtn" type="button" class="btn-switch">✏️ تغيير الاسم</button>
+<button id="themeToggleBtn" type="button" class="btn-theme">🌙 ليلي</button>
+<button id="shareAppBtn" type="button" class="btn-share-hero">📤 مشاركة</button>
+<button id="contactUsBtn" type="button" class="btn-contact-hero">📞 اتصل بنا</button>
+<button id="changeNameBtn" type="button" class="btn-switch">✏️ الاسم</button>
 </div>
 </div>
 </section>
@@ -314,7 +377,7 @@ button{font-family:inherit;cursor:pointer}
 
 <div id="shareModal" class="modal-bg hidden">
 <div class="modal-box">
-<h3 id="shareModalTitle" style="margin:0 0 6px;font-size:16px;font-weight:800">📤 مشاركة تطبيق الشامل الوزاري</h3>
+<h3 id="shareModalTitle" style="margin:0 0 6px;font-size:16px;font-weight:800">📤 مشاركة تطبيق بحر من الأسئلة الوزارية</h3>
 <div id="sharePreviewText" class="share-preview"></div>
 <div class="share-btns">
 <a id="shareWaLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn-wa">💬 مشاركة عبر واتساب</a>
@@ -328,8 +391,26 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </div>
 
+<div id="contactModal" class="modal-bg hidden">
+<div class="modal-box">
+<h3 style="margin:0 0 6px;font-size:16px;font-weight:800">📞 اتصل بنا — الدعم والتواصل</h3>
+<p style="margin:0;font-size:13px;color:#475569;line-height:1.6">للاستفسارات أو المقترحات حول تطبيق <b>بحر من الأسئلة الوزارية</b>، يسعدنا تواصلك مباشرة على الرقم:</p>
+<div class="contact-num-box">785620160</div>
+<div class="share-btns">
+<a href="tel:785620160" class="btn-call">📞 اتصال هاتفي مباشر</a>
+<a href="https://wa.me/967785620160?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A8%D8%AD%D8%B1%20%D9%85%D9%86%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A6%D9%84%D8%A9%20%D8%A7%D9%84%D9%88%D8%B2%D8%A7%D8%B1%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer" class="btn-wa">💬 مراسلة عبر واتساب</a>
+<button id="copyPhoneBtn" type="button" class="btn-copy">📋 نسخ الرقم (785620160)</button>
+</div>
+<div id="phoneCopyStatus" class="copy-ok hidden">✓ تم نسخ الرقم 785620160 بنجاح!</div>
+<div class="modal-btns">
+<button id="closeContactBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+</div>
+</div>
+
 <footer class="footer">
-الشامل الوزاري (3200 سؤالاً — 8 مواد) • تصميم: <b>آدم سويد</b>
+<div>بحر من الأسئلة الوزارية (3200 سؤالاً — 8 مواد) • تصميم: <b>آدم سويد</b></div>
+<button id="footerContactBtn" type="button" class="footer-contact">📞 اتصل بنا: 785620160</button>
 </footer>
 </div>
 
@@ -683,6 +764,14 @@ const PACKED_BANKS=[
 "O0XCYzhTyD4YPdkVUqUZO8Lk4zbzsnAtvuzOn9cIrwFf/VLmrwZP5ZiP0P1s3uNJH2vRkZn/eYs/J1VRevzglIQPqePtdQ+5jwYmbSzMvr5TbRBVrZJmpN4VIuAUbe+dg2dO5p9CG9fMQM7twHquxSiWr7HtUnDrdqtr2gjjCDBTHTAaPTOQu4TCV/+1c/P2yyokP+BjcwVrRYXA5e/Pq1AsoZu2U+bpdgrxngRs1veyADLa/GzkD6JrFoAEG3CSKRJV/3w28sbGKmb2Qf/22so8fPsEKpSoMyyP41GwFo8RHiJG/u+gNHs9EiKV5y4jOmWli0F8PpXwUa/7qwADPV+Xq17D+FtV0Yq4jq5ASeQ9fuKopXfyEsxQUsvKMuzlaCsyoykUMfD43IWPg0QDi+GKcOM/LgOB3OrLYfHXWyV3cWl6tx8kyOoVhZ5mQlNS6IaUbXKmNkSFURa5AI1lF/o+oD+U7FY1td4I7vuwKi7rc/dEFWrBpisn2lIs4w/CiJ0MDgcHSE+MnKSx56i+Bxse/BrIQZadOfe2RyICa5TiHVvFLQzpnMSMBZipgAeYSGDqA2XvbILa37+GRHqw+sxHkIEK8S0V8Ipz/S2oOxZjJPzLSeVnp4JyoGuyGHn70G2ndIjsOISydEPHQP1ggwpseDqEQxXIAiXo7HeD5a4PBa980XinYrGxPu2ahju9/QnOPDHKkV3qv/tegYPaelNu4pAPSaoPJ8DIXdHEhhXm9G1byXHD+tKyy0yGi5LwUul5NBbco7VBc9cbO4RDO7jnhnZwAGsT3sx3Dh8i4+nwPqSKWrgxFY2WnFsBKjmE1njyzZ554iWgWc/VZnzdNe0lq6u5gZfvtRQRFfMMN1/hiimsn+ei/MgZUAJwhBJOmS8Fqh5PeaURBaIKr9X1wqTp1XCdw62Zw1JTiBUgEgx+Fut/XnGmXUYuR3FrzRI3dIVZEMc0vAXXRYHSiglYL3NCXglSdJ16qPvptbpW",
 "d+X8KD+6ioq/58k0+1XtbKFkRdojQMveABNoCb9jCsUrToxcV5HWJGdwnkhAQmNqBnjRo2J3bO8Ea3nq0dS33fDf+hTRtQ54Z7kc571MmnKsE0nA2bRB6FduVwphJRLbL1j28CMiaAiWIQxYbPPZgyJ8tgEG3OajWGxhVYQxZSG74xHrD3QWvYV9eeH6hqIYnlZhJg2kiQtbQ0nCJFznJJh50L7zkN2Qlss2mCD1WcoyOQpayQzisUR+RSUtADaKncYDOMmGytVTzLBVkKMire8xSKLQ53NaSGZjel/zHkW3QjWrRJmnQWjE40XiqFPK4y0qRtCkwqiUcAG6ZpFXh+MFtmu4uPR1Ajen3FtPzivLw7BwivxlHzCHDiOJarfTBsNSemuiGhS3wM3+5PB6VGPMvrzqbhWp5sJQjGo5Id33ax5UFzpZoiD6z//3/wYnImr1"
 ].join('');
+const APP_ICON_URI='data:image/jpeg;base64,'+[
+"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"
+].join('');
 let COMPACT_BANKS = {};
 async function unpackBanks(b64) {
   const bin = atob(b64);
@@ -886,6 +975,9 @@ function updateStartUI() {
   const finalCount = state.cap50 ? Math.min(50, pool.length) : pool.length;
   const subjCount = new Set(pool.map(q => q.meta.subject)).size;
   const subjTxt = subjCount === 1 ? 'مادة واحدة' : (subjCount === 2 ? 'مادتان' : `${subjCount} مواد`);
+  const doneCnt = Object.keys(state.unitBest || {}).length;
+  const doneEl = document.getElementById('doneUnitsStat');
+  if (doneEl) doneEl.textContent = `${doneCnt} / ${UNIT_META.length}`;
   document.getElementById('selectedSummaryText').textContent = `المحدد: ${finalCount} سؤال (${state.selectedUnits.size} وحدة • ${subjTxt})`;
   const startBtn = document.getElementById('startQuizBtn');
   startBtn.disabled = finalCount === 0;
@@ -1147,13 +1239,13 @@ function openShareModal(isResult) {
     const correct = state.questions.filter(q => state.answers[q.id] === q.correctIndex).length;
     const pct = Math.round((correct / total) * 100);
     document.getElementById('shareModalTitle').textContent = '🏆 مشاركة نتيجتي';
-    currentShareText = `🏆 حصلتُ${name} على ${pct}% (${correct} من ${total}) في تطبيق الشامل الوزاري — ثالث ثانوي علمي!
+    currentShareText = `🏆 حصلتُ${name} على ${pct}% (${correct} من ${total}) في تطبيق بحر من الأسئلة الوزارية — ثالث ثانوي علمي!
 3200 سؤال وزاري في 8 مواد مع التصحيح والشرح الفوري.
 جرّب التطبيق مجاناً الآن:
 ${APP_SHARE_URL}`;
   } else {
-    document.getElementById('shareModalTitle').textContent = '📤 مشاركة تطبيق الشامل الوزاري';
-    currentShareText = `🎓 تطبيق الشامل الوزاري — ثالث ثانوي علمي (المنهج اليمني)
+    document.getElementById('shareModalTitle').textContent = '📤 مشاركة تطبيق بحر من الأسئلة الوزارية';
+    currentShareText = `🎓 تطبيق بحر من الأسئلة الوزارية — ثالث ثانوي علمي (المنهج اليمني)
 3200 سؤال وزاري في 8 مواد (400 سؤال لكل مادة) مع التصحيح الفوري والشرح التفصيلي!
 تصميم: آدم سويد
 رابط التطبيق:
@@ -1193,7 +1285,7 @@ function fallbackCopy() {
 async function nativeShare() {
   try {
     if (navigator.share) {
-      await navigator.share({ title: 'الشامل الوزاري — ثالث ثانوي علمي', text: currentShareText, url: APP_SHARE_URL });
+      await navigator.share({ title: 'بحر من الأسئلة الوزارية — ثالث ثانوي علمي', text: currentShareText, url: APP_SHARE_URL });
       return;
     }
   } catch (e) { return; }
@@ -1205,7 +1297,54 @@ document.getElementById('shareCopyBtn').addEventListener('click', copyShareText)
 document.getElementById('shareSysBtn').addEventListener('click', nativeShare);
 document.getElementById('closeShareBtn').addEventListener('click', () => document.getElementById('shareModal').classList.add('hidden'));
 document.getElementById('shareModal').addEventListener('click', (e) => { if (e.target.id === 'shareModal') document.getElementById('shareModal').classList.add('hidden'); });
+function openContactModal() {
+  document.getElementById('phoneCopyStatus').classList.add('hidden');
+  document.getElementById('contactModal').classList.remove('hidden');
+}
+function copyPhoneNumber() {
+  const num = '785620160';
+  const done = () => document.getElementById('phoneCopyStatus').classList.remove('hidden');
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num).then(done).catch(() => { fallbackCopyText(num, done); });
+      return;
+    }
+  } catch (e) {}
+  fallbackCopyText(num, done);
+}
+function fallbackCopyText(txt, cb) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (cb) cb();
+  } catch (e) {}
+}
+document.getElementById('contactUsBtn').addEventListener('click', openContactModal);
+document.getElementById('footerContactBtn').addEventListener('click', openContactModal);
+document.getElementById('copyPhoneBtn').addEventListener('click', copyPhoneNumber);
+document.getElementById('closeContactBtn').addEventListener('click', () => document.getElementById('contactModal').classList.add('hidden'));
+document.getElementById('contactModal').addEventListener('click', (e) => { if (e.target.id === 'contactModal') document.getElementById('contactModal').classList.add('hidden'); });
 
+document.getElementById('loginLogoImg').src = APP_ICON_URI;
+document.getElementById('heroLogoImg').src = APP_ICON_URI;
+const THEME_KEY = 'adam_all8_2020_theme';
+function applyTheme(mode) {
+  const isDark = mode === 'dark';
+  document.body.classList.toggle('dark', isDark);
+  const tb = document.getElementById('themeToggleBtn');
+  if (tb) tb.textContent = isDark ? '☀️ نهاري' : '🌙 ليلي';
+  try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+}
+try { applyTheme(localStorage.getItem(THEME_KEY) || 'light'); } catch (e) {}
+document.getElementById('themeToggleBtn').addEventListener('click', () => {
+  applyTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
+});
 updateUserUI();
 if (state.userName) {
   document.getElementById('loginScreen').classList.add('hidden');
