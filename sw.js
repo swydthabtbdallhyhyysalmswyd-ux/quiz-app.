@@ -1,5 +1,5 @@
 // غيّر رقم الإصدار هنا عند كل تحديث (مثلاً v1 -> v2 -> v3) ليصل التحديث لجميع الأجهزة تلقائياً
-const CACHE_NAME = 'adam-quiz-v2';
+const CACHE_NAME = 'adam-quiz-v3';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
