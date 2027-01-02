@@ -235,11 +235,39 @@ body.dark .sr-item{background:#0f172a;border-color:#334155}
 body.dark .sr-exp{color:#cbd5e1}
 body.dark .stat-bar-bg{background:#1e293b}
 body.dark .advice-box{background:#1e293b;border-color:#3b82f6;color:#93c5fd}
+.tool-wide{grid-column:1/-1;padding:12px 14px;font-size:13.5px}
+.t-emerald{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;border-color:#047857;box-shadow:0 6px 16px rgba(5,150,105,.25)}
+.solver-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.solver-btn-cam{padding:11px 10px;border-radius:11px;border:1.5px solid #059669;background:#ecfdf5;color:#065f46;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px}
+.solver-btn-gal{padding:11px 10px;border-radius:11px;border:1.5px solid #0284c7;background:#f0f9ff;color:#075985;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px}
+.solver-preview{margin-top:10px;border:1.5px dashed #cbd5e1;border-radius:12px;padding:8px;text-align:center;background:#f8fafc}
+.solver-preview img{max-width:100%;max-height:220px;border-radius:9px;object-fit:contain;display:block;margin:0 auto 8px}
+.solver-row{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+@media(min-width:520px){.solver-row{grid-template-columns:1fr 1.3fr}}
+.solver-sel,.solver-inp{width:100%;padding:9px 11px;border-radius:10px;border:1.5px solid #cbd5e1;font-size:13px;font-weight:700;font-family:inherit;background:#fff;color:#0f172a;outline:none}
+.solver-sel:focus,.solver-inp:focus{border-color:#059669}
+.solver-go{width:100%;margin-top:10px;padding:12px;border-radius:12px;border:none;background:linear-gradient(135deg,#059669,#2563eb);color:#fff;font-size:14.5px;font-weight:800;box-shadow:0 6px 16px rgba(37,99,235,.22)}
+.solver-go:disabled{opacity:.6;cursor:not-allowed}
+.solver-loading{margin-top:12px;padding:14px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;font-size:13px;font-weight:800;text-align:center}
+.solver-res{margin-top:12px;padding:13px;border-radius:12px;background:#f8fafc;border:1.5px solid #cbd5e1;font-size:13.5px;line-height:1.8;color:#0f172a;word-break:break-word}
+.solver-res h4{margin:10px 0 4px;font-size:14px;color:#047857}
+.solver-err{margin-top:10px;padding:11px 12px;border-radius:11px;background:#fff1f2;border:1px solid #fecdd3;color:#be123c;font-size:12.5px;font-weight:700;line-height:1.65}
+.solver-cfg-toggle{margin-top:10px;background:none;border:none;color:#64748b;font-size:12px;font-weight:700;padding:4px 0;text-align:right}
+.solver-cfg-box{margin-top:6px;padding:10px;border-radius:10px;background:#f1f5f9;border:1px solid #cbd5e1;font-size:12px}
+body.dark .t-emerald{background:linear-gradient(135deg,#047857,#0f766e);border-color:#10b981;color:#fff}
+body.dark .solver-btn-cam{background:#064e3b;border-color:#10b981;color:#a7f3d0}
+body.dark .solver-btn-gal{background:#0c4a6e;border-color:#38bdf8;color:#bae6fd}
+body.dark .solver-preview{background:#0f172a;border-color:#334155}
+body.dark .solver-sel,body.dark .solver-inp{background:#1e293b;border-color:#334155;color:#f8fafc}
+body.dark .solver-res{background:#0f172a;border-color:#334155;color:#f1f5f9}
+body.dark .solver-res h4{color:#34d399}
+body.dark .solver-loading{background:#1e293b;border-color:#3b82f6;color:#93c5fd}
+body.dark .solver-err{background:#3b0d19;border-color:#881337;color:#fda4af}
+body.dark .solver-cfg-box{background:#1e293b;border-color:#334155;color:#cbd5e1}
 </style>
 <link rel="manifest" href="./manifest.json" />
-<link rel="icon" type="image/png" href="./icon.png" />
-<link rel="apple-touch-icon" href="./icon.png" />
-<meta name="theme-color" content="#0b1120" />
+<link rel="icon" href="./icon.png" />
+<meta name="theme-color" content="#1e3a8a" />
 </head>
 <body>
 <div id="app" class="wrap">
@@ -299,6 +327,7 @@ body.dark .advice-box{background:#1e293b;border-color:#3b82f6;color:#93c5fd}
 <section class="card">
 <h3 class="sec-label">أدوات التفوق الذكية</h3>
 <div class="tools-grid">
+<button id="solverToolBtn" type="button" class="tool-btn t-emerald tool-wide">📸 صوّر وحل ورقة امتحان (بالذكاء الاصطناعي)</button>
 <button id="mistakesToolBtn" type="button" class="tool-btn t-rose">🧠 أخطائي (<span id="mistakesCountBadge">0</span>)</button>
 <button id="favToolBtn" type="button" class="tool-btn t-amber">⭐ المفضلة (<span id="favCountBadge">0</span>)</button>
 <button id="searchToolBtn" type="button" class="tool-btn t-sky">🔍 بحث في الأسئلة</button>
@@ -514,6 +543,60 @@ body.dark .advice-box{background:#1e293b;border-color:#3b82f6;color:#93c5fd}
 <div class="share-btns">
 <button id="downloadCertBtn" type="button" class="btn-copy">⬇️ حفظ الشهادة كصورة (PNG)</button>
 <button id="shareCertImgBtn" type="button" class="btn-wa">📤 مشاركة الشهادة</button>
+</div>
+</div>
+</div>
+
+<div id="solverModal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+<h3 style="margin:0;font-size:15.5px;font-weight:800">📸 حل ورقة امتحان بالذكاء الاصطناعي</h3>
+<button id="closeSolverBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+<div class="modal-scroll" style="margin-top:4px">
+<p style="margin:0;font-size:12.5px;color:#64748b;line-height:1.55">صوّر أي ورقة امتحان أو سؤال من الكتاب وسأقوم بقراءتها وحلها لك خطوة بخطوة باللغة العربية.</p>
+<input id="solverCamInput" type="file" accept="image/*" capture="environment" class="hidden" />
+<input id="solverGalInput" type="file" accept="image/*" class="hidden" />
+<div class="solver-actions">
+<button id="solverCamBtn" type="button" class="solver-btn-cam">📷 تصوير بالكاميرا</button>
+<button id="solverGalBtn" type="button" class="solver-btn-gal">🖼️ من المعرض</button>
+</div>
+<div id="solverPreviewWrap" class="solver-preview hidden">
+<img id="solverPreviewImg" alt="معاينة ورقة الامتحان" />
+<button id="solverClearImgBtn" type="button" class="btn-home" style="font-size:11.5px;padding:5px 10px">🗑️ تغيير الصورة</button>
+</div>
+<div class="solver-row">
+<select id="solverSubjectSel" class="solver-sel">
+<option value="تلقائي">المادة: تحديد تلقائي</option>
+<option value="الفيزياء">الفيزياء</option>
+<option value="الكيمياء">الكيمياء</option>
+<option value="الرياضيات">الرياضيات</option>
+<option value="القرآن الكريم">القرآن الكريم</option>
+<option value="التربية الإسلامية">التربية الإسلامية</option>
+<option value="الأحياء">الأحياء</option>
+<option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+<option value="اللغة العربية">اللغة العربية</option>
+</select>
+<input id="solverNoteInp" type="text" class="solver-inp" placeholder="ملاحظة اختيارية (مثلاً: حل السؤال 2 فقط)" />
+</div>
+<button id="runSolveBtn" type="button" class="solver-go">✨ ابدأ حل الورقة الآن</button>
+<div id="solverLoading" class="solver-loading hidden">⏳ جاري قراءة ورقة الامتحان وحل الأسئلة خطوة بخطوة...</div>
+<div id="solverErrBox" class="solver-err hidden"></div>
+<div id="solverResultWrap" class="hidden">
+<div id="solverResultBox" class="solver-res"></div>
+<div class="share-btns" style="margin-top:8px">
+<button id="copySolverResBtn" type="button" class="btn-copy">📋 نسخ الحل</button>
+<button id="shareSolverResBtn" type="button" class="btn-wa">📤 مشاركة الحل</button>
+</div>
+</div>
+<button id="toggleSolverCfgBtn" type="button" class="solver-cfg-toggle">⚙️ إعدادات متقدمة (مفتاح احتياطي اختياري)</button>
+<div id="solverCfgBox" class="solver-cfg-box hidden">
+<div style="margin-bottom:6px;line-height:1.5">إذا لم يتم تفعيل المفتاح على الخادم بعد، يمكنك لصق مفتاح Gemini المجاني هنا لتجربة الحل فوراً:</div>
+<div style="display:flex;gap:6px">
+<input id="solverApiKeyInp" type="password" class="solver-inp" placeholder="AIza..." style="flex:1;padding:7px 9px;font-size:12px" />
+<button id="saveSolverKeyBtn" type="button" class="btn-home" style="padding:7px 11px">حفظ</button>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -1705,6 +1788,187 @@ document.getElementById('shareCertImgBtn').addEventListener('click', () => {
   } catch (e) { openShareModal(true); }
 });
 
+
+// --- مصوّر وحل أوراق الامتحانات بالذكاء الاصطناعي (v11) ---
+const SOLVER_KEY_STORAGE = 'adam_bahr_gemini_key';
+let solverImgData = null;
+let lastSolvedText = '';
+
+function openSolverModal() {
+  document.getElementById('solverModal').classList.remove('hidden');
+  try {
+    const k = localStorage.getItem(SOLVER_KEY_STORAGE) || '';
+    document.getElementById('solverApiKeyInp').value = k;
+  } catch (e) {}
+}
+
+function compressExamImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('تعذر قراءة الصورة.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('ملف الصورة غير صالح.'));
+      img.onload = () => {
+        const maxSide = 1280;
+        let w = img.width, h = img.height;
+        if (w > maxSide || h > maxSide) {
+          if (w >= h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+          else { w = Math.round((w * maxSide) / h); h = maxSide; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+        const base64 = dataUrl.split(',')[1] || '';
+        resolve({ dataUrl, base64, mimeType: 'image/jpeg' });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleSolverFile(file) {
+  if (!file) return;
+  const errBox = document.getElementById('solverErrBox');
+  errBox.classList.add('hidden');
+  try {
+    const res = await compressExamImage(file);
+    solverImgData = res;
+    document.getElementById('solverPreviewImg').src = res.dataUrl;
+    document.getElementById('solverPreviewWrap').classList.remove('hidden');
+    document.getElementById('solverResultWrap').classList.add('hidden');
+    showToast('✅ تم تجهيز صورة الورقة — اضغط ابدأ الحل');
+  } catch (e) {
+    errBox.textContent = e.message || 'تعذر تجهيز الصورة.';
+    errBox.classList.remove('hidden');
+  }
+}
+
+function formatSolutionHtml(txt) {
+  const esc = String(txt || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return esc
+    .replace(/^###\s*(.+)$/gm, '<h4>$1</h4>')
+    .replace(/^##\s*(.+)$/gm, '<h4>$1</h4>')
+    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+    .replace(/\r?\n/g, '<br>');
+}
+
+async function runExamSolver() {
+  const errBox = document.getElementById('solverErrBox');
+  const loadBox = document.getElementById('solverLoading');
+  const resWrap = document.getElementById('solverResultWrap');
+  const resBox = document.getElementById('solverResultBox');
+  const btn = document.getElementById('runSolveBtn');
+  errBox.classList.add('hidden');
+  if (!solverImgData || !solverImgData.base64) {
+    errBox.textContent = 'يرجى تصوير ورقة الامتحان أو اختيار صورة من المعرض أولاً.';
+    errBox.classList.remove('hidden');
+    return;
+  }
+  const subject = document.getElementById('solverSubjectSel').value;
+  const note = document.getElementById('solverNoteInp').value.trim();
+  let personalKey = '';
+  try { personalKey = (localStorage.getItem(SOLVER_KEY_STORAGE) || '').trim(); } catch (e) {}
+
+  btn.disabled = true;
+  loadBox.classList.remove('hidden');
+  resWrap.classList.add('hidden');
+  try {
+    let solutionText = '';
+    if (personalKey) {
+      const promptText = `أنت معلم خبير في المنهج اليمني للصف الثالث الثانوي العلمي. المادة: ${subject}. ${note ? 'ملاحظة الطالب: ' + note + '.' : ''} اقرأ جميع الأسئلة الظاهرة في صورة ورقة الامتحان بدقة، ثم قدّم الحل النموذجي الصحيح لكل سؤال مرقّماً وبخطوات واضحة ومختصرة باللغة العربية مع إبراز الإجابة النهائية لكل سؤال. إذا كانت الصورة غير واضحة اطلب إعادة التصوير بوضوح.`;
+      const resp = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(personalKey), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: promptText },
+              { inline_data: { mime_type: solverImgData.mimeType, data: solverImgData.base64 } }
+            ]
+          }]
+        })
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error((data.error && data.error.message) || 'تعذر الاتصال بخدمة الذكاء الاصطناعي.');
+      solutionText = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts)
+        ? data.candidates[0].content.parts.map(p => p.text || '').join('\n').trim() : '';
+    } else {
+      const resp = await fetch('/api/solve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ imageBase64: solverImgData.base64, mimeType: solverImgData.mimeType, subject, note })
+      });
+      const ctype = resp.headers.get('content-type') || '';
+      if (!ctype.includes('application/json')) {
+        throw new Error('خدمة الحل التلقائي تعمل بعد رفع التحديث إلى GitHub وتفعيل مفتاح GEMINI_API_KEY في Vercel (أو يمكنك إدخال مفتاح احتياطي من الإعدادات المتقدمة أسفل النافذة).');
+      }
+      const data = await resp.json();
+      if (!resp.ok || !data.ok) {
+        throw new Error(data.error || 'تعذر حل الورقة حالياً، تأكد من اتصال الإنترنت أو إعداد مفتاح الذكاء الاصطناعي.');
+      }
+      solutionText = data.solution || '';
+    }
+    if (!solutionText) throw new Error('لم يتم استلام حل واضح، جرّب التقاط صورة أوضح للورقة.');
+    lastSolvedText = solutionText;
+    resBox.innerHTML = formatSolutionHtml(solutionText);
+    resWrap.classList.remove('hidden');
+    playTone('win');
+  } catch (err) {
+    errBox.textContent = err.message || 'حدث خطأ أثناء الاتصال، تأكد من وجود إنترنت.';
+    errBox.classList.remove('hidden');
+  } finally {
+    loadBox.classList.add('hidden');
+    btn.disabled = false;
+  }
+}
+
+document.getElementById('solverToolBtn').addEventListener('click', openSolverModal);
+document.getElementById('closeSolverBtn').addEventListener('click', () => document.getElementById('solverModal').classList.add('hidden'));
+document.getElementById('solverModal').addEventListener('click', (e) => { if (e.target.id === 'solverModal') e.target.classList.add('hidden'); });
+document.getElementById('solverCamBtn').addEventListener('click', () => document.getElementById('solverCamInput').click());
+document.getElementById('solverGalBtn').addEventListener('click', () => document.getElementById('solverGalInput').click());
+document.getElementById('solverCamInput').addEventListener('change', (e) => { handleSolverFile(e.target.files[0]); e.target.value = ''; });
+document.getElementById('solverGalInput').addEventListener('change', (e) => { handleSolverFile(e.target.files[0]); e.target.value = ''; });
+document.getElementById('solverClearImgBtn').addEventListener('click', () => {
+  solverImgData = null;
+  document.getElementById('solverPreviewWrap').classList.add('hidden');
+  document.getElementById('solverResultWrap').classList.add('hidden');
+  document.getElementById('solverErrBox').classList.add('hidden');
+});
+document.getElementById('runSolveBtn').addEventListener('click', runExamSolver);
+document.getElementById('copySolverResBtn').addEventListener('click', () => {
+  if (!lastSolvedText) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lastSolvedText).then(() => showToast('✅ تم نسخ الحل')).catch(() => fallbackCopyText(lastSolvedText, () => showToast('✅ تم نسخ الحل')));
+  } else fallbackCopyText(lastSolvedText, () => showToast('✅ تم نسخ الحل'));
+});
+document.getElementById('shareSolverResBtn').addEventListener('click', () => {
+  if (!lastSolvedText) return;
+  const txt = '📸 حل ورقة امتحان عبر تطبيق بحر من الأسئلة الوزارية:\n\n' + lastSolvedText.slice(0, 1800);
+  if (navigator.share) {
+    navigator.share({ title: 'حل ورقة امتحان', text: txt }).catch(() => {});
+  } else {
+    window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+  }
+});
+document.getElementById('toggleSolverCfgBtn').addEventListener('click', () => {
+  document.getElementById('solverCfgBox').classList.toggle('hidden');
+});
+document.getElementById('saveSolverKeyBtn').addEventListener('click', () => {
+  const val = document.getElementById('solverApiKeyInp').value.trim();
+  try {
+    if (val) localStorage.setItem(SOLVER_KEY_STORAGE, val);
+    else localStorage.removeItem(SOLVER_KEY_STORAGE);
+  } catch (e) {}
+  showToast(val ? '✅ تم حفظ المفتاح الاحتياطي' : '🗑️ تم مسح المفتاح الاحتياطي');
+});
+
 document.getElementById('loginLogoImg').src = APP_ICON_URI;
 document.getElementById('heroLogoImg').src = APP_ICON_URI;
 const THEME_KEY = 'adam_all8_2020_theme';
@@ -1746,14 +2010,14 @@ if (state.userName) {
 </script>
 <script>
 if ('serviceWorker' in navigator) {
-  let reloaded = false;
-  navigator.serviceWorker.addEventListener('controllerchange', function() {
-    if (!reloaded) { reloaded = true; window.location.reload(); }
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (refreshing) return; refreshing = true; window.location.reload();
   });
-  window.addEventListener('load', function() {
-    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function(reg) {
-      reg.update().catch(function(){});
-    }).catch(function(){});
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .then((reg) => { try { reg.update(); } catch (e) {} })
+      .catch(() => {});
   });
 }
 </script>

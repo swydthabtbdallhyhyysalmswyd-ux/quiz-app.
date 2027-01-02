@@ -1,5 +1,5 @@
-// الإصدار 9: تحديث فوري تلقائي بدون احتباس في الكاش
-const CACHE_NAME = 'adam-quiz-v10';
+// الإصدار 11: تحديث فوري تلقائي + تمرير طلبات /api/ مباشرة إلى الخادم
+const CACHE_NAME = 'adam-quiz-v11';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 
 self.addEventListener('install', (event) => {
@@ -18,6 +18,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  try {
+    const url = new URL(event.request.url);
+    if (url.pathname.startsWith('/api/')) return;
+  } catch (e) {}
   event.respondWith(
     fetch(event.request, { cache: 'no-store' })
       .then((res) => {
