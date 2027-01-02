@@ -419,6 +419,54 @@ body.dark .note-body{background:#332106;border-color:#854d0e;color:#fde68a}
   .ps-key-item{border:1px solid #999;padding:5px 7px;border-radius:4px}
 }
 
+
+.t-emerald2{background:#ecfdf5;color:#065f46;border-color:#6ee7b7}
+.t-gold{background:#fefce8;color:#854d0e;border-color:#fde047}
+.t-blue2{background:#eff6ff;color:#1e40af;border-color:#93c5fd}
+.t-crimson{background:#fff1f2;color:#9f1239;border-color:#fda4af}
+body.dark .t-emerald2{background:#064e3b;border-color:#10b981;color:#a7f3d0}
+body.dark .t-gold{background:#422006;border-color:#ca8a04;color:#fef08a}
+body.dark .t-blue2{background:#172554;border-color:#2563eb;color:#bfdbfe}
+body.dark .t-crimson{background:#4c0519;border-color:#be123c;color:#fecdd3}
+body.sepia{background:#f5ecd7!important;color:#3b2f1e!important}
+body.sepia .card,body.sepia .modal-box{background:#fbf5e6!important;border-color:#e2d3b3!important;color:#3b2f1e!important}
+body.sepia .opt-btn{background:#fffaf0!important;border-color:#d6c39c!important;color:#3b2f1e!important}
+body.sepia .q-text,body.sepia .u-title{color:#2c2113!important}
+body.sepia .exp-box{background:#f3e7cb!important;border-color:#d6c39c!important;color:#3b2f1e!important}
+.read-tools{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.btn-read{padding:4px 8px;border-radius:8px;font-size:11.5px;font-weight:800;border:1px solid #cbd5e1;background:#f8fafc;color:#334155}
+.btn-read.on{background:#b45309;color:#fff;border-color:#92400e}
+body.dark .btn-read{background:#1e293b;border-color:#475569;color:#e2e8f0}
+.pt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;margin-top:8px}
+.pt-el{padding:6px 4px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f8fafc;text-align:center;cursor:pointer;transition:transform .1s}
+.pt-el:active{transform:scale(.95)}
+.pt-el.trans{background:#fffbeb;border-color:#fcd34d}
+.pt-el.nonm{background:#ecfdf5;border-color:#6ee7b7}
+.pt-el.noble{background:#faf5ff;border-color:#d8b4fe}
+.pt-el.alk{background:#fff1f2;border-color:#fda4af}
+.pt-el.active{box-shadow:0 0 0 2px #4f46e5}
+.pt-num{font-size:10px;font-weight:800;color:#64748b;display:block}
+.pt-sym{font-size:16px;font-weight:900;color:#0f172a;display:block;direction:ltr}
+.pt-name{font-size:10px;font-weight:700;color:#475569;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.dark .pt-el{background:#1e293b;border-color:#334155}
+body.dark .pt-el.trans{background:#332106;border-color:#b45309}
+body.dark .pt-el.nonm{background:#064e3b;border-color:#059669}
+body.dark .pt-el.noble{background:#2e1065;border-color:#7e22ce}
+body.dark .pt-el.alk{background:#4c0519;border-color:#be123c}
+body.dark .pt-sym{color:#f8fafc}
+body.dark .pt-name,body.dark .pt-num{color:#cbd5e1}
+.pt-detail{background:#eef2ff;border:1.5px solid #c7d2fe;border-radius:12px;padding:11px 12px;margin-bottom:8px;font-size:12.5px;line-height:1.65}
+body.dark .pt-detail{background:#1e1b4b;border-color:#4338ca;color:#f1f5f9}
+.gpa-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.gpa-field label{display:block;font-size:11.5px;font-weight:800;color:#475569;margin-bottom:3px}
+body.dark .gpa-field label{color:#cbd5e1}
+.gpa-inp{width:100%;padding:8px 10px;border-radius:9px;border:1.5px solid #cbd5e1;font-size:14px;font-weight:800;font-family:inherit;background:#f8fafc;color:#0f172a;text-align:center}
+body.dark .gpa-inp{background:#1e293b;border-color:#334155;color:#f8fafc}
+.gpa-res{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;border-radius:12px;padding:12px;text-align:center;margin-top:8px}
+.gpa-res b{font-size:24px;color:#fde047;display:block}
+.blitz-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:11px;background:#fefce8;border:1.5px solid #fde047;color:#854d0e;font-size:13px;font-weight:900;margin-bottom:10px}
+body.dark .blitz-bar{background:#422006;border-color:#ca8a04;color:#fef08a}
+
 </style>
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" href="./icon.png" />
@@ -504,6 +552,10 @@ body.dark .note-body{background:#332106;border-color:#854d0e;color:#fde68a}
 <button id="achToolBtn" type="button" class="tool-btn t-amber2">🏅 الأوسمة (<span id="achCountBadge">0</span>)</button>
 <button id="notesToolBtn" type="button" class="tool-btn t-cyan2">📝 ملاحظاتي (<span id="notesCountBadge">0</span>)</button>
 <button id="printToolBtn" type="button" class="tool-btn t-gray2">🖨️ ورقة امتحان PDF</button>
+<button id="periodicToolBtn" type="button" class="tool-btn t-emerald2">🧪 الجدول الدوري</button>
+<button id="blitzToolBtn" type="button" class="tool-btn t-gold">⚡ وضع البرق (<span id="blitzBestBadge">0</span>)</button>
+<button id="gpaToolBtn" type="button" class="tool-btn t-blue2">📊 حاسبة المعدل</button>
+<button id="rescueToolBtn" type="button" class="tool-btn t-crimson">🎯 خطة الإنقاذ</button>
 </div>
 </section>
 
@@ -584,7 +636,7 @@ body.dark .note-body{background:#332106;border-color:#854d0e;color:#fde68a}
 
 <div id="questionCard" class="card">
 <div class="q-head">
-<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span id="qTypeBadge" class="type-pill">اختيار من متعدد</span><button id="favToggleBtn" type="button" class="btn-fav">☆ حفظ</button><button id="flagToggleBtn" type="button" class="btn-flag hidden">🚩 مراجعة</button><button id="speakQBtn" type="button" class="btn-speak">🔊 استماع</button><button id="scratchOpenBtn" type="button" class="btn-scratch">🧮 سبورة وحاسبة</button><button id="qNoteBtn" type="button" class="btn-note">📝 ملاحظة</button></div>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span id="qTypeBadge" class="type-pill">اختيار من متعدد</span><button id="favToggleBtn" type="button" class="btn-fav">☆ حفظ</button><button id="flagToggleBtn" type="button" class="btn-flag hidden">🚩 مراجعة</button><button id="speakQBtn" type="button" class="btn-speak">🔊 استماع</button><button id="scratchOpenBtn" type="button" class="btn-scratch">🧮 سبورة وحاسبة</button><button id="qNoteBtn" type="button" class="btn-note">📝 ملاحظة</button><span class="read-tools"><button id="fontIncBtn" type="button" class="btn-read" title="تكبير الخط">A+</button><button id="fontDecBtn" type="button" class="btn-read" title="تصغير الخط">A−</button><button id="sepiaToggleBtn" type="button" class="btn-read" title="وضع القراءة المريحة">📜 مريح</button></span></div>
 <span id="qAnsweredCount" class="ans-cnt">تمت الإجابة: 0</span>
 </div>
 <div id="questionText" class="q-text"></div>
@@ -1033,6 +1085,83 @@ body.dark .note-body{background:#332106;border-color:#854d0e;color:#fde68a}
 <span>إرفاق نموذج الإجابة في صفحة منفصلة</span>
 </label>
 <button id="generatePrintBtn" type="button" class="btn-start" style="margin-top:4px">🖨️ تجهيز وطباعة / حفظ كـ PDF</button>
+</div>
+</div>
+</div>
+
+<div id="periodicModal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+<h3 style="margin:0;font-size:15.5px;font-weight:800">🧪 الجدول الدوري التفاعلي (أهم عناصر الكيمياء)</h3>
+<button id="closePeriodicBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+<input id="ptSearchInp" type="search" class="search-inp" placeholder="ابحث بالاسم أو الرمز أو العدد الذري... مثل: Fe، حديد، 26" style="margin-bottom:8px;padding:8px 11px;font-size:13px" />
+<div id="ptDetailBox" class="pt-detail">اضغط على أي عنصر بالأسفل لعرض عدده الذري، كتلته الذرية، توزيعه الإلكتروني، وأهم حالات تأكسده.</div>
+<div id="ptGrid" class="pt-grid modal-scroll"></div>
+</div>
+</div>
+
+<div id="blitzModal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+<h3 style="margin:0;font-size:15.5px;font-weight:800">⚡ وضع البرق — تحدي الـ 60 ثانية</h3>
+<button id="closeBlitzBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+<div class="blitz-bar">
+<span>⏱️ الوقت: <span id="blitzTimerTxt">60</span> ث</span>
+<span>✅ النتيجة: <span id="blitzScoreTxt">0</span></span>
+<span>🏆 الأعلى: <span id="blitzBestTxt">0</span></span>
+</div>
+<div id="blitzStartPane" style="text-align:center;padding:12px 4px">
+<p style="margin:0 0 12px;font-size:13px;color:#475569;line-height:1.6">أجب على أكبر عدد ممكن من أسئلة <b>«صح وخطأ»</b> خلال 60 ثانية فقط! كل إجابة صحيحة تمنحك نقطة وتنتقل للسؤال التالي فوراً.</p>
+<button id="startBlitzBtn" type="button" class="btn-start">⚡ ابدأ تحدي الـ 60 ثانية الآن</button>
+</div>
+<div id="blitzPlayPane" class="hidden">
+<div style="margin-bottom:6px"><span id="blitzUnitBadge" class="u-badge c-blue">المادة</span></div>
+<div id="blitzQText" class="q-text" style="min-height:70px"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+<button id="blitzTrueBtn" type="button" class="btn-act" style="background:#059669;padding:14px;font-size:15px">✓ صواب (صح)</button>
+<button id="blitzFalseBtn" type="button" class="btn-act" style="background:#e11d48;padding:14px;font-size:15px">✗ خطأ</button>
+</div>
+</div>
+<div id="blitzEndPane" class="hidden" style="text-align:center;padding:12px 4px">
+<div style="font-size:38px">⚡</div>
+<h4 id="blitzEndTitle" style="margin:6px 0;font-size:18px;font-weight:900">انتهى الوقت!</h4>
+<p id="blitzEndSub" style="margin:0 0 12px;font-size:13.5px;color:#475569;font-weight:700"></p>
+<button id="retryBlitzBtn" type="button" class="btn-start">🔄 العب جولة جديدة</button>
+</div>
+</div>
+</div>
+
+<div id="gpaModal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+<h3 style="margin:0;font-size:15.5px;font-weight:800">📊 حاسبة المعدل الوزاري المتوقع (8 مواد)</h3>
+<button id="closeGpaBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+<div class="modal-scroll" style="margin-top:2px">
+<p style="margin:0 0 6px;font-size:12px;color:#64748b">أدخل درجتك المتوقعة من 100 في كل مادة لحساب معدلك النهائي فوراً:</p>
+<div class="gpa-grid">
+<div class="gpa-field"><label>⚡ الفيزياء</label><input type="number" min="0" max="100" value="90" class="gpa-inp" data-gpa="physics" /></div>
+<div class="gpa-field"><label>🧪 الكيمياء</label><input type="number" min="0" max="100" value="90" class="gpa-inp" data-gpa="chemistry" /></div>
+<div class="gpa-field"><label>📐 الرياضيات</label><input type="number" min="0" max="100" value="90" class="gpa-inp" data-gpa="math" /></div>
+<div class="gpa-field"><label>🧬 الأحياء</label><input type="number" min="0" max="100" value="90" class="gpa-inp" data-gpa="biology" /></div>
+<div class="gpa-field"><label>📖 القرآن الكريم</label><input type="number" min="0" max="100" value="95" class="gpa-inp" data-gpa="quran" /></div>
+<div class="gpa-field"><label>🕌 التربية الإسلامية</label><input type="number" min="0" max="100" value="95" class="gpa-inp" data-gpa="islamic" /></div>
+<div class="gpa-field"><label>✍️ اللغة العربية</label><input type="number" min="0" max="100" value="90" class="gpa-inp" data-gpa="arabic" /></div>
+<div class="gpa-field"><label>🇬🇧 اللغة الإنجليزية</label><input type="number" min="0" max="100" value="90" class="gpa-inp" data-gpa="english" /></div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+<label style="font-size:12px;font-weight:800;white-space:nowrap">🎯 المعدل المطلوب (%):</label>
+<input id="gpaTargetInp" type="number" min="50" max="100" value="95" class="gpa-inp" style="max-width:90px" />
+<button id="gpaFillFromStatsBtn" type="button" class="btn-home" style="font-size:11.5px">📥 تعبئة من مستواي</button>
+</div>
+<div class="gpa-res">
+<span style="font-size:12px;color:#bfdbfe">معدلك الوزاري المتوقع</span>
+<b id="gpaPercentOut">91.25%</b>
+<div id="gpaSumOut" style="font-size:12px;color:#e2e8f0;margin-top:3px">المجموع: 730 / 800</div>
+<div id="gpaGapOut" style="font-size:12px;color:#a7f3d0;margin-top:4px;font-weight:700"></div>
+</div>
 </div>
 </div>
 </div>
@@ -3158,7 +3287,8 @@ const BACKUP_KEYS = [
   'adam_all8_2020_units', 'adam_bahr_wrong_ids', 'adam_bahr_fav_ids',
   'adam_bahr_daily_v1', 'adam_bahr_survival_best', 'adam_bahr_exam_date',
   'adam_all8_2020_theme', 'adam_bahr_sound',
-  'adam_bahr_notes_v1', 'adam_bahr_srs_v1', 'adam_bahr_ach_v1', 'adam_bahr_pomo_v1'
+  'adam_bahr_notes_v1', 'adam_bahr_srs_v1', 'adam_bahr_ach_v1', 'adam_bahr_pomo_v1',
+  'adam_bahr_blitz_best', 'adam_bahr_font_scale', 'adam_bahr_sepia'
 ];
 
 document.getElementById('backupToolBtn').addEventListener('click', () => document.getElementById('backupModal').classList.remove('hidden'));
@@ -3547,6 +3677,288 @@ document.getElementById('generatePrintBtn').addEventListener('click', () => {
 });
 
 
+
+// =========================================================
+// --- الميزات الخمس الخفيفة (v14 — أوفلاين 100%) ---
+// =========================================================
+
+// 1. تكبير وتصغير الخط + وضع القراءة المريحة (Sepia)
+const FONT_SCALE_KEY = 'adam_bahr_font_scale';
+const SEPIA_KEY = 'adam_bahr_sepia';
+let qFontScale = 16;
+try {
+  const sf = parseInt(localStorage.getItem(FONT_SCALE_KEY) || '16', 10);
+  if (sf >= 13 && sf <= 24) qFontScale = sf;
+} catch (e) {}
+
+function applyReadingPrefs() {
+  const qt = document.getElementById('questionText');
+  if (qt) qt.style.fontSize = qFontScale + 'px';
+  const oc = document.getElementById('optionsContainer');
+  if (oc) oc.style.fontSize = Math.max(13, qFontScale - 2) + 'px';
+  let isSepia = false;
+  try { isSepia = localStorage.getItem(SEPIA_KEY) === 'on'; } catch (e) {}
+  document.body.classList.toggle('sepia', isSepia && !document.body.classList.contains('dark'));
+  const sb = document.getElementById('sepiaToggleBtn');
+  if (sb) sb.classList.toggle('on', isSepia);
+}
+document.getElementById('fontIncBtn').addEventListener('click', () => {
+  qFontScale = Math.min(24, qFontScale + 2);
+  try { localStorage.setItem(FONT_SCALE_KEY, String(qFontScale)); } catch (e) {}
+  applyReadingPrefs();
+  showToast(`🔎 حجم الخط: ${qFontScale}px`);
+});
+document.getElementById('fontDecBtn').addEventListener('click', () => {
+  qFontScale = Math.max(13, qFontScale - 2);
+  try { localStorage.setItem(FONT_SCALE_KEY, String(qFontScale)); } catch (e) {}
+  applyReadingPrefs();
+  showToast(`🔎 حجم الخط: ${qFontScale}px`);
+});
+document.getElementById('sepiaToggleBtn').addEventListener('click', () => {
+  let isSepia = false;
+  try { isSepia = localStorage.getItem(SEPIA_KEY) === 'on'; } catch (e) {}
+  const next = !isSepia;
+  if (next && document.body.classList.contains('dark')) applyTheme('light');
+  try { localStorage.setItem(SEPIA_KEY, next ? 'on' : 'off'); } catch (e) {}
+  applyReadingPrefs();
+  showToast(next ? '📜 تم تفعيل وضع القراءة المريحة' : '☀️ تم إيقاف وضع القراءة المريحة');
+});
+
+// 2. الجدول الدوري التفاعلي (أهم عناصر منهج الكيمياء)
+const PERIODIC_ELEMENTS = [
+  [1,'H','هيدروجين','1.008','1s¹','+1, -1','nonm'],
+  [2,'He','هيليوم','4.003','1s²','0 (خامل)','noble'],
+  [3,'Li','ليثيوم','6.94','[He] 2s¹','+1','alk'],
+  [6,'C','كربون','12.01','[He] 2s² 2p²','+4, +2, -4','nonm'],
+  [7,'N','نيتروجين','14.01','[He] 2s² 2p³','-3, +3, +5','nonm'],
+  [8,'O','أكسجين','16.00','[He] 2s² 2p⁴','-2, -1','nonm'],
+  [9,'F','فلور','19.00','[He] 2s² 2p⁵','-1','nonm'],
+  [10,'Ne','نيون','20.18','[He] 2s² 2p⁶','0 (خامل)','noble'],
+  [11,'Na','صوديوم','22.99','[Ne] 3s¹','+1','alk'],
+  [12,'Mg','مغنيسيوم','24.31','[Ne] 3s²','+2','alk'],
+  [13,'Al','ألمنيوم','26.98','[Ne] 3s² 3p¹','+3','other'],
+  [14,'Si','سيليكون','28.09','[Ne] 3s² 3p²','+4, -4','other'],
+  [15,'P','فسفور','30.97','[Ne] 3s² 3p³','-3, +3, +5','nonm'],
+  [16,'S','كبريت','32.06','[Ne] 3s² 3p⁴','-2, +4, +6','nonm'],
+  [17,'Cl','كلور','35.45','[Ne] 3s² 3p⁵','-1, +1, +5, +7','nonm'],
+  [18,'Ar','أرجون','39.95','[Ne] 3s² 3p⁶','0 (خامل)','noble'],
+  [19,'K','بوتاسيوم','39.10','[Ar] 4s¹','+1','alk'],
+  [20,'Ca','كالسيوم','40.08','[Ar] 4s²','+2','alk'],
+  [21,'Sc','سكانديوم','44.96','[Ar] 4s² 3d¹','+3 فقط','trans'],
+  [22,'Ti','تيتانيوم','47.87','[Ar] 4s² 3d²','+2, +3, +4','trans'],
+  [23,'V','فاناديوم','50.94','[Ar] 4s² 3d³','+2, +3, +4, +5','trans'],
+  [24,'Cr','كروم','52.00','[Ar] 4s¹ 3d⁵ (شاذ)','+2, +3, +6','trans'],
+  [25,'Mn','منجنيز','54.94','[Ar] 4s² 3d⁵','+2, +3, +4, +6, +7','trans'],
+  [26,'Fe','حديد','55.85','[Ar] 4s² 3d⁶','+2, +3, +6','trans'],
+  [27,'Co','كوبلت','58.93','[Ar] 4s² 3d⁷','+2, +3','trans'],
+  [28,'Ni','نيكل','58.69','[Ar] 4s² 3d⁸','+2, +3','trans'],
+  [29,'Cu','نحاس','63.55','[Ar] 4s¹ 3d¹⁰ (شاذ)','+1, +2','trans'],
+  [30,'Zn','خارصين','65.38','[Ar] 4s² 3d¹⁰','+2 فقط (غير انتقالي)','trans'],
+  [35,'Br','بروم','79.90','[Ar] 4s² 3d¹⁰ 4p⁵','-1, +1, +5','nonm'],
+  [47,'Ag','فضة','107.87','[Kr] 5s¹ 4d¹⁰','+1','trans'],
+  [53,'I','يود','126.90','[Kr] 5s² 4d¹⁰ 5p⁵','-1, +5, +7','nonm'],
+  [79,'Au','ذهب','196.97','[Xe] 6s¹ 4f¹⁴ 5d¹⁰','+1, +3','trans'],
+  [80,'Hg','زئبق','200.59','[Xe] 6s² 4f¹⁴ 5d¹⁰','+1, +2','trans'],
+  [82,'Pb','رصاص','207.2','[Xe] 6s² 4f¹⁴ 5d¹⁰ 6p²','+2, +4','other'],
+  [92,'U','يورانيوم','238.03','[Rn] 7s² 5f³ 6d¹','+4, +6 (مشع)','trans']
+];
+
+function renderPeriodicTable(filterStr) {
+  const q = (filterStr || '').trim().toLowerCase();
+  const list = q ? PERIODIC_ELEMENTS.filter(e =>
+    String(e[0]) === q || e[1].toLowerCase().includes(q) || e[2].includes(q)
+  ) : PERIODIC_ELEMENTS;
+  const grid = document.getElementById('ptGrid');
+  grid.innerHTML = list.map(e => `
+    <div class="pt-el ${e[6]}" data-z="${e[0]}">
+      <span class="pt-num">${e[0]}</span>
+      <span class="pt-sym">${e[1]}</span>
+      <span class="pt-name">${e[2]}</span>
+    </div>
+  `).join('');
+  grid.querySelectorAll('.pt-el').forEach(card => {
+    card.addEventListener('click', () => {
+      const z = parseInt(card.dataset.z, 10);
+      const el = PERIODIC_ELEMENTS.find(x => x[0] === z);
+      if (!el) return;
+      grid.querySelectorAll('.pt-el').forEach(c => c.classList.toggle('active', c === card));
+      document.getElementById('ptDetailBox').innerHTML = `
+        <div style="font-size:15px;font-weight:900;margin-bottom:4px">${el[2]} (<span dir="ltr">${el[1]}</span>) — العدد الذري: <b>${el[0]}</b></div>
+        <div>⚖️ الكتلة الذرية: <b>${el[3]}</b></div>
+        <div>⚛️ التوزيع الإلكتروني: <span class="chem">${el[4]}</span></div>
+        <div>⚡ حالات التأكسد الشائعة: <b dir="ltr">${el[5]}</b></div>
+      `;
+    });
+  });
+}
+document.getElementById('periodicToolBtn').addEventListener('click', () => {
+  document.getElementById('ptSearchInp').value = '';
+  renderPeriodicTable('');
+  document.getElementById('periodicModal').classList.remove('hidden');
+});
+document.getElementById('closePeriodicBtn').addEventListener('click', () => document.getElementById('periodicModal').classList.add('hidden'));
+document.getElementById('periodicModal').addEventListener('click', (e) => { if (e.target.id === 'periodicModal') e.target.classList.add('hidden'); });
+document.getElementById('ptSearchInp').addEventListener('input', (e) => renderPeriodicTable(e.target.value));
+
+// 3. وضع «البرق» (تحدي الـ 60 ثانية — صح وخطأ)
+const BLITZ_BEST_KEY = 'adam_bahr_blitz_best';
+let blitzState = { timerId: null, sec: 60, score: 0, pool: [], idx: 0 };
+
+function getBlitzBest() {
+  try { return parseInt(localStorage.getItem(BLITZ_BEST_KEY) || '0', 10) || 0; } catch (e) { return 0; }
+}
+function updateBlitzBestUI() {
+  const best = getBlitzBest();
+  const b1 = document.getElementById('blitzBestBadge');
+  if (b1) b1.textContent = String(best);
+  const b2 = document.getElementById('blitzBestTxt');
+  if (b2) b2.textContent = String(best);
+}
+function stopBlitzTimer() {
+  if (blitzState.timerId) { clearInterval(blitzState.timerId); blitzState.timerId = null; }
+}
+function showNextBlitzQ() {
+  if (blitzState.idx >= blitzState.pool.length) {
+    blitzState.pool = shuffleArr(blitzState.pool);
+    blitzState.idx = 0;
+  }
+  const q = blitzState.pool[blitzState.idx];
+  const ub = document.getElementById('blitzUnitBadge');
+  ub.textContent = q.meta.short;
+  ub.className = 'u-badge ' + q.meta.badgeBg;
+  const qt = document.getElementById('blitzQText');
+  qt.className = 'q-text' + (q.meta.subject === 'english' ? ' ltr' : '');
+  qt.innerHTML = q.prompt;
+}
+function answerBlitz(pickedIdx) {
+  if (!blitzState.timerId) return;
+  const q = blitzState.pool[blitzState.idx];
+  if (q && pickedIdx === q.correctIndex) {
+    blitzState.score += 1;
+    document.getElementById('blitzScoreTxt').textContent = String(blitzState.score);
+    playTone('ok');
+  } else {
+    playTone('bad');
+  }
+  blitzState.idx += 1;
+  showNextBlitzQ();
+}
+function startBlitzRound() {
+  stopBlitzTimer();
+  const tfPool = getAllQuestionsFlat().filter(q => q.type === 'tf');
+  if (!tfPool.length) { showToast('جاري تجهيز الأسئلة...'); return; }
+  blitzState.pool = shuffleArr(tfPool);
+  blitzState.idx = 0;
+  blitzState.score = 0;
+  blitzState.sec = 60;
+  document.getElementById('blitzScoreTxt').textContent = '0';
+  document.getElementById('blitzTimerTxt').textContent = '60';
+  document.getElementById('blitzStartPane').classList.add('hidden');
+  document.getElementById('blitzEndPane').classList.add('hidden');
+  document.getElementById('blitzPlayPane').classList.remove('hidden');
+  showNextBlitzQ();
+  blitzState.timerId = setInterval(() => {
+    blitzState.sec -= 1;
+    document.getElementById('blitzTimerTxt').textContent = String(blitzState.sec);
+    if (blitzState.sec <= 0) {
+      stopBlitzTimer();
+      playTone('win');
+      const prevBest = getBlitzBest();
+      if (blitzState.score > prevBest) {
+        try { localStorage.setItem(BLITZ_BEST_KEY, String(blitzState.score)); } catch (e) {}
+      }
+      updateBlitzBestUI();
+      state.points += blitzState.score * 3;
+      savePoints();
+      updateRankUI();
+      document.getElementById('blitzPlayPane').classList.add('hidden');
+      document.getElementById('blitzEndPane').classList.remove('hidden');
+      document.getElementById('blitzEndTitle').textContent = blitzState.score > prevBest ? '🏆 رقم قياسي جديد!' : '⚡ انتهى وقت البرق!';
+      document.getElementById('blitzEndSub').textContent = `أجبت بشكل صحيح على ${blitzState.score} سؤالاً خلال 60 ثانية (+${blitzState.score * 3} نقطة).`;
+    }
+  }, 1000);
+}
+document.getElementById('blitzToolBtn').addEventListener('click', () => {
+  stopBlitzTimer();
+  updateBlitzBestUI();
+  document.getElementById('blitzStartPane').classList.remove('hidden');
+  document.getElementById('blitzPlayPane').classList.add('hidden');
+  document.getElementById('blitzEndPane').classList.add('hidden');
+  document.getElementById('blitzModal').classList.remove('hidden');
+});
+document.getElementById('closeBlitzBtn').addEventListener('click', () => { stopBlitzTimer(); document.getElementById('blitzModal').classList.add('hidden'); });
+document.getElementById('blitzModal').addEventListener('click', (e) => { if (e.target.id === 'blitzModal') { stopBlitzTimer(); e.target.classList.add('hidden'); } });
+document.getElementById('startBlitzBtn').addEventListener('click', startBlitzRound);
+document.getElementById('retryBlitzBtn').addEventListener('click', startBlitzRound);
+document.getElementById('blitzTrueBtn').addEventListener('click', () => answerBlitz(0));
+document.getElementById('blitzFalseBtn').addEventListener('click', () => answerBlitz(1));
+
+// 4. حاسبة المعدل الوزاري المتوقع
+function recalcGpa() {
+  const inputs = document.querySelectorAll('.gpa-inp[data-gpa]');
+  let sum = 0;
+  inputs.forEach(inp => {
+    let v = parseFloat(inp.value);
+    if (isNaN(v) || v < 0) v = 0;
+    if (v > 100) v = 100;
+    sum += v;
+  });
+  const pct = sum / 8;
+  const target = parseFloat(document.getElementById('gpaTargetInp').value) || 95;
+  document.getElementById('gpaPercentOut').textContent = pct.toFixed(2) + '%';
+  document.getElementById('gpaSumOut').textContent = `المجموع: ${Math.round(sum)} / 800`;
+  const diff = (target * 8) - sum;
+  const gapEl = document.getElementById('gpaGapOut');
+  if (diff <= 0) {
+    gapEl.textContent = `🎉 ممتاز! أنت محقق لهدفك (${target}%) وتتفوق عليه بـ ${Math.abs(Math.round(diff))} درجة.`;
+  } else {
+    gapEl.textContent = `🎯 للوصول إلى ${target}% تحتاج زيادة ${Math.ceil(diff)} درجة إجمالاً (بمعدل +${(diff / 8).toFixed(1)} لكل مادة).`;
+  }
+}
+document.getElementById('gpaToolBtn').addEventListener('click', () => {
+  recalcGpa();
+  document.getElementById('gpaModal').classList.remove('hidden');
+});
+document.getElementById('closeGpaBtn').addEventListener('click', () => document.getElementById('gpaModal').classList.add('hidden'));
+document.getElementById('gpaModal').addEventListener('click', (e) => { if (e.target.id === 'gpaModal') e.target.classList.add('hidden'); });
+document.querySelectorAll('.gpa-inp[data-gpa], #gpaTargetInp').forEach(inp => inp.addEventListener('input', recalcGpa));
+document.getElementById('gpaFillFromStatsBtn').addEventListener('click', () => {
+  document.querySelectorAll('.gpa-inp[data-gpa]').forEach(inp => {
+    const subj = inp.dataset.gpa;
+    const units = UNIT_META.filter(u => u.subject === subj);
+    let tot = 0, cor = 0;
+    units.forEach(u => {
+      const r = state.unitResults[u.key];
+      if (r && r.total) { tot += r.total; cor += r.correct; }
+    });
+    if (tot > 0) inp.value = String(Math.round((cor / tot) * 100));
+  });
+  recalcGpa();
+  showToast('📥 تم تعبئة الدرجات من سجل أدائك الفعلي');
+});
+
+// 5. مولّد «خطة الإنقاذ» حسب أضعف 3 وحدات
+document.getElementById('rescueToolBtn').addEventListener('click', () => {
+  const ranked = UNIT_META.map(u => {
+    const r = state.unitResults[u.key];
+    return { u, pct: r ? r.pct : -1 };
+  });
+  const practiced = ranked.filter(x => x.pct >= 0).sort((a, b) => a.pct - b.pct);
+  const weak3 = practiced.length >= 3
+    ? practiced.slice(0, 3)
+    : practiced.concat(ranked.filter(x => x.pct < 0).slice(0, 3 - practiced.length));
+  let pool = [];
+  weak3.forEach(item => {
+    const arr = ALL_BANKS[item.u.key] || [];
+    pool = pool.concat(arr);
+  });
+  if (!pool.length) { showToast('جاري تجهيز الأسئلة...'); return; }
+  const names = weak3.map(x => x.u.short).join(' • ');
+  showToast(`🎯 بدأت خطة الإنقاذ لأضعف 3 وحدات: ${names}`);
+  startQuiz(shuffleArr(pool).slice(0, 20), null, { examMode: false });
+});
+
+
 document.getElementById('loginLogoImg').src = APP_ICON_URI;
 document.getElementById('heroLogoImg').src = APP_ICON_URI;
 const THEME_KEY = 'adam_all8_2020_theme';
@@ -3607,6 +4019,8 @@ function hydrateUnit(u) {
     updateSrsBadgeUI();
     updateAchBadgeUI();
     updatePomoUI();
+    updateBlitzBestUI();
+    applyReadingPrefs();
     checkIncomingChallengeLink();
   } catch (err) {
     const el = document.getElementById('selectedSummaryText');
