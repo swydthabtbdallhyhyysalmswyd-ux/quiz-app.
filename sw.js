@@ -1,5 +1,5 @@
-// Service Worker v24 — Offline-First (No Offline Block) + Background Update
-const CACHE_NAME = 'bahr-asela-v24';
+// Service Worker v25 — Offline-First (No Offline Block) + Background Update
+const CACHE_NAME = 'bahr-asela-v25';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 
 self.addEventListener('install', (event) => {

@@ -1188,6 +1188,10 @@ body.dark .chart7-lbl{color:#94a3b8}
 <span>إرفاق نموذج الإجابة في صفحة منفصلة</span>
 </label>
 <button id="generatePrintBtn" type="button" class="btn-start" style="margin-top:4px">🖨️ تجهيز وطباعة / حفظ كـ PDF</button>
+<div class="share-btns" style="margin-top:8px">
+<button id="exportPrintHtmlBtn" type="button" class="btn-copy">💾 تحميل الورقة كملف HTML مستقل (للفتح والطباعة)</button>
+<button id="copyPrintTextBtn" type="button" class="btn-wa">📋 نسخ / مشاركة نص ورقة الامتحان</button>
+</div>
 </div>
 </div>
 </div>
@@ -4049,42 +4053,86 @@ document.getElementById('printToolBtn').addEventListener('click', () => document
 document.getElementById('closePrintBtn').addEventListener('click', () => document.getElementById('printModal').classList.add('hidden'));
 document.getElementById('printModal').addEventListener('click', (e) => { if (e.target.id === 'printModal') e.target.classList.add('hidden'); });
 
-document.getElementById('generatePrintBtn').addEventListener('click', () => {
+function buildPrintSheetData() {
   const subj = document.getElementById('printSubjSel').value;
   const cnt = parseInt(document.getElementById('printCountSel').value, 10) || 20;
   const withKey = document.getElementById('printWithKeyChk').checked;
-  let pool = getAllQuestionsFlat();
-  if (subj !== 'all') pool = pool.filter(q => q.meta && q.meta.subject === subj);
-  const picked = shuffleArr(pool).slice(0, Math.min(cnt, pool.length));
-  if (!picked.length) { showToast('لا توجد أسئلة متاحة.'); return; }
+  const qs = pickQuestionsBySubject(subj, cnt);
+  if (!qs.length) return null;
+  const subjName = subj === 'all' ? 'شامل جميع المواد' : (SUBJECT_META[subj]?.name || subj);
+  let htmlStr = '<div class="ps-head"><h2>بحر من الأسئلة الوزارية — ورقة امتحان تدريبية</h2><div class="ps-meta"><span>المادة: ' + escHtml(subjName) + '</span><span>الطالب: ' + escHtml(state.userName || 'طالب') + '</span><span>عدد الأسئلة: ' + qs.length + '</span></div></div>';
+  qs.forEach((q, i) => {
+    const opts = q.type === 0 ? ['صواب (صح)', 'خطأ'] : (q.options || []);
+    htmlStr += '<div class="ps-q"><b>' + (i + 1) + '. </b>' + stripTagsKeepText(q.prompt) + '<div class="ps-opts">' + opts.map((o, j) => '<div>' + ['أ','ب','ج','د'][j] + ') ' + stripTagsKeepText(o) + '</div>').join('') + '</div></div>';
+  });
+  if (withKey) {
+    htmlStr += '<div class="ps-key"><h3 style="text-align:center">نموذج الإجابة الصحيحة</h3><div class="ps-key-grid">' + qs.map((q, i) => {
+      const ans = q.type === 0 ? (q.answer === 0 ? 'صواب' : 'خطأ') : (['أ','ب','ج','د'][q.answer] || '');
+      return '<div class="ps-key-item"><b>' + (i + 1) + ':</b> ' + ans + '</div>';
+    }).join('') + '</div></div>';
+  }
+  let plainText = 'بحر من الأسئلة الوزارية — ورقة امتحان (' + subjName + ')
+الطالب: ' + (state.userName || 'طالب') + '
+------------------------
+';
+  qs.forEach((q, i) => {
+    const opts = q.type === 0 ? ['صواب (صح)', 'خطأ'] : (q.options || []);
+    plainText += (i + 1) + '. ' + stripTagsKeepText(q.prompt) + '
+' + opts.map((o, j) => '   ' + ['أ','ب','ج','د'][j] + ') ' + stripTagsKeepText(o)).join('
+') + '
 
-  const subjName = document.getElementById('printSubjSel').selectedOptions[0].textContent;
-  const letters = ['أ', 'ب', 'ج', 'د'];
-  const qsHtml = picked.map((q, i) => {
-    const isEn = q.meta.subject === 'english';
-    const lets = isEn ? ['A', 'B', 'C', 'D'] : letters;
-    return `<div class="ps-q">
-      <div><b>${i + 1}.</b> ${q.prompt}</div>
-      <div class="ps-opts">${q.options.map((o, idx) => `<div>(${lets[idx] || idx + 1}) ${o}</div>`).join('')}</div>
-    </div>`;
-  }).join('');
-
-  const keyHtml = withKey ? `<div class="ps-key">
-    <div class="ps-head"><h2>نموذج الإجابة — ${subjName}</h2></div>
-    <div class="ps-key-grid">${picked.map((q, i) => `<div class="ps-key-item"><b>س${i + 1}:</b> ${q.options[q.correctIndex]}</div>`).join('')}</div>
-  </div>` : '';
-
-  document.getElementById('printSheet').innerHTML = `
-    <div class="ps-head">
-      <h2>نموذج امتحان وزاري — الصف الثالث الثانوي العلمي</h2>
-      <div>المادة: <b>${subjName}</b> • عدد الأسئلة: <b>${picked.length}</b> • تطبيق بحر من الأسئلة الوزارية</div>
-      <div class="ps-meta"><span>اسم الطالب: ....................................</span><span>التاريخ: ${getTodayDateStr()}</span><span>الدرجة: ..... / ${picked.length}</span></div>
-    </div>
-    ${qsHtml}
-    ${keyHtml}
-  `;
+';
+  });
+  if (withKey) {
+    plainText += '--- نموذج الإجابة ---
+' + qs.map((q, i) => {
+      const ans = q.type === 0 ? (q.answer === 0 ? 'صواب' : 'خطأ') : (['أ','ب','ج','د'][q.answer] || '');
+      return (i + 1) + ': ' + ans;
+    }).join(' | ');
+  }
+  return { subj, subjName, qs, htmlStr, plainText };
+}
+document.getElementById('generatePrintBtn').addEventListener('click', () => {
+  const data = buildPrintSheetData();
+  if (!data) { showToast('لا توجد أسئلة متاحة.'); return; }
+  const sheet = document.getElementById('printSheet');
+  sheet.innerHTML = data.htmlStr;
   document.getElementById('printModal').classList.add('hidden');
-  setTimeout(() => window.print(), 150);
+  setTimeout(() => {
+    try { window.print(); } catch (e) {}
+    showToast('إذا لم تفتح نافذة الطباعة، استخدم زر تحميل HTML أو نسخ النص.');
+  }, 120);
+});
+document.getElementById('exportPrintHtmlBtn').addEventListener('click', () => {
+  const data = buildPrintSheetData();
+  if (!data) { showToast('لا توجد أسئلة متاحة.'); return; }
+  const docHtml = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>ورقة امتحان — ' + escHtml(data.subjName) + '</title><style>body{font-family:Tahoma,Arial,sans-serif;direction:rtl;padding:18px;color:#0f172a;background:#fff}.ps-head{text-align:center;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:14px}.ps-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;margin-top:6px}.ps-q{margin-bottom:12px;font-size:13.5px;line-height:1.65;page-break-inside:avoid}.ps-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin-top:4px;padding-right:14px}.ps-key{page-break-before:always;margin-top:20px}.ps-key-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12px;margin-top:10px}.ps-key-item{border:1px solid #94a3b8;padding:5px 7px;border-radius:6px}.print-bar{text-align:center;margin-bottom:14px}.print-bar button{padding:10px 18px;font-size:14px;font-weight:700;background:#4f46e5;color:#fff;border:none;border-radius:10px;cursor:pointer}@media print{.print-bar{display:none}}</style></head><body><div class="print-bar"><button onclick="window.print()">🖨️ طباعة / حفظ كـ PDF</button></div>' + data.htmlStr + '</body></html>';
+  const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'exam-' + data.subj + '-' + data.qs.length + '.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  showToast('✓ تم تحميل ملف الورقة HTML. افتحه في Chrome لحفظه PDF.');
+});
+document.getElementById('copyPrintTextBtn').addEventListener('click', async () => {
+  const data = buildPrintSheetData();
+  if (!data) { showToast('لا توجد أسئلة متاحة.'); return; }
+  try {
+    await navigator.clipboard.writeText(data.plainText);
+    showToast('✓ تم نسخ نص ورقة الامتحان بالكامل.');
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = data.plainText;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast('✓ تم نسخ نص ورقة الامتحان.');
+  }
 });
 
 
