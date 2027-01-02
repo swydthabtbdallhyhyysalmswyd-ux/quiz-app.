@@ -368,6 +368,57 @@ body.dark .formula-card h4{color:#93c5fd}
 body.dark .formula-item{border-color:#1e293b}
 body.dark .formula-eq{background:#1e1b4b;color:#c7d2fe}
 
+
+.t-lime{background:#f7fee7;color:#3f6212;border-color:#d9f99d}
+.t-cyan2{background:#ecfeff;color:#155e75;border-color:#a5f3fc}
+.t-violet2{background:#f5f3ff;color:#5b21b6;border-color:#ddd6fe}
+.t-amber2{background:#fffbeb;color:#92400e;border-color:#fde68a}
+.t-gray2{background:#f8fafc;color:#1e293b;border-color:#cbd5e1}
+body.dark .t-lime{background:#1a2e05;border-color:#4d7c0f;color:#bef264}
+body.dark .t-cyan2{background:#083344;border-color:#0e7490;color:#67e8f9}
+body.dark .t-violet2{background:#2e1065;border-color:#6d28d9;color:#c4b5fd}
+body.dark .t-amber2{background:#451a03;border-color:#b45309;color:#fcd34d}
+body.dark .t-gray2{background:#1e293b;border-color:#475569;color:#e2e8f0}
+.pomo-float{position:fixed;top:10px;left:10px;z-index:75;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;background:#0f172a;color:#fff;font-size:12px;font-weight:800;box-shadow:0 6px 18px rgba(15,23,42,.3);border:1px solid rgba(255,255,255,.18);cursor:pointer}
+.pomo-float.break{background:#047857}
+.pomo-box{text-align:center;padding:12px 6px}
+.pomo-time{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;color:#0f172a;margin:8px 0}
+body.dark .pomo-time{color:#f8fafc}
+.pomo-btns{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn-note{padding:4px 9px;border-radius:99px;font-size:11.5px;font-weight:800;border:1px solid #d9f99d;background:#f7fee7;color:#3f6212}
+.btn-note.has{background:#65a30d;color:#fff;border-color:#4d7c0f}
+body.dark .btn-note{background:#1a2e05;border-color:#4d7c0f;color:#bef264}
+body.dark .btn-note.has{background:#4d7c0f;color:#fff}
+.ach-grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:520px){.ach-grid{grid-template-columns:repeat(2,1fr)}}
+.ach-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1.5px solid #e2e8f0;background:#f8fafc;opacity:.58}
+.ach-item.unlocked{opacity:1;border-color:#f59e0b;background:#fffbeb}
+.ach-ico{font-size:26px;flex-shrink:0}
+.ach-info b{display:block;font-size:13px;color:#0f172a}
+.ach-info span{display:block;font-size:11.5px;color:#64748b;margin-top:2px}
+body.dark .ach-item{background:#0f172a;border-color:#334155}
+body.dark .ach-item.unlocked{background:#332106;border-color:#d97706}
+body.dark .ach-info b{color:#f8fafc}
+body.dark .ach-info span{color:#94a3b8}
+.note-card{border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.note-body{margin-top:6px;padding:8px 10px;border-radius:9px;background:#fefce8;border:1px solid #fef08a;color:#713f12;font-size:12.5px;line-height:1.6;white-space:pre-wrap}
+body.dark .note-card{background:#0f172a;border-color:#334155}
+body.dark .note-body{background:#332106;border-color:#854d0e;color:#fde68a}
+#printSheet{display:none}
+@media print{
+  body{background:#fff!important;color:#000!important}
+  #app,#pomoFloat{display:none!important}
+  #printSheet{display:block!important;font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#000;padding:10px}
+  .ps-head{text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:14px}
+  .ps-head h2{margin:0 0 4px;font-size:18px}
+  .ps-meta{display:flex;justify-content:space-between;font-size:12px;margin-top:6px}
+  .ps-q{margin-bottom:12px;page-break-inside:avoid;font-size:13px;line-height:1.6}
+  .ps-opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin-top:4px;padding-right:14px}
+  .ps-key{page-break-before:always}
+  .ps-key-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;margin-top:10px}
+  .ps-key-item{border:1px solid #999;padding:5px 7px;border-radius:4px}
+}
+
 </style>
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" href="./icon.png" />
@@ -448,6 +499,11 @@ body.dark .formula-eq{background:#1e1b4b;color:#c7d2fe}
 <button id="survivalToolBtn" type="button" class="tool-btn t-red">❤️ وضع البقاء (<span id="survivalBestBadge">0</span>)</button>
 <button id="formulasToolBtn" type="button" class="tool-btn t-yellow">📖 ملخص القوانين</button>
 <button id="backupToolBtn" type="button" class="tool-btn t-slate">💾 نسخ احتياطي</button>
+<button id="srsToolBtn" type="button" class="tool-btn t-violet2">🧠 مراجعة ذكية (<span id="srsDueBadge">0</span>)</button>
+<button id="pomoToolBtn" type="button" class="tool-btn t-lime">🍅 مؤقت التركيز</button>
+<button id="achToolBtn" type="button" class="tool-btn t-amber2">🏅 الأوسمة (<span id="achCountBadge">0</span>)</button>
+<button id="notesToolBtn" type="button" class="tool-btn t-cyan2">📝 ملاحظاتي (<span id="notesCountBadge">0</span>)</button>
+<button id="printToolBtn" type="button" class="tool-btn t-gray2">🖨️ ورقة امتحان PDF</button>
 </div>
 </section>
 
@@ -528,7 +584,7 @@ body.dark .formula-eq{background:#1e1b4b;color:#c7d2fe}
 
 <div id="questionCard" class="card">
 <div class="q-head">
-<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span id="qTypeBadge" class="type-pill">اختيار من متعدد</span><button id="favToggleBtn" type="button" class="btn-fav">☆ حفظ</button><button id="flagToggleBtn" type="button" class="btn-flag hidden">🚩 مراجعة</button><button id="speakQBtn" type="button" class="btn-speak">🔊 استماع</button><button id="scratchOpenBtn" type="button" class="btn-scratch">🧮 سبورة وحاسبة</button></div>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span id="qTypeBadge" class="type-pill">اختيار من متعدد</span><button id="favToggleBtn" type="button" class="btn-fav">☆ حفظ</button><button id="flagToggleBtn" type="button" class="btn-flag hidden">🚩 مراجعة</button><button id="speakQBtn" type="button" class="btn-speak">🔊 استماع</button><button id="scratchOpenBtn" type="button" class="btn-scratch">🧮 سبورة وحاسبة</button><button id="qNoteBtn" type="button" class="btn-note">📝 ملاحظة</button></div>
 <span id="qAnsweredCount" class="ans-cnt">تمت الإجابة: 0</span>
 </div>
 <div id="questionText" class="q-text"></div>
@@ -888,6 +944,95 @@ body.dark .formula-eq{background:#1e1b4b;color:#c7d2fe}
 </div>
 <div class="modal-btns">
 <button id="closeBackupBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+</div>
+</div>
+
+<div id="pomoModal" class="modal-bg hidden">
+<div class="modal-box">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+<h3 style="margin:0;font-size:16px;font-weight:800">🍅 مؤقت التركيز الذكي (بومودورو)</h3>
+<button id="closePomoBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+<div class="pomo-box">
+<div id="pomoModeLabel" style="font-size:13px;font-weight:800;color:#4f46e5">📚 جلسة تركيز (25 دقيقة)</div>
+<div id="pomoTimeDisplay" class="pomo-time">25:00</div>
+<div style="font-size:12px;color:#64748b;font-weight:700">جلسات التركيز المنجزة اليوم: <b id="pomoSessionsCount">0</b></div>
+<div class="pomo-btns">
+<button id="pomoStartPauseBtn" type="button" class="btn-act" style="background:#4f46e5">▶️ ابدأ</button>
+<button id="pomoResetBtn" type="button" class="btn-home" style="padding:10px 14px">🔄 إعادة</button>
+<button id="pomoSwitchModeBtn" type="button" class="btn-home" style="padding:10px 14px">☕ تبديل (تركيز/راحة)</button>
+</div>
+<p style="margin:10px 0 0;font-size:11.5px;color:#64748b">يمكنك إغلاق هذه النافذة ومتابعة حل الأسئلة؛ سيستمر المؤقت في الشريط العائم بالأعلى.</p>
+</div>
+</div>
+</div>
+
+<div id="achModal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+<h3 style="margin:0;font-size:16px;font-weight:800">🏅 لوحة الأوسمة والإنجازات</h3>
+<button id="closeAchBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+<div id="achSummaryText" style="font-size:12px;font-weight:800;color:#64748b;margin-bottom:8px"></div>
+<div id="achGrid" class="ach-grid modal-scroll"></div>
+</div>
+</div>
+
+<div id="qNoteModal" class="modal-bg hidden">
+<div class="modal-box">
+<h3 style="margin:0 0 6px;font-size:16px;font-weight:800">📝 ملاحظتي على هذا السؤال</h3>
+<p id="qNotePromptPreview" style="margin:0 0 8px;font-size:12px;color:#64748b;line-height:1.5"></p>
+<textarea id="qNoteTextarea" rows="4" class="solver-inp" placeholder="اكتب طريقتك الخاصة في الحفظ أو القانون المستخدم..." style="resize:vertical;line-height:1.6"></textarea>
+<div class="modal-btns">
+<button id="deleteQNoteBtn" type="button" class="btn-home" style="color:#be123c">🗑️ حذف</button>
+<button id="closeQNoteBtn" type="button" class="btn-home">إلغاء</button>
+<button id="saveQNoteBtn" type="button" class="btn-act" style="background:#4f46e5;padding:8px 14px;font-size:12.5px">حفظ الملاحظة</button>
+</div>
+</div>
+</div>
+
+<div id="notesListModal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+<h3 style="margin:0;font-size:16px;font-weight:800">📝 دفتر ملاحظاتي المحفوظة</h3>
+<button id="closeNotesListBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+<div id="notesListBody" class="modal-scroll"></div>
+</div>
+</div>
+
+<div id="printModal" class="modal-bg hidden">
+<div class="modal-box">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+<h3 style="margin:0;font-size:16px;font-weight:800">🖨️ مولّد ورقة امتحان للطباعة (PDF)</h3>
+<button id="closePrintBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+<div style="display:flex;flex-direction:column;gap:9px">
+<label style="font-size:12.5px;font-weight:800">المادة:</label>
+<select id="printSubjSel" class="solver-sel">
+<option value="all">شامل جميع المواد</option>
+<option value="physics">⚡ الفيزياء</option>
+<option value="chemistry">🧪 الكيمياء</option>
+<option value="math">📐 الرياضيات</option>
+<option value="quran">📖 القرآن الكريم</option>
+<option value="islamic">🕌 التربية الإسلامية</option>
+<option value="biology">🧬 الأحياء</option>
+<option value="english">🇬🇧 اللغة الإنجليزية</option>
+<option value="arabic">✍️ اللغة العربية</option>
+</select>
+<label style="font-size:12.5px;font-weight:800">عدد الأسئلة في الورقة:</label>
+<select id="printCountSel" class="solver-sel">
+<option value="10">10 أسئلة</option>
+<option value="20" selected>20 سؤالاً</option>
+<option value="30">30 سؤالاً</option>
+<option value="50">50 سؤالاً</option>
+</select>
+<label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700">
+<input id="printWithKeyChk" type="checkbox" checked />
+<span>إرفاق نموذج الإجابة في صفحة منفصلة</span>
+</label>
+<button id="generatePrintBtn" type="button" class="btn-start" style="margin-top:4px">🖨️ تجهيز وطباعة / حفظ كـ PDF</button>
 </div>
 </div>
 </div>
@@ -1681,6 +1826,12 @@ function renderQuestion() {
     favBtn.classList.toggle('on', isFav);
     favBtn.textContent = isFav ? '⭐ محفوظ' : '☆ حفظ';
   }
+  const noteBtn = document.getElementById('qNoteBtn');
+  if (noteBtn) {
+    const hasN = Boolean(getQuestionNotes()[q.id]);
+    noteBtn.classList.toggle('has', hasN);
+    noteBtn.textContent = hasN ? '📝 ملاحظة ✓' : '📝 ملاحظة';
+  }
   const flagBtn = document.getElementById('flagToggleBtn');
   if (flagBtn) {
     flagBtn.classList.toggle('hidden', !state.examMode);
@@ -1728,6 +1879,7 @@ function renderQuestion() {
       state.answers[q.id] = picked;
       if (picked === q.correctIndex) {
         state.wrongIds.delete(q.id);
+        recordSrsResult(q.id, true);
         playTone('ok');
         if (state.survivalMode) {
           state.survivalStreak += 1;
@@ -1735,6 +1887,7 @@ function renderQuestion() {
         }
       } else {
         state.wrongIds.add(q.id);
+        recordSrsResult(q.id, false);
         playTone('bad');
         if (state.survivalMode) {
           state.survivalHearts -= 1;
@@ -1878,6 +2031,7 @@ function finishQuiz() {
   state.lastDurationSec = durationSec;
   state.reviewFilter = wrongCount > 0 ? 'wrong' : 'all';
   if (pct >= 70) playTone('win');
+  checkAndUnlockAchievements(pct, total);
   renderReviewList();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -3267,7 +3421,8 @@ const BACKUP_KEYS = [
   'adam_all8_2000_pts', 'adam_all8_2020_user', 'adam_all8_2020_history',
   'adam_all8_2020_units', 'adam_bahr_wrong_ids', 'adam_bahr_fav_ids',
   'adam_bahr_daily_v1', 'adam_bahr_survival_best', 'adam_bahr_exam_date',
-  'adam_all8_2020_theme', 'adam_bahr_sound'
+  'adam_all8_2020_theme', 'adam_bahr_sound',
+  'adam_bahr_notes_v1', 'adam_bahr_srs_v1', 'adam_bahr_ach_v1', 'adam_bahr_pomo_v1'
 ];
 
 document.getElementById('backupToolBtn').addEventListener('click', () => document.getElementById('backupModal').classList.remove('hidden'));
@@ -3311,6 +3466,352 @@ document.getElementById('importBackupFile').addEventListener('change', (e) => {
 });
 
 
+
+// =========================================================
+// --- الميزات الخمس الاحترافية (v15 — أوفلاين 100%) ---
+// =========================================================
+
+// 1. مؤقت التركيز الذكي (Pomodoro Timer)
+const POMO_KEY = 'adam_bahr_pomo_v1';
+let pomoState = { mode: 'work', secLeft: 25 * 60, running: false, timerId: null };
+
+function loadPomoData() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(POMO_KEY) || '{}');
+    if (raw.date === getTodayDateStr()) return raw;
+  } catch (e) {}
+  return { date: getTodayDateStr(), sessions: 0 };
+}
+function savePomoData(d) {
+  try { localStorage.setItem(POMO_KEY, JSON.stringify(d)); } catch (e) {}
+}
+function updatePomoUI() {
+  const txt = formatMMSS(pomoState.secLeft);
+  const disp = document.getElementById('pomoTimeDisplay');
+  if (disp) disp.textContent = txt;
+  const lbl = document.getElementById('pomoModeLabel');
+  if (lbl) lbl.textContent = pomoState.mode === 'work' ? '📚 جلسة تركيز (25 دقيقة)' : '☕ استراحة قصيرة (5 دقائق)';
+  const btn = document.getElementById('pomoStartPauseBtn');
+  if (btn) btn.textContent = pomoState.running ? '⏸️ إيقاف مؤقت' : '▶️ ابدأ';
+  const sc = document.getElementById('pomoSessionsCount');
+  if (sc) sc.textContent = String(loadPomoData().sessions || 0);
+  const fl = document.getElementById('pomoFloat');
+  const flt = document.getElementById('pomoFloatTime');
+  if (fl && flt) {
+    flt.textContent = txt;
+    fl.classList.toggle('break', pomoState.mode !== 'work');
+    fl.classList.toggle('hidden', !pomoState.running);
+  }
+}
+function tickPomo() {
+  pomoState.secLeft -= 1;
+  if (pomoState.secLeft <= 0) {
+    clearInterval(pomoState.timerId);
+    pomoState.timerId = null;
+    pomoState.running = false;
+    playTone('win');
+    if (pomoState.mode === 'work') {
+      const d = loadPomoData();
+      d.sessions = (d.sessions || 0) + 1;
+      savePomoData(d);
+      pomoState.mode = 'break';
+      pomoState.secLeft = 5 * 60;
+      showToast('🍅 أحسنت! أنهيت جلسة تركيز — خذ 5 دقائق راحة.');
+      checkAndUnlockAchievements(0, 0);
+    } else {
+      pomoState.mode = 'work';
+      pomoState.secLeft = 25 * 60;
+      showToast('📚 انتهت الاستراحة — جاهز لجلسة تركيز جديدة!');
+    }
+  }
+  updatePomoUI();
+}
+document.getElementById('pomoToolBtn').addEventListener('click', () => {
+  updatePomoUI();
+  document.getElementById('pomoModal').classList.remove('hidden');
+});
+document.getElementById('pomoFloat').addEventListener('click', () => {
+  updatePomoUI();
+  document.getElementById('pomoModal').classList.remove('hidden');
+});
+document.getElementById('closePomoBtn').addEventListener('click', () => document.getElementById('pomoModal').classList.add('hidden'));
+document.getElementById('pomoModal').addEventListener('click', (e) => { if (e.target.id === 'pomoModal') e.target.classList.add('hidden'); });
+document.getElementById('pomoStartPauseBtn').addEventListener('click', () => {
+  if (pomoState.running) {
+    clearInterval(pomoState.timerId);
+    pomoState.timerId = null;
+    pomoState.running = false;
+  } else {
+    pomoState.running = true;
+    pomoState.timerId = setInterval(tickPomo, 1000);
+  }
+  updatePomoUI();
+});
+document.getElementById('pomoResetBtn').addEventListener('click', () => {
+  clearInterval(pomoState.timerId);
+  pomoState.timerId = null;
+  pomoState.running = false;
+  pomoState.secLeft = pomoState.mode === 'work' ? 25 * 60 : 5 * 60;
+  updatePomoUI();
+});
+document.getElementById('pomoSwitchModeBtn').addEventListener('click', () => {
+  clearInterval(pomoState.timerId);
+  pomoState.timerId = null;
+  pomoState.running = false;
+  pomoState.mode = pomoState.mode === 'work' ? 'break' : 'work';
+  pomoState.secLeft = pomoState.mode === 'work' ? 25 * 60 : 5 * 60;
+  updatePomoUI();
+});
+
+// 2. دفتر ملاحظاتي على الأسئلة
+const NOTES_KEY = 'adam_bahr_notes_v1';
+function getQuestionNotes() {
+  try { return JSON.parse(localStorage.getItem(NOTES_KEY) || '{}') || {}; } catch (e) { return {}; }
+}
+function saveQuestionNotes(obj) {
+  try { localStorage.setItem(NOTES_KEY, JSON.stringify(obj)); } catch (e) {}
+  updateNotesBadgeUI();
+}
+function updateNotesBadgeUI() {
+  const b = document.getElementById('notesCountBadge');
+  if (b) b.textContent = String(Object.keys(getQuestionNotes()).length);
+}
+let activeNoteQId = null;
+document.getElementById('qNoteBtn').addEventListener('click', () => {
+  const q = state.questions[state.currentIndex];
+  if (!q) return;
+  activeNoteQId = q.id;
+  document.getElementById('qNotePromptPreview').textContent = stripHtmlTags(q.prompt).slice(0, 120);
+  document.getElementById('qNoteTextarea').value = getQuestionNotes()[q.id] || '';
+  document.getElementById('qNoteModal').classList.remove('hidden');
+  document.getElementById('qNoteTextarea').focus();
+});
+document.getElementById('closeQNoteBtn').addEventListener('click', () => document.getElementById('qNoteModal').classList.add('hidden'));
+document.getElementById('qNoteModal').addEventListener('click', (e) => { if (e.target.id === 'qNoteModal') e.target.classList.add('hidden'); });
+document.getElementById('saveQNoteBtn').addEventListener('click', () => {
+  if (!activeNoteQId) return;
+  const txt = document.getElementById('qNoteTextarea').value.trim();
+  const notes = getQuestionNotes();
+  if (txt) notes[activeNoteQId] = txt;
+  else delete notes[activeNoteQId];
+  saveQuestionNotes(notes);
+  document.getElementById('qNoteModal').classList.add('hidden');
+  renderQuestion();
+  checkAndUnlockAchievements(0, 0);
+  showToast(txt ? '✅ تم حفظ ملاحظتك على السؤال' : '🗑️ تم مسح الملاحظة');
+});
+document.getElementById('deleteQNoteBtn').addEventListener('click', () => {
+  if (!activeNoteQId) return;
+  const notes = getQuestionNotes();
+  delete notes[activeNoteQId];
+  saveQuestionNotes(notes);
+  document.getElementById('qNoteModal').classList.add('hidden');
+  renderQuestion();
+  showToast('🗑️ تم حذف الملاحظة');
+});
+
+function renderNotesListModal() {
+  const notes = getQuestionNotes();
+  const keys = Object.keys(notes);
+  const body = document.getElementById('notesListBody');
+  if (!keys.length) {
+    body.innerHTML = '<div style="text-align:center;font-size:13px;color:#64748b;padding:20px">لا توجد ملاحظات محفوظة بعد.<br>اضغط زر <b>«📝 ملاحظة»</b> داخل أي سؤال لتدوين ملاحظاتك هنا.</div>';
+    return;
+  }
+  const byId = new Map();
+  getAllQuestionsFlat().forEach(q => byId.set(q.id, q));
+  body.innerHTML = keys.map(id => {
+    const q = byId.get(id);
+    if (!q) return '';
+    return `<div class="note-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px">
+        <span class="u-badge ${q.meta.badgeBg}">${q.meta.short}</span>
+        <button type="button" data-del-note="${id}" class="btn-home" style="font-size:11px;padding:3px 8px;color:#be123c">🗑️ حذف</button>
+      </div>
+      <div style="font-size:13px;font-weight:800;line-height:1.5">${q.prompt}</div>
+      <div class="sr-ans">✓ الإجابة: ${q.options[q.correctIndex]}</div>
+      <div class="note-body">📝 ${notes[id].replace(/</g, '&lt;')}</div>
+    </div>`;
+  }).join('');
+  body.querySelectorAll('[data-del-note]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const n = getQuestionNotes();
+      delete n[btn.dataset.delNote];
+      saveQuestionNotes(n);
+      renderNotesListModal();
+    });
+  });
+}
+document.getElementById('notesToolBtn').addEventListener('click', () => {
+  renderNotesListModal();
+  document.getElementById('notesListModal').classList.remove('hidden');
+});
+document.getElementById('closeNotesListBtn').addEventListener('click', () => document.getElementById('notesListModal').classList.add('hidden'));
+document.getElementById('notesListModal').addEventListener('click', (e) => { if (e.target.id === 'notesListModal') e.target.classList.add('hidden'); });
+
+// 3. المراجعة الذكية للأخطاء (التكرار المتباعد — Spaced Repetition)
+const SRS_KEY = 'adam_bahr_srs_v1';
+function loadSrsMap() {
+  try { return JSON.parse(localStorage.getItem(SRS_KEY) || '{}') || {}; } catch (e) { return {}; }
+}
+function saveSrsMap(m) {
+  try { localStorage.setItem(SRS_KEY, JSON.stringify(m)); } catch (e) {}
+  updateSrsBadgeUI();
+}
+function recordSrsResult(qId, isCorrect) {
+  const m = loadSrsMap();
+  const now = Date.now();
+  if (!isCorrect) {
+    // Reset mastery streak; due immediately
+    m[qId] = { streak: 0, due: now };
+    saveSrsMap(m);
+  } else if (m[qId]) {
+    const nextStreak = (m[qId].streak || 0) + 1;
+    if (nextStreak >= 2) {
+      // Mastered after 2 consecutive correct answers!
+      delete m[qId];
+    } else {
+      // Due again in 12 hours (or immediately if user wants smart review)
+      m[qId] = { streak: nextStreak, due: now + (12 * 3600 * 1000) };
+    }
+    saveSrsMap(m);
+  }
+}
+function getSrsDueQuestions() {
+  const m = loadSrsMap();
+  const ids = new Set(Object.keys(m));
+  // Also include any wrongIds not yet in SRS
+  state.wrongIds.forEach(id => ids.add(id));
+  if (!ids.size) return [];
+  const all = getAllQuestionsFlat();
+  return all.filter(q => ids.has(q.id));
+}
+function updateSrsBadgeUI() {
+  const b = document.getElementById('srsDueBadge');
+  if (b) b.textContent = String(getSrsDueQuestions().length);
+}
+document.getElementById('srsToolBtn').addEventListener('click', () => {
+  const list = getSrsDueQuestions();
+  if (!list.length) {
+    showToast('🎉 ممتاز! لا توجد أخطاء بحاجة لمراجعة ذكية حالياً.');
+    return;
+  }
+  showToast(`🧠 بدأت المراجعة الذكية (${list.length} سؤال) — أجب صحيحاً مرتين لإتقان كل سؤال!`);
+  startQuiz(shuffleArr(list).slice(0, 25), null, { examMode: false });
+});
+
+// 4. نظام الأوسمة والإنجازات (Achievements)
+const ACH_KEY = 'adam_bahr_ach_v1';
+const ACH_LIST = [
+  { id: 'first_win', ico: '🌟', title: 'البداية القوية', desc: 'أكمل أول اختبار بنجاح (60% فأكثر).' },
+  { id: 'perfect_100', ico: '🏆', title: 'بطل الـ 100%', desc: 'احصل على العلامة الكاملة 100% في اختبار (10 أسئلة فأكثر).' },
+  { id: 'pts_500', ico: '🥇', title: 'الرتبة الذهبية', desc: 'اجمع 500 نقطة أو أكثر في التطبيق.' },
+  { id: 'streak_3', ico: '🔥', title: 'ملتزم 3 أيام', desc: 'حافظ على التحدي اليومي لـ 3 أيام متتالية.' },
+  { id: 'streak_7', ico: '⚡', title: 'أسطورة الأسبوع', desc: 'حافظ على التحدي اليومي لـ 7 أيام متتالية.' },
+  { id: 'surv_15', ico: '❤️', title: 'الناجي البطل', desc: 'حقق سلسلة 15 إجابة صحيحة في وضع البقاء.' },
+  { id: 'notes_3', ico: '📝', title: 'الطالب المنظّم', desc: 'دوّن 3 ملاحظات شخصية على الأسئلة.' },
+  { id: 'pomo_1', ico: '🍅', title: 'سيد التركيز', desc: 'أكمل جلسة تركيز كاملة في مؤقت بومودورو.' }
+];
+function loadUnlockedAch() {
+  try { return new Set(JSON.parse(localStorage.getItem(ACH_KEY) || '[]')); } catch (e) { return new Set(); }
+}
+function saveUnlockedAch(setObj) {
+  try { localStorage.setItem(ACH_KEY, JSON.stringify([...setObj])); } catch (e) {}
+  updateAchBadgeUI();
+}
+function updateAchBadgeUI() {
+  const b = document.getElementById('achCountBadge');
+  if (b) b.textContent = `${loadUnlockedAch().size}/${ACH_LIST.length}`;
+}
+function checkAndUnlockAchievements(lastPct, lastTotal) {
+  const unlocked = loadUnlockedAch();
+  const newly = [];
+  const daily = loadDailyData();
+  const notesCnt = Object.keys(getQuestionNotes()).length;
+  const pomoSess = loadPomoData().sessions || 0;
+  const survBest = getSurvivalBest();
+
+  const checks = [
+    ['first_win', lastTotal > 0 && lastPct >= 60],
+    ['perfect_100', lastTotal >= 10 && lastPct === 100],
+    ['pts_500', state.points >= 500],
+    ['streak_3', (daily.bestStreak || 0) >= 3],
+    ['streak_7', (daily.bestStreak || 0) >= 7],
+    ['surv_15', survBest >= 15],
+    ['notes_3', notesCnt >= 3],
+    ['pomo_1', pomoSess >= 1]
+  ];
+  checks.forEach(([id, cond]) => {
+    if (cond && !unlocked.has(id)) {
+      unlocked.add(id);
+      const meta = ACH_LIST.find(a => a.id === id);
+      if (meta) newly.push(meta);
+    }
+  });
+  if (newly.length) {
+    saveUnlockedAch(unlocked);
+    showToast(`🏅 وسام جديد مفتوح: ${newly[0].ico} ${newly[0].title}!`);
+  }
+}
+document.getElementById('achToolBtn').addEventListener('click', () => {
+  const unlocked = loadUnlockedAch();
+  document.getElementById('achSummaryText').textContent = `فتحت ${unlocked.size} من أصل ${ACH_LIST.length} أوسمة تفوق:`;
+  document.getElementById('achGrid').innerHTML = ACH_LIST.map(a => {
+    const ok = unlocked.has(a.id);
+    return `<div class="ach-item ${ok ? 'unlocked' : ''}">
+      <div class="ach-ico">${a.ico}</div>
+      <div class="ach-info"><b>${a.title} ${ok ? '✓' : '🔒'}</b><span>${a.desc}</span></div>
+    </div>`;
+  }).join('');
+  document.getElementById('achModal').classList.remove('hidden');
+});
+document.getElementById('closeAchBtn').addEventListener('click', () => document.getElementById('achModal').classList.add('hidden'));
+document.getElementById('achModal').addEventListener('click', (e) => { if (e.target.id === 'achModal') e.target.classList.add('hidden'); });
+
+// 5. مولّد أوراق امتحانات للطباعة (PDF)
+document.getElementById('printToolBtn').addEventListener('click', () => document.getElementById('printModal').classList.remove('hidden'));
+document.getElementById('closePrintBtn').addEventListener('click', () => document.getElementById('printModal').classList.add('hidden'));
+document.getElementById('printModal').addEventListener('click', (e) => { if (e.target.id === 'printModal') e.target.classList.add('hidden'); });
+
+document.getElementById('generatePrintBtn').addEventListener('click', () => {
+  const subj = document.getElementById('printSubjSel').value;
+  const cnt = parseInt(document.getElementById('printCountSel').value, 10) || 20;
+  const withKey = document.getElementById('printWithKeyChk').checked;
+  let pool = getAllQuestionsFlat();
+  if (subj !== 'all') pool = pool.filter(q => q.meta && q.meta.subject === subj);
+  const picked = shuffleArr(pool).slice(0, Math.min(cnt, pool.length));
+  if (!picked.length) { showToast('لا توجد أسئلة متاحة.'); return; }
+
+  const subjName = document.getElementById('printSubjSel').selectedOptions[0].textContent;
+  const letters = ['أ', 'ب', 'ج', 'د'];
+  const qsHtml = picked.map((q, i) => {
+    const isEn = q.meta.subject === 'english';
+    const lets = isEn ? ['A', 'B', 'C', 'D'] : letters;
+    return `<div class="ps-q">
+      <div><b>${i + 1}.</b> ${q.prompt}</div>
+      <div class="ps-opts">${q.options.map((o, idx) => `<div>(${lets[idx] || idx + 1}) ${o}</div>`).join('')}</div>
+    </div>`;
+  }).join('');
+
+  const keyHtml = withKey ? `<div class="ps-key">
+    <div class="ps-head"><h2>نموذج الإجابة — ${subjName}</h2></div>
+    <div class="ps-key-grid">${picked.map((q, i) => `<div class="ps-key-item"><b>س${i + 1}:</b> ${q.options[q.correctIndex]}</div>`).join('')}</div>
+  </div>` : '';
+
+  document.getElementById('printSheet').innerHTML = `
+    <div class="ps-head">
+      <h2>نموذج امتحان وزاري — الصف الثالث الثانوي العلمي</h2>
+      <div>المادة: <b>${subjName}</b> • عدد الأسئلة: <b>${picked.length}</b> • تطبيق بحر من الأسئلة الوزارية</div>
+      <div class="ps-meta"><span>اسم الطالب: ....................................</span><span>التاريخ: ${getTodayDateStr()}</span><span>الدرجة: ..... / ${picked.length}</span></div>
+    </div>
+    ${qsHtml}
+    ${keyHtml}
+  `;
+  document.getElementById('printModal').classList.add('hidden');
+  setTimeout(() => window.print(), 150);
+});
+
+
 document.getElementById('loginLogoImg').src = APP_ICON_URI;
 document.getElementById('heroLogoImg').src = APP_ICON_URI;
 const THEME_KEY = 'adam_all8_2020_theme';
@@ -3348,6 +3849,10 @@ if (state.userName) {
     updateDailyStreakUI();
     updateSurvivalUI();
     updateCountdownUI();
+    updateNotesBadgeUI();
+    updateSrsBadgeUI();
+    updateAchBadgeUI();
+    updatePomoUI();
     checkIncomingChallengeLink();
   } catch (err) {
     document.getElementById('selectedSummaryText').textContent = 'تعذر تحميل الأسئلة.';
@@ -3367,5 +3872,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+<div id="pomoFloat" class="pomo-float hidden">🍅 <span id="pomoFloatTime">25:00</span></div>
+<div id="printSheet"></div>
 </body>
 </html>
