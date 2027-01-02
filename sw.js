@@ -1,5 +1,5 @@
-// Service Worker v9 — Lightweight & Non-Blocking
-const CACHE_NAME = 'bahr-asela-v12';
+// Service Worker v13 — Network-First for HTML (instant fresh updates, offline fallback)
+const CACHE_NAME = 'bahr-asela-v13';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 
 self.addEventListener('install', (event) => {
@@ -25,23 +25,24 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      if (cached) {
-        // Update silently in background without blocking
-        fetch(req).then((resp) => {
-          if (resp && resp.ok) {
-            caches.open(CACHE_NAME).then((c) => c.put(req, resp.clone())).catch(() => {});
-          }
-        }).catch(() => {});
-        return cached;
-      }
-      return fetch(req).then((resp) => {
+  if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html')) {
+    event.respondWith(
+      fetch(req).then((resp) => {
         if (resp && resp.ok) {
           caches.open(CACHE_NAME).then((c) => c.put(req, resp.clone())).catch(() => {});
         }
         return resp;
-      }).catch(() => caches.match('./index.html'));
-    })
+      }).catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(req).then((cached) => cached || fetch(req).then((resp) => {
+      if (resp && resp.ok) {
+        caches.open(CACHE_NAME).then((c) => c.put(req, resp.clone())).catch(() => {});
+      }
+      return resp;
+    }).catch(() => caches.match('./index.html')))
   );
 });

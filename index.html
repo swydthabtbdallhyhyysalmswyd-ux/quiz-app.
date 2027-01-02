@@ -3589,42 +3589,28 @@ function hydrateUnit(u) {
   ALL_BANKS[u.key] = out;
 }
 
-(async () => {
+(function bootApp() {
   try {
+    COMPACT_BANKS = COMPACT_BANKS_DATA || {};
+    // Hydrate all 40 units immediately (fast ~30ms without regex on plain text)
+    for (let i = 0; i < UNIT_META.length; i++) {
+      hydrateUnit(UNIT_META[i]);
+    }
+    _flatCache = null;
+    _byIdCache = null;
     updateRankUI();
+    updateStartUI();
     updateDailyStreakUI();
     updateSurvivalUI();
     updateCountdownUI();
     updateNotesBadgeUI();
+    updateSrsBadgeUI();
     updateAchBadgeUI();
     updatePomoUI();
-
-    COMPACT_BANKS = await unpackBanks();
-
-    // Hydrate physics first so home screen is usable immediately
-    const firstBatch = UNIT_META.filter(u => u.subject === state.activeSubjTab);
-    const restBatch = UNIT_META.filter(u => u.subject !== state.activeSubjTab);
-    firstBatch.forEach(hydrateUnit);
-    updateStartUI();
-
-    // Hydrate remaining units in small non-blocking chunks (5 units per tick)
-    let idx = 0;
-    function hydrateNextChunk() {
-      const end = Math.min(idx + 5, restBatch.length);
-      for (; idx < end; idx++) hydrateUnit(restBatch[idx]);
-      if (idx < restBatch.length) {
-        setTimeout(hydrateNextChunk, 12);
-      } else {
-        _flatCache = null;
-        _byIdCache = null;
-        updateStartUI();
-        updateSrsBadgeUI();
-        checkIncomingChallengeLink();
-      }
-    }
-    setTimeout(hydrateNextChunk, 20);
+    checkIncomingChallengeLink();
   } catch (err) {
-    document.getElementById('selectedSummaryText').textContent = 'تعذر تحميل الأسئلة.';
+    const el = document.getElementById('selectedSummaryText');
+    if (el) el.textContent = 'خطأ تحميل: ' + (err && err.message ? err.message : String(err));
   }
 })();
 </script>
