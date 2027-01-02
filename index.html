@@ -327,10 +327,10 @@ body.dark .solver-cfg-box{background:#1e293b;border-color:#334155;color:#cbd5e1}
 <section class="card">
 <h3 class="sec-label">أدوات التفوق الذكية</h3>
 <div class="tools-grid">
-<button id="solverToolBtn" type="button" class="tool-btn t-emerald tool-wide hidden">📸 صوّر وحل ورقة امتحان (بالذكاء الاصطناعي)</button>
-<button id="searchToolBtn" type="button" class="tool-btn t-emerald tool-wide">🔍 البحث الفوري في 3200 سؤال</button>
+<button id="solverToolBtn" type="button" class="tool-btn t-emerald tool-wide">📸 صوّر السؤال وابحث عن حله (بدون مفتاح API)</button>
 <button id="mistakesToolBtn" type="button" class="tool-btn t-rose">🧠 أخطائي (<span id="mistakesCountBadge">0</span>)</button>
 <button id="favToolBtn" type="button" class="tool-btn t-amber">⭐ المفضلة (<span id="favCountBadge">0</span>)</button>
+<button id="searchToolBtn" type="button" class="tool-btn t-sky">🔍 بحث في الأسئلة</button>
 <button id="statsToolBtn" type="button" class="tool-btn t-indigo">📊 مستواي</button>
 </div>
 </section>
@@ -550,11 +550,11 @@ body.dark .solver-cfg-box{background:#1e293b;border-color:#334155;color:#cbd5e1}
 <div id="solverModal" class="modal-bg hidden">
 <div class="modal-box modal-lg">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
-<h3 style="margin:0;font-size:15.5px;font-weight:800">📸 حل ورقة امتحان بالذكاء الاصطناعي</h3>
+<h3 style="margin:0;font-size:15.5px;font-weight:800">📸 تصوير السؤال ومطابقته مع البنك (3200 سؤال)</h3>
 <button id="closeSolverBtn" type="button" class="btn-home">إغلاق</button>
 </div>
 <div class="modal-scroll" style="margin-top:4px">
-<p style="margin:0;font-size:12.5px;color:#64748b;line-height:1.55">صوّر أي ورقة امتحان أو سؤال من الكتاب وسأقوم بقراءتها وحلها لك خطوة بخطوة باللغة العربية.</p>
+<p style="margin:0;font-size:12.5px;color:#64748b;line-height:1.55">صوّر سؤالاً واضحاً من ورقة الامتحان أو الكتاب (يُفضّل قص الصورة على سؤال واحد)، وسيقرأ التطبيق النص محلياً <b>بدون مفتاح API</b> ويطابقه مع بنك الأسئلة لعرض الإجابة والشرح.</p>
 <input id="solverCamInput" type="file" accept="image/*" capture="environment" class="hidden" />
 <input id="solverGalInput" type="file" accept="image/*" class="hidden" />
 <div class="solver-actions">
@@ -567,34 +567,33 @@ body.dark .solver-cfg-box{background:#1e293b;border-color:#334155;color:#cbd5e1}
 </div>
 <div class="solver-row">
 <select id="solverSubjectSel" class="solver-sel">
-<option value="تلقائي">المادة: تحديد تلقائي</option>
-<option value="الفيزياء">الفيزياء</option>
-<option value="الكيمياء">الكيمياء</option>
-<option value="الرياضيات">الرياضيات</option>
-<option value="القرآن الكريم">القرآن الكريم</option>
-<option value="التربية الإسلامية">التربية الإسلامية</option>
-<option value="الأحياء">الأحياء</option>
-<option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
-<option value="اللغة العربية">اللغة العربية</option>
+<option value="all">المادة: البحث في جميع المواد</option>
+<option value="physics">الفيزياء</option>
+<option value="chemistry">الكيمياء</option>
+<option value="math">الرياضيات</option>
+<option value="quran">القرآن الكريم</option>
+<option value="islamic">التربية الإسلامية</option>
+<option value="biology">الأحياء</option>
+<option value="english">اللغة الإنجليزية</option>
+<option value="arabic">اللغة العربية</option>
 </select>
-<input id="solverNoteInp" type="text" class="solver-inp" placeholder="ملاحظة اختيارية (مثلاً: حل السؤال 2 فقط)" />
+<input id="solverNoteInp" type="text" class="solver-inp" placeholder="كلمات إضافية للمساعدة في المطابقة (اختياري)" />
 </div>
-<button id="runSolveBtn" type="button" class="solver-go">✨ ابدأ حل الورقة الآن</button>
-<div id="solverLoading" class="solver-loading hidden">⏳ جاري قراءة ورقة الامتحان وحل الأسئلة خطوة بخطوة...</div>
+<button id="runSolveBtn" type="button" class="solver-go">✨ قراءة الصورة ومطابقتها مع الأسئلة</button>
+<div id="solverLoading" class="solver-loading hidden">⏳ جاري قراءة النص من الصورة...</div>
 <div id="solverErrBox" class="solver-err hidden"></div>
+<div id="solverOcrWrap" class="hidden" style="margin-top:10px;padding:10px;border-radius:11px;background:#f1f5f9;border:1px solid #cbd5e1">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px">
+<span style="font-size:12px;font-weight:800;color:#334155">📝 النص المقروء من الصورة (يمكنك تعديله لتحسين النتائج):</span>
+<button id="reMatchOcrBtn" type="button" class="btn-home" style="font-size:11.5px;padding:4px 9px;background:#4f46e5;color:#fff;border-color:#4f46e5">🔍 إعادة المطابقة</button>
+</div>
+<textarea id="solverOcrText" rows="3" class="solver-inp" style="resize:vertical;line-height:1.6"></textarea>
+</div>
 <div id="solverResultWrap" class="hidden">
-<div id="solverResultBox" class="solver-res"></div>
+<div id="solverResultBox" class="solver-res" style="padding:10px"></div>
 <div class="share-btns" style="margin-top:8px">
-<button id="copySolverResBtn" type="button" class="btn-copy">📋 نسخ الحل</button>
+<button id="copySolverResBtn" type="button" class="btn-copy">📋 نسخ الإجابات المطابقة</button>
 <button id="shareSolverResBtn" type="button" class="btn-wa">📤 مشاركة الحل</button>
-</div>
-</div>
-<button id="toggleSolverCfgBtn" type="button" class="solver-cfg-toggle">⚙️ إعدادات متقدمة (مفتاح احتياطي اختياري)</button>
-<div id="solverCfgBox" class="solver-cfg-box hidden">
-<div style="margin-bottom:6px;line-height:1.5">إذا لم يتم تفعيل المفتاح على الخادم بعد، يمكنك لصق مفتاح Gemini المجاني هنا لتجربة الحل فوراً:</div>
-<div style="display:flex;gap:6px">
-<input id="solverApiKeyInp" type="password" class="solver-inp" placeholder="AIza..." style="flex:1;padding:7px 9px;font-size:12px" />
-<button id="saveSolverKeyBtn" type="button" class="btn-home" style="padding:7px 11px">حفظ</button>
 </div>
 </div>
 </div>
@@ -1789,17 +1788,30 @@ document.getElementById('shareCertImgBtn').addEventListener('click', () => {
 });
 
 
-// --- مصوّر وحل أوراق الامتحانات بالذكاء الاصطناعي (v11) ---
-const SOLVER_KEY_STORAGE = 'adam_bahr_gemini_key';
+// --- مصوّر ومطابقة الأسئلة محلياً عبر OCR بدون مفتاح API (v12) ---
 let solverImgData = null;
 let lastSolvedText = '';
+let tesseractScriptPromise = null;
 
 function openSolverModal() {
   document.getElementById('solverModal').classList.remove('hidden');
-  try {
-    const k = localStorage.getItem(SOLVER_KEY_STORAGE) || '';
-    document.getElementById('solverApiKeyInp').value = k;
-  } catch (e) {}
+}
+
+function loadTesseractLib() {
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  if (tesseractScriptPromise) return tesseractScriptPromise;
+  tesseractScriptPromise = new Promise((resolve, reject) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    sc.async = true;
+    sc.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error('تعذر تهيئة محرك القراءة.'));
+    sc.onerror = () => {
+      tesseractScriptPromise = null;
+      reject(new Error('يحتاج محرك قراءة الصور (OCR) إلى اتصال بالإنترنت في المرة الأولى فقط لتحميل بيانات اللغة العربية، أو يمكنك استخدام زر «🔍 بحث في الأسئلة» بدون إنترنت.'));
+    };
+    document.head.appendChild(sc);
+  });
+  return tesseractScriptPromise;
 }
 
 function compressExamImage(file) {
@@ -1810,7 +1822,7 @@ function compressExamImage(file) {
       const img = new Image();
       img.onerror = () => reject(new Error('ملف الصورة غير صالح.'));
       img.onload = () => {
-        const maxSide = 1280;
+        const maxSide = 1400;
         let w = img.width, h = img.height;
         if (w > maxSide || h > maxSide) {
           if (w >= h) { h = Math.round((h * maxSide) / w); w = maxSide; }
@@ -1822,9 +1834,26 @@ function compressExamImage(file) {
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
-        const base64 = dataUrl.split(',')[1] || '';
-        resolve({ dataUrl, base64, mimeType: 'image/jpeg' });
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+        // Also prepare a high-contrast grayscale canvas for better Arabic OCR
+        const ocrCanvas = document.createElement('canvas');
+        ocrCanvas.width = w; ocrCanvas.height = h;
+        const octx = ocrCanvas.getContext('2d');
+        octx.drawImage(canvas, 0, 0);
+        try {
+          const idata = octx.getImageData(0, 0, w, h);
+          const d = idata.data;
+          for (let i = 0; i < d.length; i += 4) {
+            let g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+            // Gentle contrast stretch
+            g = ((g - 128) * 1.35) + 128;
+            if (g < 0) g = 0; else if (g > 255) g = 255;
+            d[i] = d[i + 1] = d[i + 2] = g;
+          }
+          octx.putImageData(idata, 0, 0);
+        } catch (e) {}
+        const ocrDataUrl = ocrCanvas.toDataURL('image/png');
+        resolve({ dataUrl, ocrDataUrl });
       };
       img.src = reader.result;
     };
@@ -1842,85 +1871,225 @@ async function handleSolverFile(file) {
     document.getElementById('solverPreviewImg').src = res.dataUrl;
     document.getElementById('solverPreviewWrap').classList.remove('hidden');
     document.getElementById('solverResultWrap').classList.add('hidden');
-    showToast('✅ تم تجهيز صورة الورقة — اضغط ابدأ الحل');
+    document.getElementById('solverOcrWrap').classList.add('hidden');
+    showToast('✅ تم تجهيز الصورة — اضغط قراءة الصورة ومطابقتها');
   } catch (e) {
     errBox.textContent = e.message || 'تعذر تجهيز الصورة.';
     errBox.classList.remove('hidden');
   }
 }
 
-function formatSolutionHtml(txt) {
-  const esc = String(txt || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  return esc
-    .replace(/^###\s*(.+)$/gm, '<h4>$1</h4>')
-    .replace(/^##\s*(.+)$/gm, '<h4>$1</h4>')
-    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-    .replace(/\r?\n/g, '<br>');
+const AR_STOP_WORDS = new Set([
+  'في','من','على','الى','عن','مع','ان','او','ثم','بل','لا','لم','لن','ما','هو','هي','هم','هذا','هذه','ذلك','تلك',
+  'التي','الذي','الذين','كان','كانت','يكون','تكون','بين','عند','كل','بعد','قبل','حيث','كما','اذا','قد','حتى',
+  'صح','خطا','صواب','السؤال','اجب','اختر','الاجابه','الصحيحه','التالي','التاليه','مما','يلي','ياتي','عباره','العباره',
+  'the','and','for','with','that','this','from','are','was','were','is','in','of','to','true','false'
+]);
+
+function stripHtmlTags(s) {
+  return String(s || '').replace(/<[^>]*>/g, ' ');
+}
+
+function normalizeArabicText(s) {
+  return stripHtmlTags(s)
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .replace(/[^a-z0-9\u0621-\u064A\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function getSearchTokens(normText) {
+  return normText.split(' ').filter(w => w.length >= 2 && !AR_STOP_WORDS.has(w));
+}
+
+function getTrigrams(normText) {
+  const clean = normText.replace(/\s+/g, ' ');
+  const set = new Set();
+  for (let i = 0; i <= clean.length - 3; i++) {
+    const tri = clean.slice(i, i + 3);
+    if (tri.trim().length >= 2) set.add(tri);
+  }
+  return set;
+}
+
+function matchQuestionsByText(rawText, subjectKey) {
+  const normQuery = normalizeArabicText(rawText);
+  if (normQuery.length < 2) return [];
+  const qTokens = Array.from(new Set(getSearchTokens(normQuery)));
+  const qTrigrams = getTrigrams(normQuery);
+
+  let pool = getAllQuestionsFlat();
+  if (subjectKey && subjectKey !== 'all') {
+    pool = pool.filter(q => q.meta && q.meta.subject === subjectKey);
+  }
+
+  const scored = [];
+  for (let i = 0; i < pool.length; i++) {
+    const q = pool[i];
+    const pNorm = normalizeArabicText(q.prompt);
+    const oNorm = normalizeArabicText((q.options || []).join(' '));
+    const eNorm = normalizeArabicText(q.explanation || '');
+
+    let score = 0;
+    // Direct substring bonus
+    if (normQuery.length >= 4 && pNorm.includes(normQuery)) {
+      score += 60;
+    }
+
+    // Token overlap scoring
+    let matchedTokens = 0;
+    for (let t = 0; t < qTokens.length; t++) {
+      const tok = qTokens[t];
+      const stem = tok.startsWith('ال') && tok.length > 4 ? tok.slice(2) : tok;
+      const wWeight = Math.min(tok.length, 8);
+      if (pNorm.includes(tok) || (stem !== tok && pNorm.includes(stem))) {
+        score += 4.5 * wWeight;
+        matchedTokens++;
+      } else if (oNorm.includes(tok)) {
+        score += 2.0 * wWeight;
+        matchedTokens += 0.5;
+      } else if (eNorm.includes(tok)) {
+        score += 1.2 * wWeight;
+        matchedTokens += 0.3;
+      }
+    }
+
+    // Trigram similarity (resilient against Arabic OCR typos)
+    if (qTrigrams.size > 0 && pNorm.length >= 4) {
+      let triHits = 0;
+      const pTris = getTrigrams(pNorm);
+      qTrigrams.forEach(tri => { if (pTris.has(tri)) triHits++; });
+      const denom = Math.min(qTrigrams.size, pTris.size) || 1;
+      const triRatio = triHits / denom;
+      if (triRatio >= 0.14) {
+        score += triRatio * 45;
+      }
+    }
+
+    if (score >= 10) {
+      const maxPossible = Math.max(25, qTokens.reduce((a, b) => a + 4.5 * Math.min(b.length, 8), 0) + 35);
+      const pct = Math.min(99, Math.max(18, Math.round((score / maxPossible) * 100)));
+      scored.push({ q, score, pct, matchedTokens });
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, 8);
+}
+
+function renderOcrMatches(textToMatch) {
+  const errBox = document.getElementById('solverErrBox');
+  const resWrap = document.getElementById('solverResultWrap');
+  const resBox = document.getElementById('solverResultBox');
+  const subjectKey = document.getElementById('solverSubjectSel').value;
+  const extraNote = document.getElementById('solverNoteInp').value.trim();
+  const combined = [textToMatch, extraNote].filter(Boolean).join(' ').trim();
+
+  errBox.classList.add('hidden');
+  const matches = matchQuestionsByText(combined, subjectKey);
+
+  if (!matches.length) {
+    resWrap.classList.add('hidden');
+    errBox.innerHTML = 'لم يتم العثور على سؤال مطابق في بنك الأسئلة لهذا النص.<br>💡 جرّب تعديل كلمتين أو ثلاث في مربع النص المقروء أعلاه ثم اضغط <b>«🔍 إعادة المطابقة»</b>، أو اختر <b>«البحث في جميع المواد»</b>.';
+    errBox.classList.remove('hidden');
+    return;
+  }
+
+  lastSolvedText = matches.map((m, idx) =>
+    `${idx + 1}) [${m.q.meta.short}] (تطابق ${m.pct}%)\nالسؤال: ${stripHtmlTags(m.q.prompt)}\nالإجابة الصحيحة: ${stripHtmlTags(m.q.options[m.q.correctIndex])}\nالشرح: ${stripHtmlTags(m.q.explanation)}`
+  ).join('\n\n');
+
+  resBox.innerHTML = `<div style="font-size:12px;font-weight:800;color:#047857;margin-bottom:8px">✅ تم العثور على أقرب ${matches.length} أسئلة مطابقة في البنك:</div>` +
+    matches.map(m => {
+      const q = m.q;
+      const isFav = state.favIds.has(q.id);
+      return `<div class="sr-item">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:5px">
+          <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+            <span class="u-badge ${q.meta.badgeBg}">${q.meta.short}</span>
+            <span class="u-done">تطابق ${m.pct}%</span>
+          </div>
+          <button type="button" data-ocr-fav="${q.id}" class="btn-fav ${isFav ? 'on' : ''}">${isFav ? '⭐ محفوظ' : '☆ حفظ'}</button>
+        </div>
+        <div style="font-size:13.5px;font-weight:800;line-height:1.55">${q.prompt}</div>
+        <div class="sr-ans">✓ الإجابة الصحيحة: ${q.options[q.correctIndex]}</div>
+        <div class="sr-exp">${q.explanation}</div>
+      </div>`;
+    }).join('');
+
+  resBox.querySelectorAll('[data-ocr-fav]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.ocrFav;
+      if (state.favIds.has(id)) state.favIds.delete(id); else state.favIds.add(id);
+      saveWrongFav();
+      updateStartUI();
+      renderOcrMatches(document.getElementById('solverOcrText').value);
+    });
+  });
+
+  resWrap.classList.remove('hidden');
+  playTone('win');
 }
 
 async function runExamSolver() {
   const errBox = document.getElementById('solverErrBox');
   const loadBox = document.getElementById('solverLoading');
   const resWrap = document.getElementById('solverResultWrap');
-  const resBox = document.getElementById('solverResultBox');
+  const ocrWrap = document.getElementById('solverOcrWrap');
+  const ocrTxt = document.getElementById('solverOcrText');
   const btn = document.getElementById('runSolveBtn');
+  const extraNote = document.getElementById('solverNoteInp').value.trim();
+
   errBox.classList.add('hidden');
-  if (!solverImgData || !solverImgData.base64) {
-    errBox.textContent = 'يرجى تصوير ورقة الامتحان أو اختيار صورة من المعرض أولاً.';
+  if (!solverImgData || !solverImgData.ocrDataUrl) {
+    if (extraNote.length >= 2) {
+      ocrTxt.value = extraNote;
+      ocrWrap.classList.remove('hidden');
+      renderOcrMatches(extraNote);
+      return;
+    }
+    errBox.textContent = 'يرجى تصوير السؤال أو اختيار صورة من المعرض أولاً.';
     errBox.classList.remove('hidden');
     return;
   }
-  const subject = document.getElementById('solverSubjectSel').value;
-  const note = document.getElementById('solverNoteInp').value.trim();
-  let personalKey = '';
-  try { personalKey = (localStorage.getItem(SOLVER_KEY_STORAGE) || '').trim(); } catch (e) {}
+
+  const subjectKey = document.getElementById('solverSubjectSel').value;
+  const lang = subjectKey === 'english' ? 'eng' : 'ara+eng';
 
   btn.disabled = true;
+  loadBox.textContent = '⏳ جاري تجهيز محرك القراءة المحلي (OCR)...';
   loadBox.classList.remove('hidden');
   resWrap.classList.add('hidden');
+
   try {
-    let solutionText = '';
-    if (personalKey) {
-      const promptText = `أنت معلم خبير في المنهج اليمني للصف الثالث الثانوي العلمي. المادة: ${subject}. ${note ? 'ملاحظة الطالب: ' + note + '.' : ''} اقرأ جميع الأسئلة الظاهرة في صورة ورقة الامتحان بدقة، ثم قدّم الحل النموذجي الصحيح لكل سؤال مرقّماً وبخطوات واضحة ومختصرة باللغة العربية مع إبراز الإجابة النهائية لكل سؤال. إذا كانت الصورة غير واضحة اطلب إعادة التصوير بوضوح.`;
-      const resp = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(personalKey), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{
-            parts: [
-              { text: promptText },
-              { inline_data: { mime_type: solverImgData.mimeType, data: solverImgData.base64 } }
-            ]
-          }]
-        })
-      });
-      const data = await resp.json();
-      if (!resp.ok) throw new Error((data.error && data.error.message) || 'تعذر الاتصال بخدمة الذكاء الاصطناعي.');
-      solutionText = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts)
-        ? data.candidates[0].content.parts.map(p => p.text || '').join('\n').trim() : '';
-    } else {
-      const resp = await fetch('/api/solve', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ imageBase64: solverImgData.base64, mimeType: solverImgData.mimeType, subject, note })
-      });
-      const ctype = resp.headers.get('content-type') || '';
-      if (!ctype.includes('application/json')) {
-        throw new Error('خدمة الحل التلقائي تعمل بعد رفع التحديث إلى GitHub وتفعيل مفتاح GEMINI_API_KEY في Vercel (أو يمكنك إدخال مفتاح احتياطي من الإعدادات المتقدمة أسفل النافذة).');
+    const Tesseract = await loadTesseractLib();
+    const result = await Tesseract.recognize(solverImgData.ocrDataUrl, lang, {
+      logger: (m) => {
+        if (m && m.status === 'recognizing text') {
+          const pct = Math.round((m.progress || 0) * 100);
+          loadBox.textContent = `⏳ جاري قراءة النص من الصورة (${pct}%)...`;
+        } else if (m && m.status && m.status.includes('loading')) {
+          loadBox.textContent = '⏳ جاري تحميل حزمة اللغة العربية (تُحفظ تلقائياً للمرات القادمة)...';
+        }
       }
-      const data = await resp.json();
-      if (!resp.ok || !data.ok) {
-        throw new Error(data.error || 'تعذر حل الورقة حالياً، تأكد من اتصال الإنترنت أو إعداد مفتاح الذكاء الاصطناعي.');
-      }
-      solutionText = data.solution || '';
+    });
+
+    const extracted = ((result && result.data && result.data.text) || '').replace(/\s+/g, ' ').trim();
+    ocrTxt.value = extracted;
+    ocrWrap.classList.remove('hidden');
+
+    if (!extracted && !extraNote) {
+      throw new Error('لم يتمكن المحرك من قراءة نص واضح من الصورة. جرّب تصوير سؤال واحد بإضاءة جيدة أو اكتب كلمتين منه في المربع أعلاه.');
     }
-    if (!solutionText) throw new Error('لم يتم استلام حل واضح، جرّب التقاط صورة أوضح للورقة.');
-    lastSolvedText = solutionText;
-    resBox.innerHTML = formatSolutionHtml(solutionText);
-    resWrap.classList.remove('hidden');
-    playTone('win');
+
+    renderOcrMatches(extracted);
   } catch (err) {
-    errBox.textContent = err.message || 'حدث خطأ أثناء الاتصال، تأكد من وجود إنترنت.';
+    errBox.textContent = (err && err.message) ? err.message : 'حدث خطأ أثناء قراءة الصورة.';
     errBox.classList.remove('hidden');
   } finally {
     loadBox.classList.add('hidden');
@@ -1938,35 +2107,28 @@ document.getElementById('solverGalInput').addEventListener('change', (e) => { ha
 document.getElementById('solverClearImgBtn').addEventListener('click', () => {
   solverImgData = null;
   document.getElementById('solverPreviewWrap').classList.add('hidden');
+  document.getElementById('solverOcrWrap').classList.add('hidden');
   document.getElementById('solverResultWrap').classList.add('hidden');
   document.getElementById('solverErrBox').classList.add('hidden');
 });
 document.getElementById('runSolveBtn').addEventListener('click', runExamSolver);
+document.getElementById('reMatchOcrBtn').addEventListener('click', () => {
+  renderOcrMatches(document.getElementById('solverOcrText').value);
+});
 document.getElementById('copySolverResBtn').addEventListener('click', () => {
   if (!lastSolvedText) return;
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(lastSolvedText).then(() => showToast('✅ تم نسخ الحل')).catch(() => fallbackCopyText(lastSolvedText, () => showToast('✅ تم نسخ الحل')));
-  } else fallbackCopyText(lastSolvedText, () => showToast('✅ تم نسخ الحل'));
+    navigator.clipboard.writeText(lastSolvedText).then(() => showToast('✅ تم نسخ الإجابات')).catch(() => fallbackCopyText(lastSolvedText, () => showToast('✅ تم نسخ الإجابات')));
+  } else fallbackCopyText(lastSolvedText, () => showToast('✅ تم نسخ الإجابات'));
 });
 document.getElementById('shareSolverResBtn').addEventListener('click', () => {
   if (!lastSolvedText) return;
-  const txt = '📸 حل ورقة امتحان عبر تطبيق بحر من الأسئلة الوزارية:\n\n' + lastSolvedText.slice(0, 1800);
+  const txt = '📸 إجابة سؤال من بنك بحر الأسئلة الوزارية:\n\n' + lastSolvedText.slice(0, 1800);
   if (navigator.share) {
-    navigator.share({ title: 'حل ورقة امتحان', text: txt }).catch(() => {});
+    navigator.share({ title: 'حل سؤال وزاري', text: txt }).catch(() => {});
   } else {
     window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
   }
-});
-document.getElementById('toggleSolverCfgBtn').addEventListener('click', () => {
-  document.getElementById('solverCfgBox').classList.toggle('hidden');
-});
-document.getElementById('saveSolverKeyBtn').addEventListener('click', () => {
-  const val = document.getElementById('solverApiKeyInp').value.trim();
-  try {
-    if (val) localStorage.setItem(SOLVER_KEY_STORAGE, val);
-    else localStorage.removeItem(SOLVER_KEY_STORAGE);
-  } catch (e) {}
-  showToast(val ? '✅ تم حفظ المفتاح الاحتياطي' : '🗑️ تم مسح المفتاح الاحتياطي');
 });
 
 document.getElementById('loginLogoImg').src = APP_ICON_URI;
