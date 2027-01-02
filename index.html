@@ -556,8 +556,6 @@ body.dark .chart7-lbl{color:#94a3b8}
 #statusCardCanvas{max-width:100%;height:auto;border-radius:14px;box-shadow:0 8px 24px rgba(15,23,42,.25);border:1px solid #cbd5e1}
 
 </style>
-<link rel="manifest" href="./manifest.json" />
-<link rel="icon" href="./icon.png" />
 <meta name="theme-color" content="#1e3a8a" />
 </head>
 <body>
@@ -577,6 +575,11 @@ body.dark .chart7-lbl{color:#94a3b8}
 <div class="login-body">
 <label for="studentNameInput" class="login-lbl">أدخل اسمك لبدء التدريب:</label>
 <input id="studentNameInput" type="text" class="login-input" maxlength="40" placeholder="مثال: أحمد محمد" autocomplete="name" />
+<label for="studentPassInput" class="login-lbl">كلمة المرور (لحماية حسابك وتقدمك):</label>
+<div style="display:flex;gap:6px;align-items:center;margin-bottom:10px">
+<input id="studentPassInput" type="password" class="login-input" maxlength="32" placeholder="أدخل كلمة المرور (4 أحرف أو أرقام على الأقل)" style="margin-bottom:0;flex:1" autocomplete="current-password" />
+<button id="togglePassVisBtn" type="button" class="btn-home" style="padding:12px 11px;font-size:14px" title="إظهار / إخفاء كلمة المرور">👁️</button>
+</div>
 <div id="loginError" class="login-err hidden">يرجى كتابة اسمك أولاً للمتابعة.</div>
 <button id="loginSubmitBtn" type="button" class="btn-start">دخول للتطبيق ←</button>
 <div class="login-note">يتم حفظ اسمك ونقاطك تلقائياً على جهازك ويعمل التطبيق بدون إنترنت.</div>
@@ -615,7 +618,7 @@ body.dark .chart7-lbl{color:#94a3b8}
 <button id="themeToggleBtn" type="button" class="btn-theme">🌙 ليلي</button>
 <button id="shareAppBtn" type="button" class="btn-share-hero">📤 مشاركة</button>
 <button id="contactUsBtn" type="button" class="btn-contact-hero">📞 اتصل بنا</button>
-<button id="changeNameBtn" type="button" class="btn-switch">✏️ الاسم</button>
+<button id="changeNameBtn" type="button" class="btn-switch">🔒 الاسم/المرور</button>
 </div>
 </div>
 </section>
@@ -1736,6 +1739,17 @@ function updateUserUI() {
   if (el) el.textContent = state.userName || 'طالبنا البطل';
 }
 
+const PASS_STORAGE_KEY = 'adam_bahr_pass_v1';
+function loadUserPass() {
+  try { return localStorage.getItem(PASS_STORAGE_KEY) || ''; } catch (e) { return ''; }
+}
+function saveUserPass(pw) {
+  try {
+    if (pw) localStorage.setItem(PASS_STORAGE_KEY, pw);
+    else localStorage.removeItem(PASS_STORAGE_KEY);
+  } catch (e) {}
+}
+
 function showLoginScreen() {
   stopExamTimer(); stopSpeaking();
   document.getElementById('confirmModal').classList.add('hidden');
@@ -1745,20 +1759,46 @@ function showLoginScreen() {
   document.getElementById('startScreen').classList.add('hidden');
   document.getElementById('loginScreen').classList.remove('hidden');
   const inp = document.getElementById('studentNameInput');
+  const pInp = document.getElementById('studentPassInput');
   inp.value = state.userName || '';
+  if (pInp) {
+    pInp.value = '';
+    pInp.type = 'password';
+    const saved = loadUserPass();
+    pInp.placeholder = saved ? 'أدخل كلمة المرور للدخول' : 'عيّن كلمة مرور (4 أحرف أو أرقام على الأقل)';
+  }
   document.getElementById('loginError').classList.add('hidden');
   inp.focus();
 }
 
 function handleLoginSubmit() {
   const inp = document.getElementById('studentNameInput');
+  const pInp = document.getElementById('studentPassInput');
   const err = document.getElementById('loginError');
   const val = (inp.value || '').trim();
+  const pw = pInp ? (pInp.value || '').trim() : '';
+  const savedPw = loadUserPass();
   if (val.length < 2) {
     err.textContent = 'يرجى كتابة اسمك (حرفين على الأقل) للمتابعة.';
     err.classList.remove('hidden');
     inp.focus();
     return;
+  }
+  if (savedPw) {
+    if (pw !== savedPw) {
+      err.textContent = '❌ كلمة المرور غير صحيحة! يرجى المحاولة مرة أخرى.';
+      err.classList.remove('hidden');
+      if (pInp) pInp.focus();
+      return;
+    }
+  } else {
+    if (pw.length > 0 && pw.length < 4) {
+      err.textContent = 'كلمة المرور يجب أن تكون 4 أحرف أو أرقام على الأقل.';
+      err.classList.remove('hidden');
+      if (pInp) pInp.focus();
+      return;
+    }
+    if (pw.length >= 4) saveUserPass(pw);
   }
   err.classList.add('hidden');
   state.userName = val;
@@ -2316,6 +2356,12 @@ document.getElementById('loginSubmitBtn').addEventListener('click', handleLoginS
 document.getElementById('studentNameInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleLoginSubmit(); });
 document.getElementById('studentNameInput').addEventListener('input', () => document.getElementById('loginError').classList.add('hidden'));
 document.getElementById('changeNameBtn').addEventListener('click', showLoginScreen);
+document.getElementById('studentPassInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleLoginSubmit(); });
+document.getElementById('studentPassInput').addEventListener('input', () => document.getElementById('loginError').classList.add('hidden'));
+document.getElementById('togglePassVisBtn').addEventListener('click', () => {
+  const p = document.getElementById('studentPassInput');
+  p.type = p.type === 'password' ? 'text' : 'password';
+});
 
 const APP_SHARE_URL = 'https://2020-orcin.vercel.app/';
 let currentShareText = '';
@@ -3633,7 +3679,7 @@ const BACKUP_KEYS = [
   'adam_bahr_notes_v1', 'adam_bahr_srs_v1', 'adam_bahr_ach_v1', 'adam_bahr_pomo_v1',
   'adam_bahr_blitz_best', 'adam_bahr_font_scale', 'adam_bahr_sepia',
   'adam_bahr_planner_v1', 'adam_bahr_exam_log_v1',
-  'adam_bahr_custom_bank_v1', 'adam_bahr_daily7_v1'
+  'adam_bahr_custom_bank_v1', 'adam_bahr_daily7_v1', 'adam_bahr_pass_v1'
 ];
 
 document.getElementById('backupToolBtn').addEventListener('click', () => document.getElementById('backupModal').classList.remove('hidden'));
@@ -5306,9 +5352,12 @@ document.getElementById('themeToggleBtn').addEventListener('click', () => {
   applyTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
 });
 updateUserUI();
-// فتح الواجهة الرئيسية مباشرة (مع بقاء زر تغيير الاسم يعمل من الشريط العلوي)
-document.getElementById('loginScreen').classList.add('hidden');
-document.getElementById('startScreen').classList.remove('hidden');
+if (loadUserPass()) {
+  showLoginScreen();
+} else {
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('startScreen').classList.remove('hidden');
+}
 
 function hydrateUnit(u) {
   const rows = COMPACT_BANKS[u.key] || [];
