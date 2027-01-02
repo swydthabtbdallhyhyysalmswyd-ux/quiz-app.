@@ -1,5 +1,5 @@
-// Service Worker v20 — Offline-First + Silent Background Update
-const CACHE_NAME = 'bahr-asela-v20';
+// Service Worker v21 — Offline-First (No Offline Block) + Background Update
+const CACHE_NAME = 'bahr-asela-v21';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 
 self.addEventListener('install', (event) => {
@@ -25,10 +25,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-First: opens immediately offline; silently updates in background when online
   event.respondWith(
     caches.match(req).then((cached) => {
-      const networkUpdate = fetch(req, { cache: 'no-cache' })
+      const networkFetch = fetch(req, { cache: 'no-cache' })
         .then((resp) => {
           if (resp && resp.ok) {
             caches.open(CACHE_NAME).then((c) => c.put(req, resp.clone())).catch(() => {});
@@ -38,10 +37,10 @@ self.addEventListener('fetch', (event) => {
         .catch(() => null);
 
       if (cached) {
-        event.waitUntil(networkUpdate);
+        event.waitUntil(networkFetch);
         return cached;
       }
-      return networkUpdate.then((resp) => resp || caches.match('./index.html'));
+      return networkFetch.then((resp) => resp || caches.match('./index.html'));
     })
   );
 });

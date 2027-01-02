@@ -2,7 +2,7 @@
   "name": "بحر من الأسئلة الوزارية — ثالث ثانوي علمي",
   "short_name": "بحر الأسئلة",
   "description": "3200 سؤال وزاري لطلاب الثالث الثانوي العلمي (8 مواد) — يعمل بدون إنترنت",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
