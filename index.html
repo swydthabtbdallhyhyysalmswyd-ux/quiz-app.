@@ -582,7 +582,6 @@ body.dark .chart7-lbl{color:#94a3b8}
 </div>
 <div id="loginError" class="login-err hidden">يرجى كتابة اسمك أولاً للمتابعة.</div>
 <button id="loginSubmitBtn" type="button" class="btn-start">دخول للتطبيق ←</button>
-<button id="removePassBtn" type="button" class="btn-home hidden" style="width:100%;margin-top:8px;justify-content:center;color:#be123c;border-color:#fecdd3;background:#fff1f2">🗑️ إلغاء كلمة المرور الحالية</button>
 <div class="login-note">يتم حفظ اسمك ونقاطك تلقائياً على جهازك ويعمل التطبيق بدون إنترنت.</div>
 </div>
 </div>
@@ -620,6 +619,7 @@ body.dark .chart7-lbl{color:#94a3b8}
 <button id="shareAppBtn" type="button" class="btn-share-hero">📤 مشاركة</button>
 <button id="contactUsBtn" type="button" class="btn-contact-hero">📞 اتصل بنا</button>
 <button id="changeNameBtn" type="button" class="btn-switch">🔒 الاسم/المرور</button>
+<button id="removePassBtn" type="button" class="btn-switch hidden" style="border-color:rgba(251,113,133,.55);background:rgba(225,29,72,.28);color:#ffe4e6">🗑️ إلغاء المرور</button>
 </div>
 </div>
 </section>
@@ -1736,6 +1736,8 @@ function getSelectionKey() {
 function saveUserName(name) { try { localStorage.setItem('adam_all8_2020_user', name); } catch (e) {} }
 
 function updateUserUI() {
+  const rmBtn = document.getElementById('removePassBtn');
+  if (rmBtn) rmBtn.classList.toggle('hidden', !loadUserPass());
   const el = document.getElementById('welcomeUserName');
   if (el) el.textContent = state.userName || 'طالبنا البطل';
 }
@@ -1767,8 +1769,7 @@ function showLoginScreen() {
     pInp.type = 'password';
     const saved = loadUserPass();
     pInp.placeholder = saved ? 'أدخل كلمة المرور للدخول' : 'عيّن كلمة مرور (4 أحرف أو أرقام على الأقل)';
-    const rmBtn = document.getElementById('removePassBtn');
-    if (rmBtn) rmBtn.classList.toggle('hidden', !saved);
+
   }
   document.getElementById('loginError').classList.add('hidden');
   inp.focus();
@@ -2366,25 +2367,20 @@ document.getElementById('togglePassVisBtn').addEventListener('click', () => {
   p.type = p.type === 'password' ? 'text' : 'password';
 });
 document.getElementById('removePassBtn').addEventListener('click', () => {
-  const pInp = document.getElementById('studentPassInput');
-  const err = document.getElementById('loginError');
   const savedPw = loadUserPass();
-  if (!savedPw) return;
-  const entered = pInp ? (pInp.value || '').trim() : '';
-  if (entered !== savedPw) {
-    err.textContent = 'اكتب كلمة المرور الحالية أولاً ثم اضغط إلغاء كلمة المرور.';
-    err.classList.remove('hidden');
-    if (pInp) pInp.focus();
+  if (!savedPw) {
+    if (typeof showToast === 'function') showToast('لا توجد كلمة مرور مفعّلة حالياً.');
+    return;
+  }
+  const entered = prompt('أدخل كلمة المرور الحالية لإلغائها:');
+  if (entered === null) return;
+  if (entered.trim() !== savedPw) {
+    alert('❌ كلمة المرور غير صحيحة! لم يتم الإلغاء.');
     return;
   }
   saveUserPass('');
-  if (pInp) {
-    pInp.value = '';
-    pInp.placeholder = 'عيّن كلمة مرور (4 أحرف أو أرقام على الأقل)';
-  }
   document.getElementById('removePassBtn').classList.add('hidden');
-  err.classList.add('hidden');
-  if (typeof showToast === 'function') showToast('تم إلغاء كلمة المرور بنجاح.');
+  if (typeof showToast === 'function') showToast('✓ تم إلغاء كلمة المرور بنجاح.');
 });
 
 const APP_SHARE_URL = 'https://2020-orcin.vercel.app/';
