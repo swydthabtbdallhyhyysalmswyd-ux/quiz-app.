@@ -1,5 +1,5 @@
 // Service Worker - Silent Background Update + Periodic Background Sync
-const CACHE_NAME = 'bahr-asela-v7';
+const CACHE_NAME = 'bahr-asela-v8';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 
 self.addEventListener('install', (event) => {
