@@ -562,7 +562,7 @@ body.dark .chart7-lbl{color:#94a3b8}
 </head>
 <body>
 <div id="app" class="wrap">
-<section id="loginScreen" class="login-wrap">
+<section id="loginScreen" class="login-wrap hidden">
 <div class="login-card">
 <div class="login-head">
 <div class="login-icon"><img id="loginLogoImg" src="data:image/jpeg;base64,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" alt="أيقونة بحر من الأسئلة الوزارية" /></div>
@@ -584,7 +584,7 @@ body.dark .chart7-lbl{color:#94a3b8}
 </div>
 </section>
 
-<main id="startScreen" class="hidden">
+<main id="startScreen">
 <section class="hero">
 <div class="hero-top">
 <span class="hero-tag">🎓 المنهج اليمني — ثالث ثانوي علمي (8 مواد)</span>
@@ -3318,9 +3318,7 @@ function checkIncomingChallengeLink() {
   ch._questions = qList;
   ch.t = qList.length;
   state.pendingChallenge = ch;
-  if (state.userName) {
-    showChallengeInviteModal(ch);
-  }
+  showChallengeInviteModal(ch);
 }
 
 document.getElementById('acceptChallengeBtn').addEventListener('click', () => {
@@ -5308,13 +5306,9 @@ document.getElementById('themeToggleBtn').addEventListener('click', () => {
   applyTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
 });
 updateUserUI();
-if (state.userName) {
-  document.getElementById('loginScreen').classList.add('hidden');
-  document.getElementById('startScreen').classList.remove('hidden');
-} else {
-  document.getElementById('loginScreen').classList.remove('hidden');
-  document.getElementById('startScreen').classList.add('hidden');
-}
+// فتح الواجهة الرئيسية مباشرة (مع بقاء زر تغيير الاسم يعمل من الشريط العلوي)
+document.getElementById('loginScreen').classList.add('hidden');
+document.getElementById('startScreen').classList.remove('hidden');
 
 function hydrateUnit(u) {
   const rows = COMPACT_BANKS[u.key] || [];
