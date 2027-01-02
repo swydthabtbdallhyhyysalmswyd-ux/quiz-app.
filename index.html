@@ -620,6 +620,7 @@ body.dark .chart7-lbl{color:#94a3b8}
 <button id="contactUsBtn" type="button" class="btn-contact-hero">📞 اتصل بنا</button>
 <button id="changeNameBtn" type="button" class="btn-switch">🔒 الاسم/المرور</button>
 <button id="removePassBtn" type="button" class="btn-switch hidden" style="border-color:rgba(251,113,133,.55);background:rgba(225,29,72,.28);color:#ffe4e6">🗑️ إلغاء المرور</button>
+<button id="changePassBtn" type="button" class="btn-switch hidden" style="border-color:rgba(56,189,248,.5);background:rgba(14,165,233,.25);color:#e0f2fe">🔑 تغيير المرور</button>
 </div>
 </div>
 </section>
@@ -658,6 +659,10 @@ body.dark .chart7-lbl{color:#94a3b8}
 <button id="customBankToolBtn" type="button" class="tool-btn t-green2">✍️ بنكي الخاص (<span id="customBankBadge">0</span>)</button>
 <button id="statusCardToolBtn" type="button" class="tool-btn t-pink2">🎨 بطاقة حالة واتساب</button>
 <button id="chart7ToolBtn" type="button" class="tool-btn t-cyan3">📊 إنجاز آخر 7 أيام</button>
+<button id="voiceTestToolBtn" type="button" class="tool-btn t-sky">🎙️ اختبار الصوت العربي</button>
+<button id="exportCsvToolBtn" type="button" class="tool-btn t-emerald2">📤 تصدير النتائج CSV</button>
+<button id="unsolvedQuizToolBtn" type="button" class="tool-btn t-amber">🆕 غير المحلولة فقط</button>
+<button id="topMistakesToolBtn" type="button" class="tool-btn t-rose">🔥 أكثر الأخطاء تكراراً</button>
 </div>
 </section>
 
@@ -1191,6 +1196,8 @@ body.dark .chart7-lbl{color:#94a3b8}
 <div class="share-btns" style="margin-top:8px">
 <button id="exportPrintHtmlBtn" type="button" class="btn-copy">💾 تحميل الورقة كملف HTML مستقل (للفتح والطباعة)</button>
 <button id="copyPrintTextBtn" type="button" class="btn-wa">📋 نسخ / مشاركة نص ورقة الامتحان</button>
+<button id="exportFavPrintBtn" type="button" class="btn-home" style="width:100%;justify-content:center">⭐ تصدير ورقة المفضلة HTML</button>
+<button id="exportMistakesPrintBtn" type="button" class="btn-home" style="width:100%;justify-content:center">🧠 تصدير ورقة الأخطاء HTML</button>
 </div>
 </div>
 </div>
@@ -1527,6 +1534,19 @@ body.dark .chart7-lbl{color:#94a3b8}
 </div>
 </div>
 
+<div id="voiceTestModal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+<h3 style="margin:0;font-size:15.5px;font-weight:800">🎙️ فحص واختبار الصوت العربي (TTS)</h3>
+<button id="closeVoiceTestBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+<div id="voiceDiagBox" class="share-preview" style="font-size:12.5px;line-height:1.6"></div>
+<div class="share-btns">
+<button id="runVoiceTestBtn" type="button" class="btn-copy">🔊 تشغيل جملة تجريبية بالعربية</button>
+<button id="refreshVoicesBtn" type="button" class="btn-home" style="justify-content:center">🔄 إعادة فحص الأصوات</button>
+</div>
+</div>
+</div>
 <div id="toastBar" class="toast-bar hidden"></div>
 <div id="pomoFloat" class="pomo-float hidden">🍅 <span id="pomoFloatTime">25:00</span></div>
 <div id="printSheet"></div>
@@ -1742,6 +1762,8 @@ function saveUserName(name) { try { localStorage.setItem('adam_all8_2020_user', 
 function updateUserUI() {
   const rmBtn = document.getElementById('removePassBtn');
   if (rmBtn) rmBtn.classList.toggle('hidden', !loadUserPass());
+  const chgBtn = document.getElementById('changePassBtn');
+  if (chgBtn) chgBtn.classList.toggle('hidden', !loadUserPass());
   const el = document.getElementById('welcomeUserName');
   if (el) el.textContent = state.userName || 'طالبنا البطل';
 }
@@ -3055,6 +3077,55 @@ function stopSpeaking() {
   });
 }
 
+function cleanTextForSpeech(text) {
+  return String(text || '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/[~*#_`]/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, ' و ')
+    .replace(/&lt;/g, ' أصغر من ')
+    .replace(/&gt;/g, ' أكبر من ')
+    .replace(/&rarr;|&rArr;|→|⇒/g, ' ينتج ')
+    .replace(/&times;|×/g, ' ضرب ')
+    .replace(/&divide;|÷/g, ' تقسيم ')
+    .replace(/&Delta;|Δ/g, ' دلتا ')
+    .replace(/&deg;|°/g, ' درجة ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function speakArabic(text, opts) {
+  if (!('speechSynthesis' in window)) {
+    if (typeof showToast === 'function') showToast('⚠️ متصفح جهازك لا يدعم القراءة الصوتية حالياً.');
+    return null;
+  }
+  const clean = cleanTextForSpeech(text);
+  if (!clean) return null;
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+
+  const u = new SpeechSynthesisUtterance(clean);
+  const voices = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || [];
+  const isEn = opts && opts.isEn;
+  let chosen = null;
+  if (isEn) {
+    chosen = voices.find(v => /^en(-|_|$)/i.test(v.lang)) || voices.find(v => /english/i.test(v.name));
+    u.lang = chosen ? chosen.lang : 'en-US';
+  } else {
+    chosen = voices.find(v => /^ar(-|_|$)/i.test(v.lang)) || voices.find(v => /arabic|عربي/i.test(v.name));
+    u.lang = chosen ? chosen.lang : 'ar-SA';
+    if (voices.length > 0 && !chosen && typeof showToast === 'function') {
+      showToast('⚠️ لم يتم العثور على صوت عربي مثبت في الجهاز — قد يكون النطق غير واضح.');
+    }
+  }
+  if (chosen) u.voice = chosen;
+  u.rate = (opts && opts.rate) ? opts.rate : 0.92;
+  u.pitch = 1.0;
+  if (opts && typeof opts.onend === 'function') u.onend = opts.onend;
+  if (opts && typeof opts.onerror === 'function') u.onerror = opts.onerror;
+  try { window.speechSynthesis.speak(u); } catch (e) {}
+  return u;
+}
+
 function speakQuestionObj(q, btnId) {
   if (!q) return;
   if (!('speechSynthesis' in window)) {
@@ -3068,23 +3139,20 @@ function speakQuestionObj(q, btnId) {
   }
   stopSpeaking();
   const isEn = q.meta && q.meta.subject === 'english';
-  let text = stripHtmlTags(q.prompt).replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
-  if (isEn && q.options && q.options.length > 2) {
-    text += '. Options: ' + q.options.map((o, i) => `${['A', 'B', 'C', 'D'][i] || ''}: ${stripHtmlTags(o)}`).join('. ');
+  let text = cleanTextForSpeech(q.prompt);
+  if (q.type === 1 && Array.isArray(q.options)) {
+    const letters = isEn ? ['A', 'B', 'C', 'D'] : ['ألف', 'باء', 'جيم', 'دال'];
+    text += (isEn ? '. Options: ' : '. الخيارات: ') + q.options.map((o, i) => letters[i] + ': ' + cleanTextForSpeech(o)).join(isEn ? '. ' : '، ');
+  } else {
+    text += isEn ? '. True or False?' : '. صح أم خطأ؟';
   }
-  try {
-    const utt = new SpeechSynthesisUtterance(text);
-    utt.lang = isEn ? 'en-US' : 'ar-SA';
-    utt.rate = isEn ? 0.92 : 1.0;
-    utt.onstart = () => {
-      if (btn) { btn.classList.add('speaking'); btn.textContent = '⏹️ إيقاف'; }
-    };
-    utt.onend = () => stopSpeaking();
-    utt.onerror = () => stopSpeaking();
-    window.speechSynthesis.speak(utt);
-  } catch (e) {
-    showToast('تعذر تشغيل الصوت.');
-  }
+  if (btn) { btn.classList.add('speaking'); btn.textContent = '⏹️ إيقاف'; }
+  speakArabic(text, {
+    isEn: isEn,
+    rate: isEn ? 0.95 : 0.92,
+    onend: stopSpeaking,
+    onerror: stopSpeaking
+  });
 }
 
 document.getElementById('speakQBtn').addEventListener('click', () => {
@@ -5491,6 +5559,157 @@ if ('serviceWorker' in navigator) {
     }).catch(() => {});
   });
 }
+
+// --- v27 Upgrades: Change Password, Arabic Voice Diagnostics, CSV Export, Unsolved/Top Mistakes, Fav/Mistakes Print ---
+(function initV27() {
+  const chgBtn = document.getElementById('changePassBtn');
+  if (chgBtn) {
+    chgBtn.addEventListener('click', () => {
+      const savedPw = loadUserPass();
+      if (!savedPw) { showToast('لا توجد كلمة مرور مفعّلة حالياً.'); return; }
+      const oldPw = prompt('أدخل كلمة المرور الحالية:');
+      if (oldPw === null) return;
+      if (oldPw.trim() !== savedPw) { alert('❌ كلمة المرور الحالية غير صحيحة.'); return; }
+      const newPw = prompt('أدخل كلمة المرور الجديدة (4 أحرف أو أرقام على الأقل):');
+      if (newPw === null) return;
+      if (newPw.trim().length < 4) { alert('⚠️ يجب أن تكون كلمة المرور 4 أحرف أو أرقام على الأقل.'); return; }
+      saveUserPass(newPw.trim());
+      if (typeof showToast === 'function') showToast('✓ تم تغيير كلمة المرور بنجاح.');
+    });
+  }
+
+  function renderVoiceDiagnostics() {
+    const box = document.getElementById('voiceDiagBox');
+    if (!box) return;
+    if (!('speechSynthesis' in window)) {
+      box.textContent = '⚠️ هذا المتصفح أو غلاف الـ APK لا يدعم Web Speech API (speechSynthesis). جرّب فتح التطبيق في Chrome.';
+      return;
+    }
+    const voices = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || [];
+    const arVoices = voices.filter(v => /^ar(-|_|$)/i.test(v.lang) || /arabic|عربي/i.test(v.name));
+    let txt = 'إجمالي الأصوات المتاحة في الجهاز: ' + voices.length + '\n';
+    txt += 'الأصوات العربية المكتشفة: ' + arVoices.length + '\n';
+    if (arVoices.length) {
+      txt += arVoices.map((v, i) => (i + 1) + '. ' + v.name + ' (' + v.lang + ')').join('\n');
+    } else {
+      txt += '⚠️ لم يتم اكتشاف صوت عربي مثبت. افتح إعدادات الهاتف ← تحويل النص إلى كلام ← ثبّت حزمة اللغة العربية.';
+    }
+    box.textContent = txt;
+  }
+
+  const vtBtn = document.getElementById('voiceTestToolBtn');
+  if (vtBtn) {
+    vtBtn.addEventListener('click', () => {
+      document.getElementById('voiceTestModal').classList.remove('hidden');
+      renderVoiceDiagnostics();
+    });
+  }
+  const closeVt = document.getElementById('closeVoiceTestBtn');
+  if (closeVt) closeVt.addEventListener('click', () => document.getElementById('voiceTestModal').classList.add('hidden'));
+  const refreshVt = document.getElementById('refreshVoicesBtn');
+  if (refreshVt) refreshVt.addEventListener('click', renderVoiceDiagnostics);
+  const runVt = document.getElementById('runVoiceTestBtn');
+  if (runVt) {
+    runVt.addEventListener('click', () => {
+      if (typeof speakArabic === 'function') {
+        speakArabic('مرحباً بك في تطبيق بحر من الأسئلة الوزارية. هذا اختبار للصوت العربي.', { isEn: false, rate: 0.92 });
+      }
+      renderVoiceDiagnostics();
+    });
+  }
+
+  const csvBtn = document.getElementById('exportCsvToolBtn');
+  if (csvBtn) {
+    csvBtn.addEventListener('click', () => {
+      const rows = [['المادة/الوحدة', 'النتيجة', 'الإجمالي', 'النسبة %']];
+      const scores = (state && state.unitScores) || {};
+      Object.keys(scores).forEach(k => {
+        const s = scores[k];
+        if (!s || !s.total) return;
+        const pct = Math.round((s.correct / s.total) * 100);
+        rows.push([k, s.correct, s.total, pct + '%']);
+      });
+      if (rows.length === 1) { showToast('لا توجد نتائج محفوظة للتصدير بعد.'); return; }
+      const csv = '\uFEFF' + rows.map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'bahr-al-asela-results.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast('✓ تم تصدير النتائج بصيغة CSV.');
+    });
+  }
+
+  function exportCustomHtmlSheet(title, qs, fname) {
+    if (!qs || !qs.length) { showToast('لا توجد أسئلة متاحة في هذه القائمة.'); return; }
+    let htmlStr = '<div class="ps-head"><h2>' + title + '</h2><div class="ps-meta"><span>الطالب: ' + (state.userName || 'طالب') + '</span><span>العدد: ' + qs.length + '</span></div></div>';
+    qs.forEach((q, i) => {
+      const opts = q.type === 0 ? ['صواب (صح)', 'خطأ'] : (q.options || []);
+      const qtxt = (typeof cleanTextForSpeech === 'function') ? cleanTextForSpeech(q.prompt) : String(q.prompt || '');
+      htmlStr += '<div class="ps-q"><b>' + (i + 1) + '. </b>' + qtxt + '<div class="ps-opts">' + opts.map((o, j) => '<div>' + ['أ','ب','ج','د'][j] + ') ' + String(o).replace(/<[^>]*>/g, '') + '</div>').join('') + '</div></div>';
+    });
+    const docHtml = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>' + title + '</title><style>body{font-family:Tahoma,Arial,sans-serif;direction:rtl;padding:18px;color:#0f172a;background:#fff}.ps-head{text-align:center;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:14px}.ps-meta{display:flex;justify-content:space-between;font-size:12px}.ps-q{margin-bottom:12px;font-size:13.5px;line-height:1.65;page-break-inside:avoid}.ps-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin-top:4px;padding-right:14px}.print-bar{text-align:center;margin-bottom:14px}.print-bar button{padding:10px 18px;font-size:14px;font-weight:700;background:#4f46e5;color:#fff;border:none;border-radius:10px}@media print{.print-bar{display:none}}</style></head><body><div class="print-bar"><button onclick="window.print()">🖨️ طباعة / حفظ كـ PDF</button></div>' + htmlStr + '</body></html>';
+    const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast('✓ تم تحميل الملف: ' + fname);
+  }
+
+  const favPrintBtn = document.getElementById('exportFavPrintBtn');
+  if (favPrintBtn) {
+    favPrintBtn.addEventListener('click', () => {
+      const allQs = (typeof getAllQuestionsFlat === 'function') ? getAllQuestionsFlat() : [];
+      const favIds = (state && state.favorites) || [];
+      const qs = allQs.filter(q => favIds.includes(q.id));
+      exportCustomHtmlSheet('ورقة أسئلة المفضلة', qs, 'favorites-sheet.html');
+    });
+  }
+  const misPrintBtn = document.getElementById('exportMistakesPrintBtn');
+  if (misPrintBtn) {
+    misPrintBtn.addEventListener('click', () => {
+      const allQs = (typeof getAllQuestionsFlat === 'function') ? getAllQuestionsFlat() : [];
+      const misIds = (state && state.mistakes) || [];
+      const qs = allQs.filter(q => misIds.includes(q.id));
+      exportCustomHtmlSheet('ورقة أسئلة الأخطاء للمراجعة', qs, 'mistakes-sheet.html');
+    });
+  }
+
+  const unsolvedBtn = document.getElementById('unsolvedQuizToolBtn');
+  if (unsolvedBtn) {
+    unsolvedBtn.addEventListener('click', () => {
+      const allQs = (typeof getAllQuestionsFlat === 'function') ? getAllQuestionsFlat() : [];
+      const answered = (state && state.answeredMap) || {};
+      let pool = allQs.filter(q => !answered[q.id]);
+      if (!pool.length) { showToast('🎉 ما شاء الله! لقد قمت بحل جميع الأسئلة المتاحة.'); return; }
+      pool = pool.sort(() => Math.random() - 0.5).slice(0, 20);
+      if (typeof launchCustomQuiz === 'function') launchCustomQuiz(pool, 'أسئلة غير محلولة مسبقاً');
+      else showToast('تم العثور على ' + pool.length + ' سؤالاً غير محلول.');
+    });
+  }
+
+  const topMisBtn = document.getElementById('topMistakesToolBtn');
+  if (topMisBtn) {
+    topMisBtn.addEventListener('click', () => {
+      const allQs = (typeof getAllQuestionsFlat === 'function') ? getAllQuestionsFlat() : [];
+      const misIds = (state && state.mistakes) || [];
+      if (!misIds.length) { showToast('رائع! لا توجد أخطاء مسجلة حالياً.'); return; }
+      const qs = allQs.filter(q => misIds.includes(q.id)).slice(0, 20);
+      if (typeof launchCustomQuiz === 'function') launchCustomQuiz(qs, 'أكثر الأخطاء تكراراً');
+      else showToast('لديك ' + qs.length + ' سؤالاً في قائمة الأخطاء.');
+    });
+  }
+})();
+
 </script>
 </body>
 </html>
