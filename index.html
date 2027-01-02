@@ -514,6 +514,47 @@ body.dark .log-pct.lo{background:#4c0519;color:#fda4af}
 .btn-wa-mini{padding:4px 9px;border-radius:99px;font-size:11.5px;font-weight:800;border:1px solid #86efac;background:#dcfce7;color:#166534}
 body.dark .btn-wa-mini{background:#052e16;border-color:#15803d;color:#86efac}
 
+
+.t-rose2{background:#fff1f2;color:#9f1239;border-color:#fda4af}
+.t-purple2{background:#faf5ff;color:#6b21a8;border-color:#d8b4fe}
+.t-green2{background:#f0fdf4;color:#166534;border-color:#86efac}
+.t-pink2{background:#fdf2f8;color:#9d174d;border-color:#f9a8d4}
+.t-cyan3{background:#ecfeff;color:#155e75;border-color:#67e8f9}
+body.dark .t-rose2{background:#4c0519;border-color:#be123c;color:#fda4af}
+body.dark .t-purple2{background:#3b0764;border-color:#9333ea;color:#e9d5ff}
+body.dark .t-green2{background:#052e16;border-color:#15803d;color:#86efac}
+body.dark .t-pink2{background:#500724;border-color:#db2777;color:#fbcfe8}
+body.dark .t-cyan3{background:#083344;border-color:#0891b2;color:#a5f3fc}
+.duel-scores{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.duel-pcard{padding:9px 10px;border-radius:11px;border:2px solid #e2e8f0;background:#f8fafc;text-align:center;transition:all .15s}
+.duel-pcard.turn{border-color:#4f46e5;background:#eef2ff;box-shadow:0 4px 12px rgba(79,70,229,.18)}
+.duel-pcard b{display:block;font-size:13px;color:#0f172a}
+.duel-pcard span{display:block;font-size:20px;font-weight:900;color:#4f46e5;margin-top:2px}
+body.dark .duel-pcard{background:#0f172a;border-color:#334155}
+body.dark .duel-pcard.turn{background:#1e1b4b;border-color:#818cf8}
+body.dark .duel-pcard b{color:#f8fafc}
+body.dark .duel-pcard span{color:#a5b4fc}
+.duel-opts{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.duel-opt{width:100%;text-align:right;padding:10px 12px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;cursor:pointer}
+.duel-opt.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}
+.duel-opt.bad{background:#ffe4e6;border-color:#e11d48;color:#881337}
+body.dark .duel-opt{background:#1e293b;border-color:#475569;color:#f8fafc}
+body.dark .duel-opt.ok{background:#064e3b;border-color:#10b981;color:#a7f3d0}
+body.dark .duel-opt.bad{background:#4c0519;border-color:#f43f5e;color:#fda4af}
+.cb-item{border:1px solid #e2e8f0;border-radius:11px;padding:9px 11px;margin-bottom:7px;background:#f8fafc}
+body.dark .cb-item{background:#0f172a;border-color:#334155}
+.chart7-wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;height:190px;padding:16px 10px 8px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:13px;margin:10px 0}
+body.dark .chart7-wrap{background:#0f172a;border-color:#334155}
+.chart7-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:4px}
+.chart7-val{font-size:11px;font-weight:900;color:#3730a3}
+body.dark .chart7-val{color:#a5b4fc}
+.chart7-bar{width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#6366f1,#3b82f6);min-height:6px;transition:height .25s}
+.chart7-bar.today{background:linear-gradient(180deg,#10b981,#059669)}
+.chart7-lbl{font-size:10.5px;font-weight:800;color:#64748b;white-space:nowrap}
+body.dark .chart7-lbl{color:#94a3b8}
+.status-canvas-wrap{text-align:center;margin:8px 0}
+#statusCardCanvas{max-width:100%;height:auto;border-radius:14px;box-shadow:0 8px 24px rgba(15,23,42,.25);border:1px solid #cbd5e1}
+
 </style>
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" href="./icon.png" />
@@ -608,6 +649,11 @@ body.dark .btn-wa-mini{background:#052e16;border-color:#15803d;color:#86efac}
 <button id="audioStudyToolBtn" type="button" class="tool-btn t-indigo2">🎧 المذاكرة بالسماع</button>
 <button id="plannerToolBtn" type="button" class="tool-btn t-teal2">📅 جدول الأسبوع</button>
 <button id="historyLogToolBtn" type="button" class="tool-btn t-orange2">📈 سجل اختباراتي (<span id="examLogBadge">0</span>)</button>
+<button id="duelToolBtn" type="button" class="tool-btn t-rose2">👥 تنافس ثنائي (1 ضد 1)</button>
+<button id="trapsToolBtn" type="button" class="tool-btn t-purple2">🧩 الأفخاخ الوزارية (<span id="trapsCountBadge">0</span>)</button>
+<button id="customBankToolBtn" type="button" class="tool-btn t-green2">✍️ بنكي الخاص (<span id="customBankBadge">0</span>)</button>
+<button id="statusCardToolBtn" type="button" class="tool-btn t-pink2">🎨 بطاقة حالة واتساب</button>
+<button id="chart7ToolBtn" type="button" class="tool-btn t-cyan3">📊 إنجاز آخر 7 أيام</button>
 </div>
 </section>
 
@@ -1360,6 +1406,119 @@ body.dark .btn-wa-mini{background:#052e16;border-color:#15803d;color:#86efac}
 </div>
 </div>
 
+<div id="duelModal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+<h3 style="margin:0;font-size:15.5px;font-weight:800">👥 التنافس الثنائي على نفس الهاتف (1 ضد 1)</h3>
+<button id="closeDuelBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+<div id="duelSetupPane">
+<p style="margin:0 0 8px;font-size:12.5px;color:#475569;line-height:1.55">تحدَّ زميلك أو أخاك في جولة من 10 أسئلة وزارية بالتناوب (5 أسئلة لكل لاعب) على نفس الجهاز!</p>
+<div class="gpa-grid">
+<div class="gpa-field"><label>اللاعب الأول (1)</label><input id="duelP1Inp" type="text" value="اللاعب الأول" class="gpa-inp" style="text-align:right;font-size:13px" /></div>
+<div class="gpa-field"><label>اللاعب الثاني (2)</label><input id="duelP2Inp" type="text" value="اللاعب الثاني" class="gpa-inp" style="text-align:right;font-size:13px" /></div>
+</div>
+<label style="display:block;font-size:12px;font-weight:800;margin:6px 0 4px">المادة:</label>
+<select id="duelSubjSel" class="solver-sel" style="width:100%;margin-bottom:10px">
+<option value="all">شامل جميع المواد</option>
+<option value="physics">⚡ الفيزياء</option>
+<option value="chemistry">🧪 الكيمياء</option>
+<option value="math">📐 الرياضيات</option>
+<option value="biology">🧬 الأحياء</option>
+<option value="quran">📖 القرآن الكريم</option>
+<option value="islamic">🕌 التربية الإسلامية</option>
+<option value="arabic">✍️ اللغة العربية</option>
+<option value="english">🇬🇧 اللغة الإنجليزية</option>
+</select>
+<button id="startDuelBtn" type="button" class="btn-start">⚔️ ابدأ التحدي الثنائي الآن</button>
+</div>
+<div id="duelPlayPane" class="hidden">
+<div class="duel-scores">
+<div id="duelP1Card" class="duel-pcard"><b id="duelP1Name">اللاعب 1</b><span id="duelP1Score">0</span></div>
+<div id="duelP2Card" class="duel-pcard"><b id="duelP2Name">اللاعب 2</b><span id="duelP2Score">0</span></div>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px">
+<span id="duelTurnBadge" class="u-badge c-indigo">دور: اللاعب 1</span>
+<span id="duelRoundTxt" style="font-size:12px;font-weight:800;color:#64748b">سؤال 1 / 10</span>
+</div>
+<div id="duelQText" class="q-text" style="min-height:54px"></div>
+<div id="duelOptsBox" class="duel-opts"></div>
+<div id="duelFeedback" style="font-size:12.5px;font-weight:800;margin-top:8px;text-align:center"></div>
+</div>
+<div id="duelEndPane" class="hidden" style="text-align:center;padding:12px 4px">
+<div style="font-size:44px">🏆</div>
+<h4 id="duelWinnerTitle" style="margin:6px 0;font-size:19px;font-weight:900"></h4>
+<p id="duelWinnerSub" style="margin:0 0 12px;font-size:13.5px;color:#475569;font-weight:700"></p>
+<button id="rematchDuelBtn" type="button" class="btn-start">🔄 جولة ثأر جديدة</button>
+</div>
+</div>
+</div>
+
+<div id="customBankModal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+<h3 style="margin:0;font-size:15.5px;font-weight:800">✍️ بنك الطالب الخاص (أسئلة ملزمتك)</h3>
+<div style="display:flex;gap:6px">
+<button id="startCustomBankQuizBtn" type="button" class="btn-home" style="background:#059669;color:#fff;border-color:#059669">▶️ اختبر نفسي فيها</button>
+<button id="closeCustomBankBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+</div>
+<div class="modal-scroll">
+<div class="uc-box" style="margin-top:0;margin-bottom:10px">
+<div style="font-size:12.5px;font-weight:800;margin-bottom:6px">➕ إضافة سؤال جديد إلى بنكك الخاص:</div>
+<input id="cbSubjInp" type="text" class="solver-inp" placeholder="اسم المادة أو الوحدة (مثلاً: فيزياء - ملزمة الأستاذ)" style="margin-bottom:6px;padding:7px 9px;font-size:12.5px" />
+<textarea id="cbPromptInp" rows="2" class="solver-inp" placeholder="اكتب نص السؤال هنا..." style="margin-bottom:6px;padding:7px 9px;font-size:12.5px;resize:vertical"></textarea>
+<div class="gpa-grid" style="margin:4px 0 6px">
+<input id="cbOpt0" type="text" class="solver-inp" placeholder="الخيار (أ)" style="padding:7px 9px;font-size:12px" />
+<input id="cbOpt1" type="text" class="solver-inp" placeholder="الخيار (ب)" style="padding:7px 9px;font-size:12px" />
+<input id="cbOpt2" type="text" class="solver-inp" placeholder="الخيار (ج) اختياري" style="padding:7px 9px;font-size:12px" />
+<input id="cbOpt3" type="text" class="solver-inp" placeholder="الخيار (د) اختياري" style="padding:7px 9px;font-size:12px" />
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
+<label style="font-size:12px;font-weight:800">الإجابة الصحيحة:</label>
+<select id="cbCorrectSel" class="solver-sel" style="max-width:130px">
+<option value="0">الخيار (أ)</option>
+<option value="1">الخيار (ب)</option>
+<option value="2">الخيار (ج)</option>
+<option value="3">الخيار (د)</option>
+</select>
+<input id="cbExpInp" type="text" class="solver-inp" placeholder="شرح مختصر (اختياري)" style="flex:1;min-width:140px;padding:7px 9px;font-size:12px" />
+</div>
+<button id="cbAddBtn" type="button" class="btn-act" style="width:100%;background:#4f46e5;padding:9px;font-size:13px">💾 حفظ السؤال في بنكي الخاص</button>
+</div>
+<div id="cbListBody"></div>
+</div>
+</div>
+</div>
+
+<div id="statusCardModal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+<h3 style="margin:0;font-size:15.5px;font-weight:800">🎨 بطاقة تفوّق مصوّرة لحالات واتساب</h3>
+<button id="closeStatusCardBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+<div class="status-canvas-wrap">
+<canvas id="statusCardCanvas" width="720" height="1080" style="max-height:360px"></canvas>
+</div>
+<div class="share-btns">
+<button id="downloadStatusCardBtn" type="button" class="btn-copy">⬇️ حفظ الصورة في الجهاز (PNG)</button>
+<button id="shareStatusCardBtn" type="button" class="btn-wa">📤 مشاركة البطاقة</button>
+</div>
+</div>
+</div>
+
+<div id="chart7Modal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+<h3 style="margin:0;font-size:15.5px;font-weight:800">📊 الرسم البياني لإنجاز آخر 7 أيام</h3>
+<button id="closeChart7Btn" type="button" class="btn-home">إغلاق</button>
+</div>
+<div id="chart7Summary" style="font-size:12.5px;font-weight:800;color:#475569"></div>
+<div id="chart7Wrap" class="chart7-wrap"></div>
+<p style="margin:4px 0 0;font-size:11.5px;color:#64748b;text-align:center">يُسجَّل عدد الأسئلة التي تحلّها يومياً تلقائياً لمتابعة التزامك الأسبوعي.</p>
+</div>
+</div>
+
 <div id="toastBar" class="toast-bar hidden"></div>
 <div id="pomoFloat" class="pomo-float hidden">🍅 <span id="pomoFloatTime">25:00</span></div>
 <div id="printSheet"></div>
@@ -2057,6 +2216,7 @@ function finishQuiz() {
   state.reviewFilter = wrongCount > 0 ? 'wrong' : 'all';
   if (pct >= 70) playTone('win');
   recordExamHistoryLog(correct, total, pct, durationSec);
+  recordDailySolvedCount(total);
   checkAndUnlockAchievements(pct, total);
   renderReviewList();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3474,7 +3634,8 @@ const BACKUP_KEYS = [
   'adam_all8_2020_theme', 'adam_bahr_sound',
   'adam_bahr_notes_v1', 'adam_bahr_srs_v1', 'adam_bahr_ach_v1', 'adam_bahr_pomo_v1',
   'adam_bahr_blitz_best', 'adam_bahr_font_scale', 'adam_bahr_sepia',
-  'adam_bahr_planner_v1', 'adam_bahr_exam_log_v1'
+  'adam_bahr_planner_v1', 'adam_bahr_exam_log_v1',
+  'adam_bahr_custom_bank_v1', 'adam_bahr_daily7_v1'
 ];
 
 document.getElementById('backupToolBtn').addEventListener('click', () => document.getElementById('backupModal').classList.remove('hidden'));
@@ -4730,6 +4891,408 @@ document.getElementById('sendSingleQWaBtn').addEventListener('click', () => {
   openWhatsApp(msg);
 });
 
+
+// =========================================================
+// --- الميزات الخمس القوية (v18 — أوفلاين 100%) ---
+// =========================================================
+
+// 1. وضع التنافس الثنائي على نفس الهاتف (1 ضد 1)
+let duelState = { p1: 'اللاعب الأول', p2: 'اللاعب الثاني', s1: 0, s2: 0, qs: [], idx: 0, locked: false };
+
+function renderDuelQuestion() {
+  if (duelState.idx >= duelState.qs.length) {
+    document.getElementById('duelPlayPane').classList.add('hidden');
+    document.getElementById('duelEndPane').classList.remove('hidden');
+    playTone('win');
+    let title = '🤝 تعادل مثير بين البطلين!';
+    if (duelState.s1 > duelState.s2) title = `🏆 الفائز: ${duelState.p1}!`;
+    else if (duelState.s2 > duelState.s1) title = `🏆 الفائز: ${duelState.p2}!`;
+    document.getElementById('duelWinnerTitle').textContent = title;
+    document.getElementById('duelWinnerSub').textContent = `${duelState.p1}: ${duelState.s1} نقاط  —  ${duelState.p2}: ${duelState.s2} نقاط`;
+    return;
+  }
+  duelState.locked = false;
+  const isP1 = (duelState.idx % 2 === 0);
+  const q = duelState.qs[duelState.idx];
+  document.getElementById('duelP1Name').textContent = duelState.p1;
+  document.getElementById('duelP2Name').textContent = duelState.p2;
+  document.getElementById('duelP1Score').textContent = String(duelState.s1);
+  document.getElementById('duelP2Score').textContent = String(duelState.s2);
+  document.getElementById('duelP1Card').classList.toggle('turn', isP1);
+  document.getElementById('duelP2Card').classList.toggle('turn', !isP1);
+  document.getElementById('duelTurnBadge').textContent = `🎯 دور: ${isP1 ? duelState.p1 : duelState.p2}`;
+  document.getElementById('duelRoundTxt').textContent = `سؤال ${duelState.idx + 1} / ${duelState.qs.length}`;
+  const qt = document.getElementById('duelQText');
+  qt.className = 'q-text' + (q.meta && q.meta.subject === 'english' ? ' ltr' : '');
+  qt.innerHTML = q.prompt;
+  document.getElementById('duelFeedback').textContent = '';
+  const box = document.getElementById('duelOptsBox');
+  box.innerHTML = (q.options || []).map((opt, i) => `<button type="button" class="duel-opt" data-didx="${i}">${opt}</button>`).join('');
+  box.querySelectorAll('.duel-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (duelState.locked) return;
+      duelState.locked = true;
+      const picked = parseInt(btn.dataset.didx, 10);
+      const ok = picked === q.correctIndex;
+      const allBtns = box.querySelectorAll('.duel-opt');
+      if (allBtns[q.correctIndex]) allBtns[q.correctIndex].classList.add('ok');
+      if (ok) {
+        if (isP1) duelState.s1 += 1; else duelState.s2 += 1;
+        playTone('ok');
+        document.getElementById('duelFeedback').innerHTML = `<span style="color:#059669">✓ إجابة صحيحة لـ ${isP1 ? duelState.p1 : duelState.p2}!</span>`;
+      } else {
+        btn.classList.add('bad');
+        playTone('bad');
+        document.getElementById('duelFeedback').innerHTML = `<span style="color:#e11d48">✗ إجابة خاطئة!</span>`;
+      }
+      document.getElementById('duelP1Score').textContent = String(duelState.s1);
+      document.getElementById('duelP2Score').textContent = String(duelState.s2);
+      setTimeout(() => {
+        duelState.idx += 1;
+        renderDuelQuestion();
+      }, 950);
+    });
+  });
+}
+
+function startDuelRound() {
+  const p1 = (document.getElementById('duelP1Inp').value || '').trim() || 'اللاعب الأول';
+  const p2 = (document.getElementById('duelP2Inp').value || '').trim() || 'اللاعب الثاني';
+  const subj = document.getElementById('duelSubjSel').value;
+  let pool = getAllQuestionsFlat();
+  if (subj !== 'all') pool = pool.filter(q => q.meta && q.meta.subject === subj);
+  if (pool.length < 2) { showToast('جاري تجهيز الأسئلة...'); return; }
+  duelState = { p1, p2, s1: 0, s2: 0, qs: shuffleArr(pool).slice(0, 10), idx: 0, locked: false };
+  document.getElementById('duelSetupPane').classList.add('hidden');
+  document.getElementById('duelEndPane').classList.add('hidden');
+  document.getElementById('duelPlayPane').classList.remove('hidden');
+  renderDuelQuestion();
+}
+
+document.getElementById('duelToolBtn').addEventListener('click', () => {
+  if (state.userName) document.getElementById('duelP1Inp').value = state.userName;
+  document.getElementById('duelSetupPane').classList.remove('hidden');
+  document.getElementById('duelPlayPane').classList.add('hidden');
+  document.getElementById('duelEndPane').classList.add('hidden');
+  document.getElementById('duelModal').classList.remove('hidden');
+});
+document.getElementById('closeDuelBtn').addEventListener('click', () => document.getElementById('duelModal').classList.add('hidden'));
+document.getElementById('duelModal').addEventListener('click', (e) => { if (e.target.id === 'duelModal') e.target.classList.add('hidden'); });
+document.getElementById('startDuelBtn').addEventListener('click', startDuelRound);
+document.getElementById('rematchDuelBtn').addEventListener('click', startDuelRound);
+
+// 2. قسم «الأفخاخ الوزارية» (الأسئلة الخادعة)
+const TRAP_PATTERNS = [
+  'ما عدا', 'عدا', 'ليس من', 'لا يتأثر', 'لا يعتمد', 'لا يعد', 'لا تُعد', 'لا يُعد',
+  'عكسياً', 'عكسيا', 'فقط', 'باستثناء', 'غير صحيح', 'خاطئة', 'لا يمكن', 'مستحيل',
+  'except', 'not ', 'false', 'never', 'only'
+];
+let _trapsCache = null;
+
+function getTrickyQuestions() {
+  if (_trapsCache && _trapsCache.length) return _trapsCache;
+  const all = getAllQuestionsFlat();
+  const out = [];
+  for (let i = 0; i < all.length; i++) {
+    const q = all[i];
+    const txt = stripHtmlTags(q.prompt).toLowerCase();
+    for (let k = 0; k < TRAP_PATTERNS.length; k++) {
+      if (txt.indexOf(TRAP_PATTERNS[k]) !== -1) {
+        out.push(q);
+        break;
+      }
+    }
+  }
+  if (out.length) _trapsCache = out;
+  return out;
+}
+function updateTrapsBadgeUI() {
+  const b = document.getElementById('trapsCountBadge');
+  if (b) b.textContent = String(getTrickyQuestions().length);
+}
+document.getElementById('trapsToolBtn').addEventListener('click', () => {
+  const traps = getTrickyQuestions();
+  if (!traps.length) { showToast('جاري تجهيز الأسئلة...'); return; }
+  const picked = shuffleArr(traps).slice(0, Math.min(20, traps.length));
+  showToast(`🧩 بدأ تدريب الأفخاخ الوزارية (${picked.length} سؤالاً خادعاً) — اقرأ بدقة!`);
+  startQuiz(picked, null, { examMode: false });
+});
+
+// 3. بنك الطالب الخاص (إضافة أسئلة ملزمتك)
+const CUSTOM_BANK_KEY = 'adam_bahr_custom_bank_v1';
+
+function loadCustomBank() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(CUSTOM_BANK_KEY) || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+function saveCustomBank(arr) {
+  try { localStorage.setItem(CUSTOM_BANK_KEY, JSON.stringify(arr)); } catch (e) {}
+  updateCustomBankBadgeUI();
+}
+function updateCustomBankBadgeUI() {
+  const b = document.getElementById('customBankBadge');
+  if (b) b.textContent = String(loadCustomBank().length);
+}
+function renderCustomBankModal() {
+  const list = loadCustomBank();
+  const body = document.getElementById('cbListBody');
+  if (!list.length) {
+    body.innerHTML = '<div style="text-align:center;font-size:12.5px;color:#64748b;padding:12px">لم تضف أسئلة بعد. أضف أسئلة ملزمتك بالأعلى لتختبر نفسك فيها في أي وقت!</div>';
+    return;
+  }
+  body.innerHTML = list.map((q, idx) => `
+    <div class="cb-item">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px">
+        <span class="u-badge c-emerald">${(q.subj || 'بنكي الخاص').replace(/</g, '&lt;')}</span>
+        <button type="button" data-cbdel="${idx}" class="btn-home" style="font-size:11px;padding:3px 8px;color:#be123c">🗑️ حذف</button>
+      </div>
+      <div style="font-size:13px;font-weight:800;line-height:1.5">${idx + 1}. ${q.prompt.replace(/</g, '&lt;')}</div>
+      <div class="sr-ans">✓ ${(q.options[q.correctIndex] || '').replace(/</g, '&lt;')}</div>
+    </div>
+  `).join('');
+  body.querySelectorAll('[data-cbdel]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.cbdel, 10);
+      const cur = loadCustomBank();
+      cur.splice(idx, 1);
+      saveCustomBank(cur);
+      renderCustomBankModal();
+      showToast('🗑️ تم حذف السؤال من بنكك الخاص');
+    });
+  });
+}
+
+document.getElementById('customBankToolBtn').addEventListener('click', () => {
+  renderCustomBankModal();
+  document.getElementById('customBankModal').classList.remove('hidden');
+});
+document.getElementById('closeCustomBankBtn').addEventListener('click', () => document.getElementById('customBankModal').classList.add('hidden'));
+document.getElementById('customBankModal').addEventListener('click', (e) => { if (e.target.id === 'customBankModal') e.target.classList.add('hidden'); });
+
+document.getElementById('cbAddBtn').addEventListener('click', () => {
+  const subj = (document.getElementById('cbSubjInp').value || '').trim() || 'بنكي الخاص';
+  const prompt = (document.getElementById('cbPromptInp').value || '').trim();
+  const rawOpts = [
+    document.getElementById('cbOpt0').value.trim(),
+    document.getElementById('cbOpt1').value.trim(),
+    document.getElementById('cbOpt2').value.trim(),
+    document.getElementById('cbOpt3').value.trim()
+  ];
+  const opts = rawOpts.filter(Boolean);
+  if (!prompt || opts.length < 2) {
+    showToast('⚠️ اكتب نص السؤال وخيارين على الأقل (أ و ب).');
+    return;
+  }
+  let cIdx = parseInt(document.getElementById('cbCorrectSel').value, 10) || 0;
+  if (cIdx >= opts.length) cIdx = 0;
+  const exp = (document.getElementById('cbExpInp').value || '').trim() || 'سؤال مضاف من بنك الطالب الخاص.';
+  const list = loadCustomBank();
+  list.unshift({ id: 'cb_' + Date.now(), subj, prompt, options: opts, correctIndex: cIdx, explanation: exp });
+  saveCustomBank(list);
+  document.getElementById('cbPromptInp').value = '';
+  document.getElementById('cbOpt0').value = '';
+  document.getElementById('cbOpt1').value = '';
+  document.getElementById('cbOpt2').value = '';
+  document.getElementById('cbOpt3').value = '';
+  document.getElementById('cbExpInp').value = '';
+  renderCustomBankModal();
+  showToast('✅ تم حفظ سؤالك في بنكك الخاص!');
+});
+
+document.getElementById('startCustomBankQuizBtn').addEventListener('click', () => {
+  const list = loadCustomBank();
+  if (!list.length) { showToast('أضف سؤالاً واحداً على الأقل أولاً.'); return; }
+  const formatted = list.map(q => ({
+    id: q.id,
+    unit: 'custom',
+    meta: { key: 'custom', subject: 'custom', short: q.subj || 'بنكي الخاص', badgeBg: 'c-emerald', bar: 'b-emerald' },
+    type: q.options.length === 2 ? 'tf' : 'mcq',
+    prompt: q.prompt.replace(/</g, '&lt;'),
+    options: q.options.map(o => o.replace(/</g, '&lt;')),
+    correctIndex: q.correctIndex,
+    explanation: (q.explanation || '').replace(/</g, '&lt;')
+  }));
+  document.getElementById('customBankModal').classList.add('hidden');
+  startQuiz(shuffleArr(formatted), null, { examMode: false });
+});
+
+// 4. بطاقة تفوّق مصوّرة لحالات واتساب (Canvas 720x1080)
+function drawStatusCardCanvas() {
+  const cv = document.getElementById('statusCardCanvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+
+  // Gradient Background
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#0f172a');
+  bg.addColorStop(0.5, '#1e3a8a');
+  bg.addColorStop(1, '#312e81');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Decorative circles
+  ctx.fillStyle = 'rgba(99, 102, 241, 0.22)';
+  ctx.beginPath(); ctx.arc(620, 140, 190, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
+  ctx.beginPath(); ctx.arc(110, 940, 210, 0, Math.PI * 2); ctx.fill();
+
+  // Inner Card Frame
+  ctx.strokeStyle = 'rgba(253, 224, 71, 0.55)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(36, 36, W - 72, H - 72);
+
+  // Title
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#fde047';
+  ctx.font = 'bold 34px Tahoma, Arial, sans-serif';
+  ctx.fillText('🏆 بطاقة تفوّق وزارية 🏆', W / 2, 125);
+
+  ctx.fillStyle = '#bfdbfe';
+  ctx.font = 'bold 24px Tahoma, Arial, sans-serif';
+  ctx.fillText('تطبيق بحر من الأسئلة الوزارية — ثالث ثانوي علمي', W / 2, 175);
+
+  // Student Name Box
+  const name = state.userName || 'بطل الثالث الثانوي';
+  ctx.fillStyle = 'rgba(255,255,255,0.12)';
+  ctx.fillRect(75, 225, W - 150, 115);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 42px Tahoma, Arial, sans-serif';
+  ctx.fillText(name, W / 2, 295);
+
+  // Rank & Stats
+  let rankTxt = '🥉 الرتبة: برونزي';
+  if (state.points >= 500) rankTxt = '🥇 الرتبة: ذهبي';
+  else if (state.points >= 200) rankTxt = '🥈 الرتبة: فضي';
+
+  const doneUnits = Object.keys(state.unitResults || {}).length;
+  const log = loadExamLog();
+  const avgPct = log.length ? Math.round(log.reduce((a, b) => a + (b.pct || 0), 0) / log.length) : 0;
+  const daily = loadDailyData();
+  const survBest = getSurvivalBest();
+
+  const stats = [
+    ['⭐ مجموع النقاط', `${state.points} نقطة`],
+    ['🏅 الرتبة الحالية', rankTxt],
+    ['📚 الوحدات المنجزة', `${doneUnits} من ${UNIT_META.length} وحدة`],
+    ['📈 متوسط الاختبارات', log.length ? `${avgPct}%` : 'بداية قوية'],
+    ['🔥 سلسلة التحدي اليومي', `${daily.bestStreak || 0} يوم`],
+    ['❤️ الرقم القياسي للبقاء', `${survBest} إجابة متتالية`]
+  ];
+
+  let y = 395;
+  stats.forEach(([k, v]) => {
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.48)';
+    ctx.fillRect(75, y, W - 150, 74);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = 'bold 24px Tahoma, Arial, sans-serif';
+    ctx.fillText(k, W - 100, y + 46);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#fde047';
+    ctx.font = 'bold 25px Tahoma, Arial, sans-serif';
+    ctx.fillText(v, 100, y + 46);
+    y += 90;
+  });
+
+  // Footer
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#a7f3d0';
+  ctx.font = 'bold 23px Tahoma, Arial, sans-serif';
+  ctx.fillText('3200 سؤال وزاري • 8 مواد علمية • يعمل بدون إنترنت', W / 2, 975);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '20px Tahoma, Arial, sans-serif';
+  ctx.fillText('إعداد وتصميم: آدم سويد  •  ' + getTodayDateStr(), W / 2, 1018);
+}
+
+document.getElementById('statusCardToolBtn').addEventListener('click', () => {
+  drawStatusCardCanvas();
+  document.getElementById('statusCardModal').classList.remove('hidden');
+});
+document.getElementById('closeStatusCardBtn').addEventListener('click', () => document.getElementById('statusCardModal').classList.add('hidden'));
+document.getElementById('statusCardModal').addEventListener('click', (e) => { if (e.target.id === 'statusCardModal') e.target.classList.add('hidden'); });
+
+document.getElementById('downloadStatusCardBtn').addEventListener('click', () => {
+  const cv = document.getElementById('statusCardCanvas');
+  const a = document.createElement('a');
+  a.href = cv.toDataURL('image/png');
+  a.download = `bahr-status-${getTodayDateStr()}.png`;
+  a.click();
+  showToast('✅ تم حفظ بطاقة التفوق في جهازك');
+});
+
+document.getElementById('shareStatusCardBtn').addEventListener('click', () => {
+  const cv = document.getElementById('statusCardCanvas');
+  if (navigator.share && cv.toBlob) {
+    cv.toBlob((blob) => {
+      if (!blob) { openWhatsApp(`🏆 بطاقة تفوقي في تطبيق بحر من الأسئلة الوزارية! نقاطي: ${state.points}`); return; }
+      const file = new File([blob], 'bahr-status.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ title: '🏆 بطاقة تفوقي الوزارية', files: [file] }).catch(() => {});
+      } else {
+        openWhatsApp(`🏆 بطاقة تفوقي في تطبيق بحر من الأسئلة الوزارية!\nالاسم: ${state.userName || 'طالب متفوق'}\nالنقاط: ${state.points}\n${APP_SHARE_URL}`);
+      }
+    }, 'image/png');
+  } else {
+    openWhatsApp(`🏆 بطاقة تفوقي في تطبيق بحر من الأسئلة الوزارية!\nالاسم: ${state.userName || 'طالب متفوق'}\nالنقاط: ${state.points}\n${APP_SHARE_URL}`);
+  }
+});
+
+// 5. الرسم البياني لإنجاز آخر 7 أيام
+const DAILY7_KEY = 'adam_bahr_daily7_v1';
+
+function loadDaily7Map() {
+  try {
+    const obj = JSON.parse(localStorage.getItem(DAILY7_KEY) || '{}');
+    return (obj && typeof obj === 'object') ? obj : {};
+  } catch (e) { return {}; }
+}
+function recordDailySolvedCount(count) {
+  const n = parseInt(count, 10) || 0;
+  if (n <= 0) return;
+  const map = loadDaily7Map();
+  const today = getTodayDateStr();
+  map[today] = (map[today] || 0) + n;
+  // Keep only last 14 days to keep storage tiny
+  const keys = Object.keys(map).sort();
+  while (keys.length > 14) {
+    delete map[keys.shift()];
+  }
+  try { localStorage.setItem(DAILY7_KEY, JSON.stringify(map)); } catch (e) {}
+}
+function renderChart7Modal() {
+  const map = loadDaily7Map();
+  const dayNames = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    days.push({ key, label: i === 0 ? 'اليوم' : dayNames[d.getDay()], val: map[key] || 0, isToday: i === 0 });
+  }
+  const total7 = days.reduce((a, b) => a + b.val, 0);
+  const maxVal = Math.max(10, ...days.map(x => x.val));
+  document.getElementById('chart7Summary').textContent = `إجمالي ما حللته خلال آخر 7 أيام: ${total7} سؤالاً (بمعدل ${Math.round(total7 / 7)} سؤال/يوم)`;
+  document.getElementById('chart7Wrap').innerHTML = days.map(d => {
+    const pctH = Math.max(6, Math.round((d.val / maxVal) * 125));
+    return `<div class="chart7-col">
+      <div class="chart7-val">${d.val}</div>
+      <div class="chart7-bar ${d.isToday ? 'today' : ''}" style="height:${pctH}px"></div>
+      <div class="chart7-lbl">${d.label}</div>
+    </div>`;
+  }).join('');
+}
+
+document.getElementById('chart7ToolBtn').addEventListener('click', () => {
+  renderChart7Modal();
+  document.getElementById('chart7Modal').classList.remove('hidden');
+});
+document.getElementById('closeChart7Btn').addEventListener('click', () => document.getElementById('chart7Modal').classList.add('hidden'));
+document.getElementById('chart7Modal').addEventListener('click', (e) => { if (e.target.id === 'chart7Modal') e.target.classList.add('hidden'); });
+
+
 document.getElementById('loginLogoImg').src = APP_ICON_URI;
 document.getElementById('heroLogoImg').src = APP_ICON_URI;
 const THEME_KEY = 'adam_all8_2020_theme';
@@ -4793,6 +5356,8 @@ function hydrateUnit(u) {
     updateBlitzBestUI();
     applyReadingPrefs();
     updateExamLogBadge();
+    updateTrapsBadgeUI();
+    updateCustomBankBadgeUI();
     checkIncomingChallengeLink();
   } catch (err) {
     const el = document.getElementById('selectedSummaryText');
