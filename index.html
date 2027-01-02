@@ -716,7 +716,7 @@ body.dark .blitz-bar{background:#422006;border-color:#ca8a04;color:#fef08a}
 <h3 id="shareModalTitle" style="margin:0 0 6px;font-size:16px;font-weight:800">📤 مشاركة تطبيق بحر من الأسئلة الوزارية</h3>
 <div id="sharePreviewText" class="share-preview"></div>
 <div class="share-btns">
-<a id="shareWaLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn-wa">💬 مشاركة عبر واتساب</a>
+<a id="shareWaLink" href="whatsapp://send" class="btn-wa">💬 مشاركة عبر واتساب</a>
 <button id="shareSysBtn" type="button" class="btn-sys">📲 مشاركة عبر تطبيقات الجهاز</button>
 <button id="shareCopyBtn" type="button" class="btn-copy">📋 نسخ الرسالة والرابط</button>
 </div>
@@ -734,7 +734,7 @@ body.dark .blitz-bar{background:#422006;border-color:#ca8a04;color:#fef08a}
 <div class="contact-num-box">785620160</div>
 <div class="share-btns">
 <a href="tel:785620160" class="btn-call">📞 اتصال هاتفي مباشر</a>
-<a href="https://wa.me/967785620160?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A8%D8%AD%D8%B1%20%D9%85%D9%86%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A6%D9%84%D8%A9%20%D8%A7%D9%84%D9%88%D8%B2%D8%A7%D8%B1%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer" class="btn-wa">💬 مراسلة عبر واتساب</a>
+<a id="contactWaLink" href="whatsapp://send?phone=967785620160&text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%A8%D8%AD%D8%B1%20%D9%85%D9%86%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A6%D9%84%D8%A9%20%D8%A7%D9%84%D9%88%D8%B2%D8%A7%D8%B1%D9%8A%D8%A9" class="btn-wa">💬 مراسلة عبر واتساب</a>
 <button id="copyPhoneBtn" type="button" class="btn-copy">📋 نسخ الرقم (785620160)</button>
 </div>
 <div id="phoneCopyStatus" class="copy-ok hidden">✓ تم نسخ الرقم 785620160 بنجاح!</div>
@@ -1984,7 +1984,7 @@ ${APP_SHARE_URL}`;
 ${APP_SHARE_URL}`;
   }
   document.getElementById('sharePreviewText').textContent = currentShareText;
-  document.getElementById('shareWaLink').href = 'https://wa.me/?text=' + encodeURIComponent(currentShareText);
+  document.getElementById('shareWaLink').href = 'whatsapp://send?text=' + encodeURIComponent(currentShareText);
   document.getElementById('shareCopyStatus').classList.add('hidden');
   document.getElementById('shareModal').classList.remove('hidden');
 }
@@ -2611,11 +2611,7 @@ document.getElementById('copySolverResBtn').addEventListener('click', () => {
 document.getElementById('shareSolverResBtn').addEventListener('click', () => {
   if (!lastSolvedText) return;
   const txt = '📸 إجابة سؤال من بنك بحر الأسئلة الوزارية:\n\n' + lastSolvedText.slice(0, 1800);
-  if (navigator.share) {
-    navigator.share({ title: 'حل سؤال وزاري', text: txt }).catch(() => {});
-  } else {
-    window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
-  }
+  openWhatsApp(txt);
 });
 
 
@@ -2929,13 +2925,7 @@ document.getElementById('challengeFriendBtn').addEventListener('click', () => {
   if (!state.questions.length) return;
   const { url, payload } = buildChallengeLinkFromLastQuiz();
   const msg = `⚔️ تحدي بحر الأسئلة الوزارية!\nأنا ${payload.n} وحصلت على ${payload.s} من ${payload.t} في ${formatMMSS(payload.d)} ⏱️\nهل تستطيع هزيمتي في نفس الأسئلة؟ 🔥\nاضغط الرابط واقبل التحدي:\n${url}`;
-  if (navigator.share) {
-    navigator.share({ title: '⚔️ تحدي بحر الأسئلة الوزارية', text: msg }).catch(() => {
-      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
-    });
-  } else {
-    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
-  }
+  openWhatsApp(msg);
 });
 
 document.getElementById('challengeToolBtn').addEventListener('click', () => {
@@ -3958,6 +3948,48 @@ document.getElementById('rescueToolBtn').addEventListener('click', () => {
   startQuiz(shuffleArr(pool).slice(0, 20), null, { examMode: false });
 });
 
+
+
+// --- دالة فتح واتساب المتوافقة مع تطبيقات الأندرويد (APK / WebView) والمتصفح (v15) ---
+function openWhatsApp(text, phone) {
+  const msg = String(text || '');
+  const cleanPhone = phone ? String(phone).replace(/[^0-9]/g, '') : '';
+  const params = (cleanPhone ? ('phone=' + cleanPhone + '&') : '') + 'text=' + encodeURIComponent(msg);
+  const waScheme = 'whatsapp://send?' + params;
+  const waWeb = 'https://api.whatsapp.com/send?' + params;
+
+  // نسخ احتياطي صامت للرسالة حتى لا تضيع إن منع الـ APK فتح التطبيقات الخارجية
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).catch(() => {});
+    } else if (typeof fallbackCopyText === 'function') {
+      fallbackCopyText(msg);
+    }
+  } catch (e) {}
+
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  if (isMobile) {
+    // فتح مباشر عبر بروتوكول واتساب داخل نفس النافذة (بدون target="_blank" المحظور في الـ APK)
+    window.location.href = waScheme;
+    setTimeout(() => {
+      if (!document.hidden) {
+        showToast('📋 تم نسخ الرسالة — إذا لم يفتح واتساب تلقائياً الصقها في المحادثة');
+      }
+    }, 1400);
+  } else {
+    window.open(waWeb, '_blank', 'noopener');
+  }
+}
+
+document.getElementById('shareWaLink').addEventListener('click', (e) => {
+  e.preventDefault();
+  openWhatsApp(currentShareText);
+});
+
+document.getElementById('contactWaLink').addEventListener('click', (e) => {
+  e.preventDefault();
+  openWhatsApp('السلام عليكم، أتواصل بخصوص تطبيق بحر من الأسئلة الوزارية', '967785620160');
+});
 
 document.getElementById('loginLogoImg').src = APP_ICON_URI;
 document.getElementById('heroLogoImg').src = APP_ICON_URI;
