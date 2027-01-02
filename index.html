@@ -467,6 +467,49 @@ body.dark .gpa-inp{background:#1e293b;border-color:#334155;color:#f8fafc}
 .blitz-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:11px;background:#fefce8;border:1.5px solid #fde047;color:#854d0e;font-size:13px;font-weight:900;margin-bottom:10px}
 body.dark .blitz-bar{background:#422006;border-color:#ca8a04;color:#fef08a}
 
+
+.t-sky2{background:#f0f9ff;color:#0369a1;border-color:#7dd3fc}
+.t-fuchsia2{background:#fdf4ff;color:#86198f;border-color:#f0abfc}
+.t-indigo2{background:#eef2ff;color:#3730a3;border-color:#a5b4fc}
+.t-teal2{background:#f0fdfa;color:#115e59;border-color:#5eead4}
+.t-orange2{background:#fff7ed;color:#9a3412;border-color:#fdba74}
+body.dark .t-sky2{background:#082f49;border-color:#0284c7;color:#7dd3fc}
+body.dark .t-fuchsia2{background:#4a044e;border-color:#a21caf;color:#f0abfc}
+body.dark .t-indigo2{background:#1e1b4b;border-color:#4f46e5;color:#c7d2fe}
+body.dark .t-teal2{background:#042f2e;border-color:#0d9488;color:#5eead4}
+body.dark .t-orange2{background:#431407;border-color:#c2410c;color:#fdba74}
+.uc-box{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;margin-top:8px}
+body.dark .uc-box{background:#0f172a;border-color:#334155}
+.uc-row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.uc-res{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fde047;border-radius:10px;padding:12px;text-align:center;font-size:18px;font-weight:900;direction:ltr;margin-top:8px;word-break:break-word}
+.eq-item{border:1px solid #e2e8f0;border-radius:11px;padding:10px 12px;margin-bottom:8px;background:#f8fafc}
+body.dark .eq-item{background:#0f172a;border-color:#334155}
+.eq-title{font-size:12px;font-weight:800;color:#475569;margin-bottom:5px}
+body.dark .eq-title{color:#94a3b8}
+.eq-formula{direction:ltr;font-family:ui-monospace,monospace;font-size:13px;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:5px;color:#0f172a}
+body.dark .eq-formula{color:#f8fafc}
+.eq-prod{background:#dcfce7;color:#065f46;padding:2px 8px;border-radius:6px;cursor:pointer;transition:all .15s}
+.eq-prod.masked{background:#334155;color:#334155;user-select:none}
+.eq-prod.masked::after{content:'اضغط للكشف';color:#f8fafc;font-family:inherit;font-size:11px;direction:rtl}
+body.dark .eq-prod{background:#064e3b;color:#6ee7b7}
+body.dark .eq-prod.masked{background:#475569;color:#475569}
+.as-card{border:1.5px solid #c7d2fe;background:#eef2ff;border-radius:13px;padding:13px;margin:10px 0;min-height:130px}
+body.dark .as-card{background:#1e1b4b;border-color:#4338ca;color:#f8fafc}
+.as-ans{margin-top:8px;padding:8px 10px;border-radius:9px;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;font-size:13px;font-weight:800}
+body.dark .as-ans{background:#064e3b;border-color:#10b981;color:#a7f3d0}
+.plan-day{border:1px solid #e2e8f0;border-radius:11px;padding:9px 11px;margin-bottom:7px;background:#f8fafc;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.plan-day.done{background:#ecfdf5;border-color:#6ee7b7}
+body.dark .plan-day{background:#0f172a;border-color:#334155}
+body.dark .plan-day.done{background:#064e3b;border-color:#10b981}
+.log-row{border:1px solid #e2e8f0;border-radius:11px;padding:10px 12px;margin-bottom:7px;background:#f8fafc;display:flex;align-items:center;justify-content:space-between;gap:8px}
+body.dark .log-row{background:#0f172a;border-color:#334155}
+.log-pct{min-width:52px;text-align:center;padding:5px 8px;border-radius:9px;font-size:13px;font-weight:900;background:#eef2ff;color:#3730a3}
+.log-pct.hi{background:#dcfce7;color:#065f46}
+.log-pct.lo{background:#ffe4e6;color:#be123c}
+body.dark .log-pct{background:#1e1b4b;color:#c7d2fe}
+body.dark .log-pct.hi{background:#064e3b;color:#6ee7b7}
+body.dark .log-pct.lo{background:#4c0519;color:#fda4af}
+
 </style>
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" href="./icon.png" />
@@ -556,6 +599,11 @@ body.dark .blitz-bar{background:#422006;border-color:#ca8a04;color:#fef08a}
 <button id="blitzToolBtn" type="button" class="tool-btn t-gold">⚡ وضع البرق (<span id="blitzBestBadge">0</span>)</button>
 <button id="gpaToolBtn" type="button" class="tool-btn t-blue2">📊 حاسبة المعدل</button>
 <button id="rescueToolBtn" type="button" class="tool-btn t-crimson">🎯 خطة الإنقاذ</button>
+<button id="unitsToolBtn" type="button" class="tool-btn t-sky2">🔄 محوّل الوحدات</button>
+<button id="eqToolBtn" type="button" class="tool-btn t-fuchsia2">⚗️ معادلات الكيمياء</button>
+<button id="audioStudyToolBtn" type="button" class="tool-btn t-indigo2">🎧 المذاكرة بالسماع</button>
+<button id="plannerToolBtn" type="button" class="tool-btn t-teal2">📅 جدول الأسبوع</button>
+<button id="historyLogToolBtn" type="button" class="tool-btn t-orange2">📈 سجل اختباراتي (<span id="examLogBadge">0</span>)</button>
 </div>
 </section>
 
@@ -1162,6 +1210,120 @@ body.dark .blitz-bar{background:#422006;border-color:#ca8a04;color:#fef08a}
 <div id="gpaSumOut" style="font-size:12px;color:#e2e8f0;margin-top:3px">المجموع: 730 / 800</div>
 <div id="gpaGapOut" style="font-size:12px;color:#a7f3d0;margin-top:4px;font-weight:700"></div>
 </div>
+</div>
+</div>
+</div>
+
+<div id="unitsModal" class="modal-bg hidden">
+<div class="modal-box">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+<h3 style="margin:0;font-size:15.5px;font-weight:800">🔄 محوّل الوحدات العلمية (فيزياء وكيمياء)</h3>
+<button id="closeUnitsBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+<select id="ucCatSel" class="solver-sel" style="width:100%">
+<option value="temp">🌡️ الحرارة (°C ↔ كلفن K)</option>
+<option value="speed">🚀 السرعة (km/h ↔ m/s)</option>
+<option value="energy">⚡ الطاقة الذرية (eV ↔ جول J)</option>
+<option value="prefix">🔬 البادئات (ميكرو / نانو / مللي / كيلو ↔ أساسي)</option>
+<option value="pressure">💨 الضغط (atm ↔ باسكال Pa ↔ mmHg)</option>
+</select>
+<div class="uc-box">
+<input id="ucValInp" type="number" step="any" value="1" class="gpa-inp" placeholder="أدخل القيمة هنا..." />
+<div class="uc-row">
+<select id="ucFromSel" class="solver-sel" style="flex:1"></select>
+<button id="ucSwapBtn" type="button" class="btn-home" title="عكس التحويل">⇄</button>
+<select id="ucToSel" class="solver-sel" style="flex:1"></select>
+</div>
+<div id="ucResultOut" class="uc-res">0</div>
+<div id="ucRuleHint" style="font-size:11.5px;color:#64748b;margin-top:6px;text-align:center;font-weight:700"></div>
+</div>
+</div>
+</div>
+
+<div id="eqModal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+<h3 style="margin:0;font-size:15.5px;font-weight:800">⚗️ مرجع المعادلات الكيميائية الوزارية</h3>
+<div style="display:flex;gap:6px">
+<button id="eqToggleMaskBtn" type="button" class="btn-home" style="background:#4f46e5;color:#fff;border-color:#4f46e5">🙈 إخفاء النواتج</button>
+<button id="closeEqBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+</div>
+<div class="filter-group" style="margin-bottom:8px">
+<button type="button" data-eqcat="iron" class="filter-btn eq-tab active">🔩 الحديد والانتقالية</button>
+<button type="button" data-eqcat="elec" class="filter-btn eq-tab">🔋 الكهربائية والحرارية</button>
+<button type="button" data-eqcat="nuc" class="filter-btn eq-tab">☢️ الكيمياء النووية</button>
+</div>
+<div id="eqBody" class="modal-scroll"></div>
+</div>
+</div>
+
+<div id="audioStudyModal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+<h3 style="margin:0;font-size:15.5px;font-weight:800">🎧 وضع المذاكرة بالسماع (تشغيل تلقائي)</h3>
+<button id="closeAudioStudyBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+<select id="asSubjSel" class="solver-sel" style="flex:1;min-width:150px">
+<option value="all">جميع المواد</option>
+<option value="fav">⭐ المفضلة فقط</option>
+<option value="mistakes">🧠 أخطائي فقط</option>
+<option value="physics">⚡ الفيزياء</option>
+<option value="chemistry">🧪 الكيمياء</option>
+<option value="math">📐 الرياضيات</option>
+<option value="quran">📖 القرآن الكريم</option>
+<option value="islamic">🕌 التربية الإسلامية</option>
+<option value="biology">🧬 الأحياء</option>
+<option value="english">🇬🇧 اللغة الإنجليزية</option>
+<option value="arabic">✍️ اللغة العربية</option>
+</select>
+<select id="asDelaySel" class="solver-sel" style="max-width:130px">
+<option value="3">مهلة 3 ثوانٍ</option>
+<option value="5" selected>مهلة 5 ثوانٍ</option>
+<option value="8">مهلة 8 ثوانٍ</option>
+</select>
+</div>
+<div class="as-card">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px">
+<span id="asUnitBadge" class="u-badge c-blue">جاهز للاستماع</span>
+<span id="asStatusTxt" style="font-size:11.5px;font-weight:800;color:#4f46e5">اضغط تشغيل للبدء</span>
+</div>
+<div id="asQText" style="font-size:14.5px;font-weight:800;line-height:1.65">سيقرأ التطبيق السؤال بصوت واضح، ثم ينتظر بضع ثوانٍ ويقرأ الإجابة الصحيحة والشرح تلقائياً.</div>
+<div id="asAnsWrap" class="as-ans hidden"></div>
+</div>
+<div class="pomo-btns">
+<button id="asPrevBtn" type="button" class="btn-home" style="padding:10px 14px">⏮️ السابق</button>
+<button id="asPlayStopBtn" type="button" class="btn-act" style="background:#4f46e5;padding:10px 20px">▶️ تشغيل تلقائي</button>
+<button id="asNextBtn" type="button" class="btn-home" style="padding:10px 14px">التالي ⏭️</button>
+</div>
+</div>
+</div>
+
+<div id="plannerModal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+<h3 style="margin:0;font-size:15.5px;font-weight:800">📅 جدول المذاكرة الأسبوعي</h3>
+<div style="display:flex;gap:6px">
+<button id="plannerAutoBtn" type="button" class="btn-home" style="background:#0d9488;color:#fff;border-color:#0d9488">✨ توزيع تلقائي</button>
+<button id="closePlannerBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+</div>
+<div id="plannerProgressTxt" style="font-size:12px;font-weight:800;color:#64748b;margin-bottom:8px"></div>
+<div id="plannerList" class="modal-scroll"></div>
+</div>
+</div>
+
+<div id="historyLogModal" class="modal-bg hidden">
+<div class="modal-box modal-lg">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+<h3 style="margin:0;font-size:15.5px;font-weight:800">📈 سجل الاختبارات السابقة (آخر 20 اختباراً)</h3>
+<button id="closeHistoryLogBtn" type="button" class="btn-home">إغلاق</button>
+</div>
+<div id="historyLogSummary" style="font-size:12.5px;font-weight:800;color:#475569;margin-bottom:8px"></div>
+<div id="historyLogBody" class="modal-scroll"></div>
+<div class="modal-btns">
+<button id="clearHistoryLogBtn" type="button" class="btn-home" style="color:#be123c">🗑️ مسح السجل</button>
 </div>
 </div>
 </div>
@@ -1862,6 +2024,7 @@ function finishQuiz() {
   state.lastDurationSec = durationSec;
   state.reviewFilter = wrongCount > 0 ? 'wrong' : 'all';
   if (pct >= 70) playTone('win');
+  recordExamHistoryLog(correct, total, pct, durationSec);
   checkAndUnlockAchievements(pct, total);
   renderReviewList();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3278,7 +3441,8 @@ const BACKUP_KEYS = [
   'adam_bahr_daily_v1', 'adam_bahr_survival_best', 'adam_bahr_exam_date',
   'adam_all8_2020_theme', 'adam_bahr_sound',
   'adam_bahr_notes_v1', 'adam_bahr_srs_v1', 'adam_bahr_ach_v1', 'adam_bahr_pomo_v1',
-  'adam_bahr_blitz_best', 'adam_bahr_font_scale', 'adam_bahr_sepia'
+  'adam_bahr_blitz_best', 'adam_bahr_font_scale', 'adam_bahr_sepia',
+  'adam_bahr_planner_v1', 'adam_bahr_exam_log_v1'
 ];
 
 document.getElementById('backupToolBtn').addEventListener('click', () => document.getElementById('backupModal').classList.remove('hidden'));
@@ -3991,6 +4155,469 @@ document.getElementById('contactWaLink').addEventListener('click', (e) => {
   openWhatsApp('السلام عليكم، أتواصل بخصوص تطبيق بحر من الأسئلة الوزارية', '967785620160');
 });
 
+
+// =========================================================
+// --- الميزات الخمس الجديدة (v16 — أوفلاين 100%) ---
+// =========================================================
+
+// 1. محوّل الوحدات العلمية (فيزياء وكيمياء)
+const UC_DEFS = {
+  temp: {
+    hint: 'الكلفن K = الدرجة المئوية °C + 273.15',
+    units: [
+      { id: 'c', label: 'سيلسيوس (°C)' },
+      { id: 'k', label: 'كلفن (K)' },
+      { id: 'f', label: 'فهرنهايت (°F)' }
+    ],
+    convert: (v, from, to) => {
+      let c = v;
+      if (from === 'k') c = v - 273.15;
+      else if (from === 'f') c = (v - 32) * 5 / 9;
+      if (to === 'k') return c + 273.15;
+      if (to === 'f') return (c * 9 / 5) + 32;
+      return c;
+    }
+  },
+  speed: {
+    hint: 'للتحويل من km/h إلى m/s نقسم على 3.6',
+    units: [
+      { id: 'kmh', label: 'كم/ساعة (km/h)', f: 1 / 3.6 },
+      { id: 'ms', label: 'متر/ثانية (m/s)', f: 1 },
+      { id: 'cms', label: 'سم/ثانية (cm/s)', f: 0.01 }
+    ]
+  },
+  energy: {
+    hint: '1 eV = 1.602 × 10⁻¹⁹ جول  |  1 MeV = 10⁶ eV',
+    units: [
+      { id: 'ev', label: 'إلكترون فولت (eV)', f: 1.602176634e-19 },
+      { id: 'mev', label: 'ميجا إلكترون فولت (MeV)', f: 1.602176634e-13 },
+      { id: 'j', label: 'جول (J)', f: 1 },
+      { id: 'kj', label: 'كيلو جول (kJ)', f: 1000 },
+      { id: 'cal', label: 'سعر حراري (cal)', f: 4.184 }
+    ]
+  },
+  prefix: {
+    hint: 'نانو = 10⁻⁹  |  ميكرو = 10⁻⁶  |  مللي = 10⁻³  |  كيلو = 10³',
+    units: [
+      { id: 'mega', label: 'ميجا (M = 10⁶)', f: 1e6 },
+      { id: 'kilo', label: 'كيلو (k = 10³)', f: 1e3 },
+      { id: 'base', label: 'الوحدة الأساسية (1)', f: 1 },
+      { id: 'centi', label: 'سنتي (c = 10⁻²)', f: 1e-2 },
+      { id: 'milli', label: 'مللي (m = 10⁻³)', f: 1e-3 },
+      { id: 'micro', label: 'ميكرو (μ = 10⁻⁶)', f: 1e-6 },
+      { id: 'nano', label: 'نانو (n = 10⁻⁹)', f: 1e-9 },
+      { id: 'ang', label: 'أنجستروم (Å = 10⁻¹⁰)', f: 1e-10 }
+    ]
+  },
+  pressure: {
+    hint: '1 atm = 101325 Pa = 760 mmHg',
+    units: [
+      { id: 'atm', label: 'ضغط جوي (atm)', f: 101325 },
+      { id: 'pa', label: 'باسكال (Pa)', f: 1 },
+      { id: 'kpa', label: 'كيلو باسكال (kPa)', f: 1000 },
+      { id: 'mmhg', label: 'ملم زئبق (mmHg)', f: 101325 / 760 }
+    ]
+  }
+};
+
+function populateUcUnits() {
+  const cat = document.getElementById('ucCatSel').value;
+  const def = UC_DEFS[cat];
+  if (!def) return;
+  const fromSel = document.getElementById('ucFromSel');
+  const toSel = document.getElementById('ucToSel');
+  const opts = def.units.map(u => `<option value="${u.id}">${u.label}</option>`).join('');
+  fromSel.innerHTML = opts;
+  toSel.innerHTML = opts;
+  if (def.units.length > 1) toSel.selectedIndex = 1;
+  document.getElementById('ucRuleHint').textContent = def.hint || '';
+  computeUc();
+}
+function computeUc() {
+  const cat = document.getElementById('ucCatSel').value;
+  const def = UC_DEFS[cat];
+  const val = parseFloat(document.getElementById('ucValInp').value);
+  const fromId = document.getElementById('ucFromSel').value;
+  const toId = document.getElementById('ucToSel').value;
+  const outEl = document.getElementById('ucResultOut');
+  if (!def || isNaN(val)) { outEl.textContent = '—'; return; }
+  let res = 0;
+  if (def.convert) {
+    res = def.convert(val, fromId, toId);
+  } else {
+    const uFrom = def.units.find(u => u.id === fromId);
+    const uTo = def.units.find(u => u.id === toId);
+    if (!uFrom || !uTo) return;
+    res = (val * uFrom.f) / uTo.f;
+  }
+  const formatted = (Math.abs(res) > 0 && (Math.abs(res) < 1e-4 || Math.abs(res) >= 1e7))
+    ? res.toExponential(4)
+    : String(Math.round(res * 1e6) / 1e6);
+  outEl.textContent = formatted;
+}
+document.getElementById('unitsToolBtn').addEventListener('click', () => {
+  populateUcUnits();
+  document.getElementById('unitsModal').classList.remove('hidden');
+});
+document.getElementById('closeUnitsBtn').addEventListener('click', () => document.getElementById('unitsModal').classList.add('hidden'));
+document.getElementById('unitsModal').addEventListener('click', (e) => { if (e.target.id === 'unitsModal') e.target.classList.add('hidden'); });
+document.getElementById('ucCatSel').addEventListener('change', populateUcUnits);
+document.getElementById('ucValInp').addEventListener('input', computeUc);
+document.getElementById('ucFromSel').addEventListener('change', computeUc);
+document.getElementById('ucToSel').addEventListener('change', computeUc);
+document.getElementById('ucSwapBtn').addEventListener('click', () => {
+  const f = document.getElementById('ucFromSel');
+  const t = document.getElementById('ucToSel');
+  const tmp = f.value;
+  f.value = t.value;
+  t.value = tmp;
+  computeUc();
+});
+
+// 2. مرجع المعادلات الكيميائية التفاعلي
+const CHEM_EQUATIONS = {
+  iron: [
+    ['تحميص خام السيدريت (كربونات الحديد II)', '2FeCO₃ + ½O₂ → (تسخين)', 'Fe₂O₃ + 2CO₂↑'],
+    ['تحميص الليمونيت للتخلص من الرطوبة', '2Fe₂O₃·3H₂O → (تسخين)', '2Fe₂O₃ + 3H₂O↑'],
+    ['اختزال الهيماتيت في الفرن العالي', 'Fe₂O₃ + 3CO → (>700°C)', '2Fe + 3CO₂↑'],
+    ['تفاعل الحديد المسخن للاحمرار مع بخار الماء', '3Fe + 4H₂O(g) → (500°C)', 'Fe₃O₄ + 4H₂↑'],
+    ['تفاعل الحديد مع غاز الكلور (عامل مؤكسد قوي)', '2Fe + 3Cl₂ → (تسخين)', '2FeCl₃'],
+    ['تفاعل الحديد مع حمض الهيدروكلوريك المخفف', 'Fe + 2HCl(dil) →', 'FeCl₂ + H₂↑'],
+    ['اختزال أكسيد الحديد III بالهيدروجين (400–700°C)', 'Fe₂O₃ + H₂ →', '2FeO + H₂O']
+  ],
+  elec: [
+    ['أكسدة الخارصين (الأنود في خلية دانيال)', 'Zn(s) →', 'Zn²⁺(aq) + 2e⁻'],
+    ['اختزال النحاس (الكاثود في خلية دانيال)', 'Cu²⁺(aq) + 2e⁻ →', 'Cu(s)'],
+    ['التفاعل الكلي لخلية دانيال', 'Zn(s) + Cu²⁺(aq) →', 'Zn²⁺(aq) + Cu(s)'],
+    ['تفريغ بطارية الرصاص (السيارة)', 'Pb + PbO₂ + 2H₂SO₄ →', '2PbSO₄ + 2H₂O'],
+    ['احتراق الميثان القياسي (طارد للحرارة)', 'CH₄ + 2O₂ →', 'CO₂ + 2H₂O  (ΔH < 0)'],
+    ['التحليل الكهربائي لمصهور كلوريد الصوديوم', '2NaCl(l) → (تحليل)', '2Na + Cl₂↑']
+  ],
+  nuc: [
+    ['اضمحلال ألفا (ينقص العدد الكتلي 4 والذري 2)', '²³⁸₉₂U →', '²³⁴₉₀Th + ⁴₂He (α)'],
+    ['اضمحلال بيتا السالبة (يزيد العدد الذري 1)', '¹⁴₆C →', '¹⁴₇N + ⁰₋₁e (β⁻)'],
+    ['تحوّل النيوترون إلى بروتون داخل النواة', '¹₀n →', '¹₁p + ⁰₋₁e + ν̄'],
+    ['انشطار اليورانيوم-235 بنيوترون بطيء', '²³⁵₉₂U + ¹₀n →', '¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3¹₀n + طاقة'],
+    ['الاندماج النووي (ديوتيريوم + تريتيوم)', '²₁H + ³₁H →', '⁴₂He + ¹₀n + 17.6 MeV']
+  ]
+};
+let eqMaskProducts = false;
+let eqActiveCat = 'iron';
+
+function renderChemEquations() {
+  document.querySelectorAll('.eq-tab').forEach(b => b.classList.toggle('active', b.dataset.eqcat === eqActiveCat));
+  const toggleBtn = document.getElementById('eqToggleMaskBtn');
+  if (toggleBtn) toggleBtn.textContent = eqMaskProducts ? '👁️ إظهار النواتج' : '🙈 إخفاء النواتج';
+  const list = CHEM_EQUATIONS[eqActiveCat] || [];
+  const body = document.getElementById('eqBody');
+  body.innerHTML = list.map((item, idx) => `
+    <div class="eq-item">
+      <div class="eq-title">${idx + 1}. ${item[0]}</div>
+      <div class="eq-formula">
+        <span>${item[1]}</span>
+        <span class="eq-prod ${eqMaskProducts ? 'masked' : ''}" data-eqidx="${idx}">${item[2]}</span>
+      </div>
+    </div>
+  `).join('');
+  body.querySelectorAll('.eq-prod').forEach(sp => {
+    sp.addEventListener('click', () => sp.classList.toggle('masked'));
+  });
+}
+document.getElementById('eqToolBtn').addEventListener('click', () => {
+  renderChemEquations();
+  document.getElementById('eqModal').classList.remove('hidden');
+});
+document.getElementById('closeEqBtn').addEventListener('click', () => document.getElementById('eqModal').classList.add('hidden'));
+document.getElementById('eqModal').addEventListener('click', (e) => { if (e.target.id === 'eqModal') e.target.classList.add('hidden'); });
+document.getElementById('eqToggleMaskBtn').addEventListener('click', () => {
+  eqMaskProducts = !eqMaskProducts;
+  renderChemEquations();
+});
+document.querySelectorAll('.eq-tab').forEach(b => b.addEventListener('click', () => {
+  eqActiveCat = b.dataset.eqcat;
+  renderChemEquations();
+}));
+
+// 3. وضع المذاكرة بالسماع (التشغيل التلقائي)
+let asState = { playing: false, list: [], idx: 0, timerId: null };
+
+function stopAudioStudy() {
+  asState.playing = false;
+  if (asState.timerId) { clearTimeout(asState.timerId); asState.timerId = null; }
+  stopSpeaking();
+  const btn = document.getElementById('asPlayStopBtn');
+  if (btn) btn.textContent = '▶️ تشغيل تلقائي';
+  const st = document.getElementById('asStatusTxt');
+  if (st) st.textContent = 'متوقف';
+}
+
+function loadAudioStudyPool() {
+  const val = document.getElementById('asSubjSel').value;
+  let pool = [];
+  if (val === 'fav') pool = getAllQuestionsFlat().filter(q => state.favIds.has(q.id));
+  else if (val === 'mistakes') pool = getAllQuestionsFlat().filter(q => state.wrongIds.has(q.id));
+  else if (val === 'all') pool = getAllQuestionsFlat();
+  else pool = getAllQuestionsFlat().filter(q => q.meta && q.meta.subject === val);
+  asState.list = shuffleArr(pool).slice(0, Math.min(100, pool.length));
+  asState.idx = 0;
+}
+
+function playAudioStudyStep() {
+  if (!asState.playing) return;
+  if (!asState.list.length) {
+    loadAudioStudyPool();
+    if (!asState.list.length) {
+      stopAudioStudy();
+      showToast('لا توجد أسئلة في هذا التصنيف.');
+      return;
+    }
+  }
+  if (asState.idx >= asState.list.length) asState.idx = 0;
+  const q = asState.list[asState.idx];
+  const isEn = q.meta && q.meta.subject === 'english';
+  const ub = document.getElementById('asUnitBadge');
+  ub.textContent = `${q.meta.short} (${asState.idx + 1}/${asState.list.length})`;
+  ub.className = 'u-badge ' + q.meta.badgeBg;
+  document.getElementById('asStatusTxt').textContent = '🔊 يقرأ السؤال...';
+  document.getElementById('asQText').innerHTML = q.prompt;
+  const ansWrap = document.getElementById('asAnsWrap');
+  ansWrap.classList.add('hidden');
+  ansWrap.innerHTML = `<div>✓ الإجابة: ${q.options[q.correctIndex]}</div><div style="font-weight:600;margin-top:4px;font-size:12px">${q.explanation}</div>`;
+
+  const delayMs = (parseInt(document.getElementById('asDelaySel').value, 10) || 5) * 1000;
+  const speakText = (txt, lang, onDone) => {
+    if (!asState.playing) return;
+    if (!('speechSynthesis' in window)) {
+      asState.timerId = setTimeout(onDone, 3000);
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = lang;
+      u.rate = lang === 'en-US' ? 0.92 : 1.0;
+      u.onend = () => { if (asState.playing) onDone(); };
+      u.onerror = () => { if (asState.playing) onDone(); };
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      asState.timerId = setTimeout(onDone, 3000);
+    }
+  };
+
+  const qPlain = stripHtmlTags(q.prompt).replace(/_/g, ' ').trim();
+  const ansPlain = 'الإجابة الصحيحة هي: ' + stripHtmlTags(q.options[q.correctIndex]) + '. ' + stripHtmlTags(q.explanation);
+
+  speakText(qPlain, isEn ? 'en-US' : 'ar-SA', () => {
+    if (!asState.playing) return;
+    document.getElementById('asStatusTxt').textContent = '⏳ فكّر في الإجابة...';
+    asState.timerId = setTimeout(() => {
+      if (!asState.playing) return;
+      ansWrap.classList.remove('hidden');
+      document.getElementById('asStatusTxt').textContent = '✅ يقرأ الإجابة والشرح...';
+      speakText(ansPlain, 'ar-SA', () => {
+        if (!asState.playing) return;
+        asState.timerId = setTimeout(() => {
+          if (!asState.playing) return;
+          asState.idx = (asState.idx + 1) % asState.list.length;
+          playAudioStudyStep();
+        }, 1600);
+      });
+    }, delayMs);
+  });
+}
+
+document.getElementById('audioStudyToolBtn').addEventListener('click', () => {
+  stopAudioStudy();
+  document.getElementById('audioStudyModal').classList.remove('hidden');
+});
+document.getElementById('closeAudioStudyBtn').addEventListener('click', () => {
+  stopAudioStudy();
+  document.getElementById('audioStudyModal').classList.add('hidden');
+});
+document.getElementById('audioStudyModal').addEventListener('click', (e) => {
+  if (e.target.id === 'audioStudyModal') { stopAudioStudy(); e.target.classList.add('hidden'); }
+});
+document.getElementById('asSubjSel').addEventListener('change', () => {
+  const wasPlaying = asState.playing;
+  stopAudioStudy();
+  loadAudioStudyPool();
+  if (wasPlaying) {
+    asState.playing = true;
+    document.getElementById('asPlayStopBtn').textContent = '⏹️ إيقاف';
+    playAudioStudyStep();
+  }
+});
+document.getElementById('asPlayStopBtn').addEventListener('click', () => {
+  if (asState.playing) {
+    stopAudioStudy();
+  } else {
+    if (!asState.list.length) loadAudioStudyPool();
+    if (!asState.list.length) { showToast('لا توجد أسئلة في هذا التصنيف.'); return; }
+    asState.playing = true;
+    document.getElementById('asPlayStopBtn').textContent = '⏹️ إيقاف';
+    playAudioStudyStep();
+  }
+});
+document.getElementById('asNextBtn').addEventListener('click', () => {
+  if (!asState.list.length) loadAudioStudyPool();
+  if (!asState.list.length) return;
+  if (asState.timerId) clearTimeout(asState.timerId);
+  stopSpeaking();
+  asState.idx = (asState.idx + 1) % asState.list.length;
+  if (asState.playing) playAudioStudyStep();
+  else {
+    const q = asState.list[asState.idx];
+    document.getElementById('asQText').innerHTML = q.prompt;
+    document.getElementById('asAnsWrap').classList.add('hidden');
+  }
+});
+document.getElementById('asPrevBtn').addEventListener('click', () => {
+  if (!asState.list.length) return;
+  if (asState.timerId) clearTimeout(asState.timerId);
+  stopSpeaking();
+  asState.idx = (asState.idx - 1 + asState.list.length) % asState.list.length;
+  if (asState.playing) playAudioStudyStep();
+  else {
+    const q = asState.list[asState.idx];
+    document.getElementById('asQText').innerHTML = q.prompt;
+    document.getElementById('asAnsWrap').classList.add('hidden');
+  }
+});
+
+// 4. جدول المذاكرة الأسبوعي
+const PLANNER_KEY = 'adam_bahr_planner_v1';
+const WEEK_DAYS = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+const DEFAULT_PLAN = [
+  { subj: '⚡ الفيزياء + 📖 القرآن', done: false },
+  { subj: '🧪 الكيمياء + 🕌 الإسلامية', done: false },
+  { subj: '📐 الرياضيات + ✍️ العربية', done: false },
+  { subj: '🧬 الأحياء + 🇬🇧 الإنجليزية', done: false },
+  { subj: '⚡ الفيزياء + 🧪 الكيمياء (مراجعة)', done: false },
+  { subj: '📐 الرياضيات + 🧬 الأحياء (مراجعة)', done: false },
+  { subj: '🔥 اختبار شامل + مراجعة الأخطاء', done: false }
+];
+
+function loadPlannerData() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(PLANNER_KEY) || 'null');
+    if (Array.isArray(raw) && raw.length === 7) return raw;
+  } catch (e) {}
+  return DEFAULT_PLAN.map(x => ({ subj: x.subj, done: false }));
+}
+function savePlannerData(arr) {
+  try { localStorage.setItem(PLANNER_KEY, JSON.stringify(arr)); } catch (e) {}
+}
+function renderPlannerModal() {
+  const plan = loadPlannerData();
+  const doneCnt = plan.filter(x => x.done).length;
+  document.getElementById('plannerProgressTxt').textContent = `أنجزت ${doneCnt} من 7 أيام هذا الأسبوع (${Math.round((doneCnt / 7) * 100)}%)`;
+  const box = document.getElementById('plannerList');
+  box.innerHTML = WEEK_DAYS.map((day, i) => `
+    <div class="plan-day ${plan[i].done ? 'done' : ''}">
+      <label style="display:flex;align-items:center;gap:7px;font-weight:800;font-size:13px;min-width:74px;cursor:pointer">
+        <input type="checkbox" data-pchk="${i}" ${plan[i].done ? 'checked' : ''} style="width:17px;height:17px;accent-color:#059669" />
+        <span>${day}</span>
+      </label>
+      <input type="text" data-pinp="${i}" value="${String(plan[i].subj || '').replace(/"/g, '&quot;')}" class="solver-inp" style="flex:1;min-width:170px;padding:7px 9px;font-size:12.5px" placeholder="اكتب المواد المقررة لهذا اليوم..." />
+    </div>
+  `).join('');
+  box.querySelectorAll('[data-pchk]').forEach(chk => {
+    chk.addEventListener('change', () => {
+      const idx = parseInt(chk.dataset.pchk, 10);
+      const cur = loadPlannerData();
+      cur[idx].done = chk.checked;
+      savePlannerData(cur);
+      renderPlannerModal();
+    });
+  });
+  box.querySelectorAll('[data-pinp]').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const idx = parseInt(inp.dataset.pinp, 10);
+      const cur = loadPlannerData();
+      cur[idx].subj = inp.value;
+      savePlannerData(cur);
+    });
+  });
+}
+document.getElementById('plannerToolBtn').addEventListener('click', () => {
+  renderPlannerModal();
+  document.getElementById('plannerModal').classList.remove('hidden');
+});
+document.getElementById('closePlannerBtn').addEventListener('click', () => document.getElementById('plannerModal').classList.add('hidden'));
+document.getElementById('plannerModal').addEventListener('click', (e) => { if (e.target.id === 'plannerModal') e.target.classList.add('hidden'); });
+document.getElementById('plannerAutoBtn').addEventListener('click', () => {
+  savePlannerData(DEFAULT_PLAN.map(x => ({ subj: x.subj, done: false })));
+  renderPlannerModal();
+  showToast('✨ تم توزيع المواد الثمان تلقائياً على أيام الأسبوع');
+});
+
+// 5. سجل الاختبارات السابقة (آخر 20 اختباراً)
+const EXAM_LOG_KEY = 'adam_bahr_exam_log_v1';
+
+function loadExamLog() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(EXAM_LOG_KEY) || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+function updateExamLogBadge() {
+  const b = document.getElementById('examLogBadge');
+  if (b) b.textContent = String(loadExamLog().length);
+}
+function recordExamHistoryLog(correct, total, pct, durationSec) {
+  if (!total) return;
+  const log = loadExamLog();
+  let label = 'تدريب مخصص';
+  if (state.isDailyMode) label = '🔥 التحدي اليومي';
+  else if (state.survivalMode) label = '❤️ وضع البقاء';
+  else if (state.activeChallenge) label = '⚔️ تحدي الأصدقاء';
+  else if (state.examMode) label = '⏱️ القاعة الوزارية';
+  else if (state.questions.length) {
+    const subjs = new Set(state.questions.map(q => q.meta && q.meta.short ? q.meta.short.split('—')[0].trim() : ''));
+    label = subjs.size === 1 ? [...subjs][0] : `شامل (${subjs.size} مواد)`;
+  }
+  const now = new Date();
+  const dt = `${getTodayDateStr()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  log.unshift({ dt, label, correct, total, pct, dur: durationSec || 0 });
+  try { localStorage.setItem(EXAM_LOG_KEY, JSON.stringify(log.slice(0, 20))); } catch (e) {}
+  updateExamLogBadge();
+}
+function renderHistoryLogModal() {
+  const log = loadExamLog();
+  const sumEl = document.getElementById('historyLogSummary');
+  const body = document.getElementById('historyLogBody');
+  if (!log.length) {
+    sumEl.textContent = 'لم يتم تسجيل أي اختبارات بعد.';
+    body.innerHTML = '<div style="text-align:center;font-size:13px;color:#64748b;padding:18px">أكمل أول اختبار لك وسيظهر سجل تطور مستواك هنا تلقائياً.</div>';
+    return;
+  }
+  const avg = Math.round(log.reduce((a, b) => a + (b.pct || 0), 0) / log.length);
+  sumEl.textContent = `عدد الاختبارات المسجلة: ${log.length} • متوسط أدائك: ${avg}%`;
+  body.innerHTML = log.map(it => {
+    const cls = it.pct >= 80 ? 'hi' : (it.pct < 60 ? 'lo' : '');
+    return `<div class="log-row">
+      <div>
+        <div style="font-size:13px;font-weight:800">${it.label}</div>
+        <div style="font-size:11px;color:#64748b;margin-top:2px">📅 ${it.dt} • ✓ ${it.correct}/${it.total} • ⏱️ ${formatMMSS(it.dur)}</div>
+      </div>
+      <div class="log-pct ${cls}">${it.pct}%</div>
+    </div>`;
+  }).join('');
+}
+document.getElementById('historyLogToolBtn').addEventListener('click', () => {
+  renderHistoryLogModal();
+  document.getElementById('historyLogModal').classList.remove('hidden');
+});
+document.getElementById('closeHistoryLogBtn').addEventListener('click', () => document.getElementById('historyLogModal').classList.add('hidden'));
+document.getElementById('historyLogModal').addEventListener('click', (e) => { if (e.target.id === 'historyLogModal') e.target.classList.add('hidden'); });
+document.getElementById('clearHistoryLogBtn').addEventListener('click', () => {
+  try { localStorage.removeItem(EXAM_LOG_KEY); } catch (e) {}
+  updateExamLogBadge();
+  renderHistoryLogModal();
+  showToast('🗑️ تم مسح سجل الاختبارات');
+});
+
+
 document.getElementById('loginLogoImg').src = APP_ICON_URI;
 document.getElementById('heroLogoImg').src = APP_ICON_URI;
 const THEME_KEY = 'adam_all8_2020_theme';
@@ -4053,6 +4680,7 @@ function hydrateUnit(u) {
     updatePomoUI();
     updateBlitzBestUI();
     applyReadingPrefs();
+    updateExamLogBadge();
     checkIncomingChallengeLink();
   } catch (err) {
     const el = document.getElementById('selectedSummaryText');

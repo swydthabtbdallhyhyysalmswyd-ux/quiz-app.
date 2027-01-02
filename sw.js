@@ -1,5 +1,5 @@
 // Service Worker v13 — Network-First for HTML (instant fresh updates, offline fallback)
-const CACHE_NAME = 'bahr-asela-v15';
+const CACHE_NAME = 'bahr-asela-v16';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 
 self.addEventListener('install', (event) => {
