@@ -1,5 +1,5 @@
 // Service Worker v9 — Lightweight & Non-Blocking
-const CACHE_NAME = 'bahr-asela-v9';
+const CACHE_NAME = 'bahr-asela-v10';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 
 self.addEventListener('install', (event) => {
