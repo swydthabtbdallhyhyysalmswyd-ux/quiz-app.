@@ -1,5 +1,5 @@
-// Service Worker v13 — Network-First for HTML (instant fresh updates, offline fallback)
-const CACHE_NAME = 'bahr-asela-v18';
+// Service Worker v19 — Offline-First + Silent Background Update
+const CACHE_NAME = 'bahr-asela-v19';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 
 self.addEventListener('install', (event) => {
@@ -25,24 +25,23 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html')) {
-    event.respondWith(
-      fetch(req).then((resp) => {
-        if (resp && resp.ok) {
-          caches.open(CACHE_NAME).then((c) => c.put(req, resp.clone())).catch(() => {});
-        }
-        return resp;
-      }).catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
-    );
-    return;
-  }
-
+  // Cache-First: opens immediately offline; silently updates in background when online
   event.respondWith(
-    caches.match(req).then((cached) => cached || fetch(req).then((resp) => {
-      if (resp && resp.ok) {
-        caches.open(CACHE_NAME).then((c) => c.put(req, resp.clone())).catch(() => {});
+    caches.match(req).then((cached) => {
+      const networkUpdate = fetch(req, { cache: 'no-cache' })
+        .then((resp) => {
+          if (resp && resp.ok) {
+            caches.open(CACHE_NAME).then((c) => c.put(req, resp.clone())).catch(() => {});
+          }
+          return resp;
+        })
+        .catch(() => null);
+
+      if (cached) {
+        event.waitUntil(networkUpdate);
+        return cached;
       }
-      return resp;
-    }).catch(() => caches.match('./index.html')))
+      return networkUpdate.then((resp) => resp || caches.match('./index.html'));
+    })
   );
 });

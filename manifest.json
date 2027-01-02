@@ -1,14 +1,15 @@
 {
   "name": "بحر من الأسئلة الوزارية — ثالث ثانوي علمي",
-  "short_name": "بحر من الأسئلة",
-  "description": "بحر من الأسئلة الوزارية (3200 سؤالاً — 400 سؤال لكل مادة من 8 مواد) للمنهج اليمني ثالث ثانوي علمي — تصميم آدم سويد",
-  "start_url": "./",
+  "short_name": "بحر الأسئلة",
+  "description": "3200 سؤال وزاري لطلاب الثالث الثانوي العلمي (8 مواد) — يعمل بدون إنترنت",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "dir": "rtl",
   "lang": "ar",
-  "background_color": "#0b1120",
-  "theme_color": "#0b1120",
+  "background_color": "#0f172a",
+  "theme_color": "#1e3a8a",
   "icons": [
     {
       "src": "./icon.png",
