@@ -1456,7 +1456,7 @@ const UNIT_META = [
   { key: 'a4', subject: 'arabic', short: 'عربي — القراءة والبلاغة', title: 'دروس القراءة والمفاهيم والتذوق البلاغي', badgeBg: 'c-emerald', bar: 'b-emerald' }
 ];
 
-function fmt(str) { return String(str).replace(/~([^~]+)~/g, '<span class="chem">$1</span>'); }
+function fmt(str) { const s = String(str); return s.indexOf('~') === -1 ? s : s.replace(/~([^~]+)~/g, '<span class="chem">$1</span>'); }
 const ALL_BANKS = {};
 
 const state = {
@@ -3880,25 +3880,59 @@ if (state.userName) {
   document.getElementById('startScreen').classList.add('hidden');
 }
 
+function hydrateUnit(u) {
+  const rows = COMPACT_BANKS[u.key] || [];
+  const isEn = u.subject === 'english';
+  const tfOpts = isEn ? ['True (صح)', 'False (خطأ)'] : ['صواب (صح)', 'خطأ'];
+  const out = new Array(rows.length);
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    if (row[1] === 0) {
+      out[i] = { id: row[0], unit: u.key, meta: u, type: 'tf', prompt: fmt(row[2]), options: tfOpts, correctIndex: row[3], explanation: fmt(row[4]) };
+    } else {
+      const rawOpts = row[3];
+      const opts = new Array(rawOpts.length);
+      for (let j = 0; j < rawOpts.length; j++) opts[j] = fmt(rawOpts[j]);
+      out[i] = { id: row[0], unit: u.key, meta: u, type: 'mcq', prompt: fmt(row[2]), options: opts, correctIndex: row[4], explanation: fmt(row[5]) };
+    }
+  }
+  ALL_BANKS[u.key] = out;
+}
+
 (async () => {
   try {
-    COMPACT_BANKS = await unpackBanks(PACKED_BANKS);
-    UNIT_META.forEach(u => {
-      ALL_BANKS[u.key] = (COMPACT_BANKS[u.key] || []).map(row => row[1] === 0
-        ? { id: row[0], unit: u.key, meta: u, type: 'tf', prompt: fmt(row[2]), options: u.subject === 'english' ? ['True (صح)', 'False (خطأ)'] : ['صواب (صح)', 'خطأ'], correctIndex: row[3], explanation: fmt(row[4]) }
-        : { id: row[0], unit: u.key, meta: u, type: 'mcq', prompt: fmt(row[2]), options: row[3].map(fmt), correctIndex: row[4], explanation: fmt(row[5]) }
-      );
-    });
     updateRankUI();
-    updateStartUI();
     updateDailyStreakUI();
     updateSurvivalUI();
     updateCountdownUI();
     updateNotesBadgeUI();
-    updateSrsBadgeUI();
     updateAchBadgeUI();
     updatePomoUI();
-    checkIncomingChallengeLink();
+
+    COMPACT_BANKS = await unpackBanks(PACKED_BANKS);
+
+    // Hydrate physics first so home screen is usable immediately
+    const firstBatch = UNIT_META.filter(u => u.subject === state.activeSubjTab);
+    const restBatch = UNIT_META.filter(u => u.subject !== state.activeSubjTab);
+    firstBatch.forEach(hydrateUnit);
+    updateStartUI();
+
+    // Hydrate remaining units in small non-blocking chunks (5 units per tick)
+    let idx = 0;
+    function hydrateNextChunk() {
+      const end = Math.min(idx + 5, restBatch.length);
+      for (; idx < end; idx++) hydrateUnit(restBatch[idx]);
+      if (idx < restBatch.length) {
+        setTimeout(hydrateNextChunk, 12);
+      } else {
+        _flatCache = null;
+        _byIdCache = null;
+        updateStartUI();
+        updateSrsBadgeUI();
+        checkIncomingChallengeLink();
+      }
+    }
+    setTimeout(hydrateNextChunk, 20);
   } catch (err) {
     document.getElementById('selectedSummaryText').textContent = 'تعذر تحميل الأسئلة.';
   }
