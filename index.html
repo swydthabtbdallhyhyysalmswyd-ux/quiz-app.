@@ -3861,14 +3861,17 @@ if (state.userName) {
 </script>
 <script>
 if ('serviceWorker' in navigator) {
-  let refreshing = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshing) return; refreshing = true; window.location.reload();
-  });
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
-      .then((reg) => { try { reg.update(); } catch (e) {} })
-      .catch(() => {});
+    navigator.serviceWorker.register('./sw.js').then(async (reg) => {
+      try {
+        if ('periodicSync' in reg) {
+          const status = await navigator.permissions.query({ name: 'periodic-background-sync' });
+          if (status.state === 'granted') {
+            await reg.periodicSync.register('bahr-bg-update', { minInterval: 12 * 60 * 60 * 1000 });
+          }
+        }
+      } catch (e) {}
+    }).catch(() => {});
   });
 }
 </script>
